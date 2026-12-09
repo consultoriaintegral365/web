@@ -37,7 +37,7 @@ const cta = { href: ruta('contact', 'es'), label: s.nav.cta };
         actual={actual}
         rotulos={{ servicios: s.nav.services, menu: s.nav.mainNav }}
       />
-      <a href={cta.href} class={cn(buttonVariants({ size: 'cta' }))}>
+      <a href={cta.href} data-version-cero class={cn(buttonVariants({ size: 'cta' }))}>
         <Rocket aria-hidden="true" />
         {cta.label}
       </a>

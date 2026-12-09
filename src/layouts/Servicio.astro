@@ -67,7 +67,7 @@ const servicio = {
         <h1 class="[text-wrap:wrap] text-[34px] leading-[1.05] font-bold tracking-[-0.03em] text-foreground lg:text-[52px]">{h1}</h1>
         <p class="max-w-[600px] text-base leading-[1.55] text-body lg:text-xl">{subtitulo}</p>
         <div>
-          <a href={contacto} class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full sm:w-auto')}>
+          <a href={contacto} data-version-cero class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full sm:w-auto')}>
             {boton ? <ScanSearch aria-hidden="true" /> : <Rocket aria-hidden="true" />}
             {boton ?? 'Solicita tu Versión Cero'}
           </a>

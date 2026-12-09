@@ -23,7 +23,7 @@ const { href, id } = Astro.props;
       <p class="text-base leading-[1.55] text-sobre-banda lg:text-[19px]">Te respondemos con una idea concreta de por dónde empezar.</p>
     </div>
     <div class="grid gap-2.5 lg:grid-cols-2 lg:gap-4">
-      <a href={href} class={cn(buttonVariants({ variant: 'aqua', size: 'cta-lg' }), 'w-full')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+      <a href={href} data-version-cero class={cn(buttonVariants({ variant: 'aqua', size: 'cta-lg' }), 'w-full')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
       <a href={whatsappUrl(MENSAJE_WHATSAPP)} target="_blank" rel="noopener" class={cn(buttonVariants({ variant: 'contorno-blanco', size: 'cta-lg' }), 'w-full')}><IconoWhatsApp />Escribir por WhatsApp</a>
     </div>
   </div>

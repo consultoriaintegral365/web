@@ -29,7 +29,7 @@ const metodo = ruta('method', 'es');
     <div class="flex items-end justify-between gap-10">
       <h2 class={H2}>Cómo empezamos</h2>
       <div class="hidden items-center gap-6 lg:flex">
-        <a href={href} class={buttonVariants({ size: 'cta' })}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+        <a href={href} data-version-cero class={buttonVariants({ size: 'cta' })}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
         <EnlaceFlecha href={metodo} class="text-base">Ver cómo trabajamos</EnlaceFlecha>
       </div>
     </div>
@@ -70,7 +70,7 @@ const metodo = ruta('method', 'es');
       }
     </ol>
     <div class="mt-6 flex flex-col gap-4 lg:hidden">
-      <a href={href} class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+      <a href={href} data-version-cero class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
       <EnlaceFlecha href={metodo} class="self-start text-[15px]">Ver cómo trabajamos</EnlaceFlecha>
     </div>
   </div>

@@ -5,6 +5,8 @@ import CabeceraEn from '@/components/web/CabeceraEn.astro';
 import Pie from '@/components/web/Pie.astro';
 import Migas, { type Miga } from '@/components/web/Migas.astro';
 import PieEn from '@/components/web/PieEn.astro';
+import VentanaVersionCero from '@/components/web/VentanaVersionCero';
+import { MODO_FORMULARIO, propsFormulario } from '@/config/formulario';
 import { site } from '@/config/site';
 import { LOCALE_META } from '@/i18n/config';
 import { alternates, defaultAlternateLocale, hasRoute, localizedPath } from '@/i18n/utils';
@@ -157,5 +159,6 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
     </main>
 
     {locale === 'en' ? <PieEn routeKey={routeKey} /> : <Pie routeKey={routeKey} />}
+    {MODO_FORMULARIO !== 'apagado' && <VentanaVersionCero client:idle {...propsFormulario(locale)} />}
   </body>
 </html>

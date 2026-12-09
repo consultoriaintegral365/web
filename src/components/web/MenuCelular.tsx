@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, ChevronDown, Menu, Rocket, X } from 'lucide-react';
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { buttonVariants } from '@/components/ui/button';
@@ -23,8 +23,15 @@ interface Props {
  *  dos botones del mismo ancho. */
 export default function MenuCelular({ servicios, soluciones, enlaces, cta, whatsapp, inicio, logo, rotulos, pieLegal }: Props) {
   const [abierto, setAbierto] = useState(true);
+  const [visible, setVisible] = useState(false);
+  /* «Solicita tu Versión Cero» abre el formulario y cierra el menú. */
+  useEffect(() => {
+    const cerrar = () => setVisible(false);
+    window.addEventListener('ci:cerrar-menu', cerrar);
+    return () => window.removeEventListener('ci:cerrar-menu', cerrar);
+  }, []);
   return (
-    <Sheet>
+    <Sheet open={visible} onOpenChange={setVisible}>
       <SheetTrigger
         aria-label={rotulos.abrir}
         className="-mr-2 inline-flex size-11 items-center justify-center rounded-lg text-foreground hover:bg-accent"
@@ -76,7 +83,7 @@ export default function MenuCelular({ servicios, soluciones, enlaces, cta, whats
             </a>
           ))}
           <div className="mt-5 flex flex-col gap-2.5">
-            <a href={cta.href} className={cn(buttonVariants({ size: 'cta-lg' }), 'w-full')}>
+            <a href={cta.href} data-version-cero className={cn(buttonVariants({ size: 'cta-lg' }), 'w-full')}>
               <Rocket aria-hidden="true" />
               {cta.label}
             </a>

@@ -4,7 +4,8 @@ import Base from '@/layouts/Base.astro';
 import Antetitulo from '@/components/web/Antetitulo.astro';
 import Filete from '@/components/web/Filete.astro';
 import { IconoWhatsApp } from '@/components/web/IconoWhatsApp';
-import FormularioPaso1 from '@/components/ejemplos/FormularioPaso1.astro';
+import FormularioVersionCero from '@/components/web/FormularioVersionCero';
+import { MODO_FORMULARIO, propsFormulario } from '@/config/formulario';
 import TarjetaEtapa from '@/components/ejemplos/TarjetaEtapa.astro';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -57,7 +58,13 @@ const boton = 'mt-auto w-full';
         <h1 class="[text-wrap:wrap] text-[34px] leading-[1.05] font-bold tracking-[-0.03em] text-foreground lg:text-[60px] lg:leading-[1.03]">Cuéntanos qué se te complica hoy</h1>
         <p class="max-w-[520px] text-base leading-[1.55] text-body lg:text-xl">Te respondemos con una idea concreta de por dónde empezar. Elige el medio que te quede más cómodo.</p>
       </div>
-      <div id="formulario" class="hidden scroll-mt-24 lg:block" aria-hidden="true"><FormularioPaso1 /></div>
+      {
+        MODO_FORMULARIO !== 'apagado' && (
+          <div id="formulario" class="hidden scroll-mt-24 lg:block">
+            <FormularioVersionCero client:idle {...propsFormulario('es')} class="shadow-ej" />
+          </div>
+        )
+      }
     </div>
   </section>
 
@@ -66,6 +73,7 @@ const boton = 'mt-auto w-full';
     <div class="contenedor">
       <h2 class={H2}>Tres formas de escribirnos</h2>
       <div class="mt-5 grid gap-4 lg:mt-8 lg:grid-cols-3 lg:gap-6">
+        {MODO_FORMULARIO !== 'apagado' && (
         <div class={caja}>
           <h3 class={h3}>Formulario</h3>
           <p class={texto}>Cuatro preguntas cortas para entender tu caso.</p>
@@ -74,8 +82,9 @@ const boton = 'mt-auto w-full';
             <div class="grid grid-cols-4 gap-1.5"><span class="h-1 rounded bg-primary"></span><span class="h-1 rounded bg-line"></span><span class="h-1 rounded bg-line"></span><span class="h-1 rounded bg-line"></span></div>
             <strong class="text-[13px] text-foreground">¿Qué te gustaría resolver?</strong>
           </div>
-          <a href="#formulario" class={cn(buttonVariants({ size: 'cta' }), boton)}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+          <a href={ruta('contact', 'es')} data-version-cero class={cn(buttonVariants({ size: 'cta' }), boton)}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
         </div>
+        )}
         <div class={caja}>
           <h3 class={h3}>WhatsApp</h3>
           <p class={texto}>Escríbenos al número de la empresa.</p>

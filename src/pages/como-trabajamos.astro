@@ -65,7 +65,7 @@ const texto = 'text-sm leading-normal text-body lg:text-[15px]';
         <Antetitulo>Cómo trabajamos</Antetitulo>
         <h1 class="[text-wrap:wrap] text-[34px] leading-[1.05] font-bold tracking-[-0.03em] text-foreground lg:text-[52px] lg:leading-[1.05]">Cómo trabajamos: ves tu software funcionando antes de invertir</h1>
         <p class="max-w-[560px] text-base leading-[1.55] text-body lg:text-xl">Un método en cinco etapas, una primera versión que pruebas con tu equipo y un soporte que sigue después de la entrega. Sabes qué recibes en cada paso.</p>
-        <div><a href={contacto} class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full sm:w-auto')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a></div>
+        <div><a href={contacto} data-version-cero class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full sm:w-auto')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a></div>
       </div>
       <div aria-hidden="true" class="relative max-lg:pt-6 lg:h-[440px]">
         <span class="absolute top-0 right-0 z-[3] rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-bold text-white max-lg:right-3 max-lg:text-xs">Versión Cero</span>
@@ -177,7 +177,7 @@ const texto = 'text-sm leading-normal text-body lg:text-[15px]';
               ))
             }
           </ul>
-          <a href={contacto} class={cn(buttonVariants({ variant: 'aqua', size: 'cta-lg' }), 'w-full lg:w-auto')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+          <a href={contacto} data-version-cero class={cn(buttonVariants({ variant: 'aqua', size: 'cta-lg' }), 'w-full lg:w-auto')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
         </div>
       </div>
     </div>

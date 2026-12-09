@@ -71,7 +71,7 @@ const preguntas: Pregunta[] = [
             Software, automatización e inteligencia artificial que unen tus correos, Excel, aprobaciones y SAP en un solo sistema. Lo ves funcionar antes de invertir.
           </p>
           <div class="grid gap-2.5 sm:grid-cols-2 sm:gap-4 lg:max-w-[560px]">
-            <a href={contacto} class={btnGrande}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+            <a href={contacto} data-version-cero class={btnGrande}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
             <a href={ruta('services', 'es')} class={btnGrandeSec}><LayoutGrid aria-hidden="true" />Ver los servicios</a>
           </div>
           <div class="flex max-w-[560px] gap-3 lg:gap-3.5">
@@ -202,7 +202,7 @@ const preguntas: Pregunta[] = [
             }
           </ul>
         </div>
-        <a href={contacto} class={cn(buttonVariants({ variant: 'aqua', size: 'cta-lg' }), 'w-full lg:w-auto')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+        <a href={contacto} data-version-cero class={cn(buttonVariants({ variant: 'aqua', size: 'cta-lg' }), 'w-full lg:w-auto')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
       </div>
     </div>
   </section>
