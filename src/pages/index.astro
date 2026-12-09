@@ -1,39 +1,291 @@
 ---
-import { LayoutGrid, Rocket } from 'lucide-react';
+import { ArrowRight, LayoutGrid, MessageCircle, Rocket } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
+import Antetitulo from '@/components/web/Antetitulo.astro';
+import Filete from '@/components/web/Filete.astro';
+import EnlaceFlecha from '@/components/web/EnlaceFlecha.astro';
+import Preguntas, { type Pregunta } from '@/components/web/Preguntas';
+import { IconoServicio } from '@/components/web/IconoServicio';
+import { IconoWhatsApp } from '@/components/web/IconoWhatsApp';
+import LineaProduccion from '@/components/ejemplos/LineaProduccion.astro';
+import Ensamble from '@/components/ejemplos/Ensamble.astro';
+import Muro from '@/components/ejemplos/Muro.astro';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { whatsappUrl } from '@/config/site';
 import { localizedPath as ruta } from '@/i18n/utils';
 import { t } from '@/i18n/ui';
+import type { RouteKey } from '@/i18n/routes';
 
-/* F5.1: solo la primera pantalla, para revisar la plantilla. La portada
-   completa se construye en la F5.2 (textos de docs/B4.11-F2-TEXTOS.md, tanda 1). */
+/* Portada (F5.2). Textos: docs/B4.11-F2-TEXTOS.md, tanda 1. Diseño: tableros
+   F3.1 (computadora, celular y oscuro). */
 const s = t('es');
+const btnGrande = cn(buttonVariants({ size: 'cta-lg' }), 'w-full');
+const btnGrandeSec = cn(buttonVariants({ variant: 'contorno', size: 'cta-lg' }), 'w-full');
+const contacto = ruta('contact', 'es');
+const mensajeWhatsApp = 'Hola, quiero solicitar mi Versión Cero. Lo que hoy se nos complica es: ';
+
+const dolores: { frase: string; servicio: string; key: RouteKey }[] = [
+  { frase: 'Todo vive en Excel y nadie sabe cuál es la última versión.', servicio: 'Software a medida', key: 'software-a-medida' },
+  { frase: 'Nuestra aplicación ya no da para más.', servicio: 'Modernización de sistemas', key: 'modernizacion-de-sistemas' },
+  { frase: 'Aprobar una compra toma días.', servicio: 'Automatización con Microsoft 365', key: 'automatizacion-microsoft-365' },
+  { frase: 'Mi equipo digita lo mismo en SAP todos los días.', servicio: 'Robots (RPA)', key: 'automatizacion-rpa' },
+  { frase: 'Mis reportes viven en Excel.', servicio: 'Inteligencia de negocios', key: 'inteligencia-de-negocios' },
+  { frase: 'Reviso documentos y contratos a mano.', servicio: 'IA y agentes', key: 'inteligencia-artificial' },
+];
+
+const servicios: { key: RouteKey; nombre: string; linea: string }[] = [
+  { key: 'software-a-medida', nombre: 'Software a medida', linea: 'Sistemas hechos para cómo trabaja tu empresa, cuando lo estándar no alcanza.' },
+  { key: 'modernizacion-de-sistemas', nombre: 'Modernización de sistemas', linea: 'Escalamos lo que ya tienes (Excel, Access o una aplicación que se quedó corta) a una plataforma propia, sin perder lo que funciona.' },
+  { key: 'automatizacion-microsoft-365', nombre: 'Automatización con Microsoft 365', linea: 'Aplicaciones, aprobaciones y tareas automáticas con el Microsoft 365 que ya pagas.' },
+  { key: 'automatizacion-rpa', nombre: 'Automatización con robots (RPA)', linea: 'Un robot hace por tu equipo las tareas repetitivas: T-Registro, tipo de cambio, facturas, conciliaciones.' },
+  { key: 'inteligencia-de-negocios', nombre: 'Inteligencia de negocios', linea: 'Tus números al día, en un solo lugar y fáciles de entender.' },
+  { key: 'inteligencia-artificial', nombre: 'Inteligencia artificial y agentes', linea: 'Asistentes que leen documentos y responden consultas, siempre con una persona que supervisa.' },
+  { key: 'integracion-de-sistemas', nombre: 'Integración de sistemas', linea: 'Conectamos SAP con tus bancos, SUNAT y demás sistemas, y automatizamos lo que hoy tu equipo digita a mano.' },
+];
+
+const soluciones = [
+  { t: 'Aprobación de gastos contra el presupuesto de proyectos', d: 'Cada gasto se aprueba viendo cuánto queda del presupuesto del proyecto.' },
+  { t: 'Gestión del ciclo de vida de contratos', d: 'Cada contrato, desde la solicitud hasta su vencimiento, en un solo lugar.' },
+  { t: 'Avisos y órdenes de mantenimiento', d: 'Los avisos se registran, se asignan y se cierran, con su estado a la vista.' },
+  { t: 'Gestión de incidencias', d: 'Cada incidencia registrada, asignada y seguida hasta resolverse.' },
+];
+
+const condiciones = ['Una por empresa', 'Evaluamos tu caso para hacerlo posible', 'Qué incluye, acordado por escrito'];
+
+const exigir = [
+  { t: 'Lo ves funcionar antes de invertir', d: 'Con la Versión Cero decides con algo real en la mano.' },
+  { t: 'Todo por escrito', d: 'Acordamos qué se hace antes de empezar.' },
+  { t: 'Tú eliges', d: 'El código es tuyo, o lo usas como servicio y nosotros lo operamos.' },
+  { t: 'No te dejamos solo', d: 'Garantía de lo entregado y Soporte 365 mes a mes.' },
+  { t: 'Sin reventa de licencias', d: 'Somos especialistas en Microsoft y recomendamos lo que tu negocio necesita.' },
+  { t: 'Empresa formal', d: 'Consultoría Integral 365 E.I.R.L. · RUC 20610886770 · contrato y factura electrónica.' },
+];
+
+const preguntas: Pregunta[] = [
+  { p: '¿Necesito saber de tecnología?', r: 'No. Tú cuentas el problema; nosotros hacemos las preguntas.' },
+  { p: '¿Qué es la Versión Cero?', r: 'La parte más importante de tu proceso, funcionando y sin costo, para que la pruebes antes de invertir.' },
+  { p: '¿Cuánto tarda un proyecto?', r: 'Depende de lo que incluya; el plazo queda por escrito antes de empezar.' },
+  { p: '¿El sistema es mío?', r: 'Tú eliges: te entregamos el código o lo usas como servicio.' },
+  { p: '¿Solo trabajan con Microsoft?', r: 'Somos especialistas en Microsoft, pero recomendamos lo que tu negocio necesita.' },
+  { p: '¿Emiten factura?', r: 'Sí, factura electrónica, como Consultoría Integral 365 E.I.R.L.' },
+  {
+    p: '¿Qué pasa con mis datos?',
+    r: 'Los tratamos según nuestra política de privacidad.',
+    enlace: { texto: 'política de privacidad', href: ruta('privacy', 'es') },
+  },
+];
+
+const h2 = 'text-[30px] leading-[1.1] font-bold tracking-[-0.02em] text-foreground lg:text-[40px]';
+const lead = 'text-[15px] leading-[1.55] text-body lg:text-[17px]';
 ---
 
 <Base locale="es" routeKey="home" title={s.meta.homeTitle} description={s.meta.homeDescription}>
-  <section class="bg-secondary">
-    <div class="contenedor py-14 lg:py-20">
-      <div class="flex max-w-[600px] flex-col gap-6">
-        <p class="text-sm font-bold tracking-wide text-link uppercase">Consultoría Integral 365 · Lima, Perú</p>
-        <h1 class="text-[44px] leading-none font-bold tracking-[-0.035em] text-foreground lg:text-[76px]">Integramos tu operación.</h1>
-        <p class="text-lg leading-relaxed text-body lg:text-[21px]">
-          Software, automatización e inteligencia artificial que unen tus correos, Excel, aprobaciones y SAP en un solo sistema. Lo ves funcionar antes de invertir.
-        </p>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <a href={ruta('contact', 'es')} class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full')}>
-            <Rocket aria-hidden="true" />Solicita tu Versión Cero
-          </a>
-          <a href={ruta('services', 'es')} class={cn(buttonVariants({ variant: 'contorno', size: 'cta-lg' }), 'w-full')}>
-            <LayoutGrid aria-hidden="true" />Ver los servicios
-          </a>
+  <!-- 1 · Primera pantalla -->
+  <section class="bg-secondary pt-8 lg:pt-20">
+    <div class="contenedor">
+      <div class="grid gap-[22px] lg:grid-cols-2 lg:items-end lg:gap-16">
+        <div class="flex flex-col gap-[22px] lg:gap-[26px]">
+          <Antetitulo>Consultoría Integral 365 · Lima, Perú</Antetitulo>
+          <h1 class="[text-wrap:wrap] text-[46px] leading-none font-bold tracking-[-0.035em] text-foreground lg:text-[76px]">Integramos tu operación.</h1>
         </div>
-        <div class="flex max-w-[560px] gap-3.5">
-          <span class="w-[3px] shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
-          <p class="text-[15px] leading-relaxed text-body">
-            <strong class="text-foreground">Nuestro compromiso:</strong> evaluamos tu caso para hacerlo posible, acordamos por escrito qué incluye y te lo mostramos funcionando.
+        <div class="flex flex-col gap-[22px] lg:gap-6">
+          <p class="max-w-[600px] text-[17px] leading-[1.55] text-body lg:text-xl">
+            Software, automatización e inteligencia artificial que unen tus correos, Excel, aprobaciones y SAP en un solo sistema. Lo ves funcionar antes de invertir.
           </p>
+          <div class="grid gap-2.5 sm:grid-cols-2 sm:gap-4 lg:max-w-[560px]">
+            <a href={contacto} class={btnGrande}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+            <a href={ruta('services', 'es')} class={btnGrandeSec}><LayoutGrid aria-hidden="true" />Ver los servicios</a>
+          </div>
+          <div class="flex max-w-[560px] gap-3 lg:gap-3.5">
+            <Filete />
+            <p class="text-sm leading-normal text-body lg:text-[15px]">
+              <strong class="text-foreground">Nuestro compromiso:</strong> evaluamos tu caso para hacerlo posible, acordamos por escrito qué incluye y te lo mostramos funcionando.
+            </p>
+          </div>
         </div>
+      </div>
+
+      <div class="mt-[22px] lg:mt-14">
+        <LineaProduccion />
+      </div>
+
+      <!-- Empresa formal -->
+      <div class="mt-[22px] flex flex-col gap-1.5 border-t border-line py-4 text-[13px] text-body lg:mt-12 lg:flex-row lg:items-center lg:gap-7 lg:py-5 lg:text-sm">
+        <strong class="text-foreground">Consultoría Integral 365 E.I.R.L.</strong>
+        <span class="hidden lg:inline-flex"><Filete alto={18} /></span>
+        <span class="lg:hidden">RUC 20610886770 · Lima, Perú</span>
+        <span class="hidden lg:inline">RUC 20610886770</span>
+        <span class="hidden lg:inline-flex"><Filete alto={18} /></span>
+        <span class="hidden lg:inline">Lima, Perú</span>
+        <span class="hidden lg:inline-flex"><Filete alto={18} /></span>
+        <span>Contrato y factura electrónica</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · ¿Te suena familiar? -->
+  <section class="bg-background py-8 lg:py-24">
+    <div class="contenedor grid gap-3.5 lg:grid-cols-[4fr_8fr] lg:gap-16">
+      <div class="flex flex-col gap-3.5 lg:gap-4">
+        <Antetitulo>¿Te suena familiar?</Antetitulo>
+        <h2 class={h2}>Si algo de esto pasa en tu empresa, podemos ayudarte</h2>
+      </div>
+      <ul class="grid lg:grid-cols-2 lg:gap-x-12">
+        {
+          dolores.map((d) => (
+            <li class="flex gap-3.5 border-t border-line py-4 lg:gap-[18px] lg:py-[26px]">
+              <Filete />
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <p class="text-lg leading-[1.35] font-medium text-foreground lg:text-[22px]">«{d.frase}»</p>
+                <EnlaceFlecha href={ruta(d.key, 'es')} class="self-start text-sm lg:text-[15px]">{d.servicio}</EnlaceFlecha>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · Servicios -->
+  <section class="bg-secondary py-8 lg:py-24">
+    <div class="contenedor">
+      <div class="grid gap-4 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+        <div class="flex flex-col gap-4 lg:gap-[18px]">
+          <Antetitulo>Servicios</Antetitulo>
+          <h2 class={h2}>Qué hacemos</h2>
+          <p class={lead}>Siete servicios, una misma forma de trabajar. Si no sabes cuál necesitas, cuéntanos el problema y te lo decimos.</p>
+          <div class="hidden pt-2 lg:block">
+            <a href={ruta('services', 'es')} class={buttonVariants({ variant: 'contorno', size: 'cta' })}><LayoutGrid aria-hidden="true" />Ver los servicios</a>
+          </div>
+        </div>
+        <Ensamble />
+      </div>
+      <ul class="mt-4 grid overflow-hidden rounded-xl border border-border bg-card lg:mt-14 lg:grid-cols-2">
+        {
+          servicios.map((sv, i) => (
+            <li class:list={[i > 0 && 'border-t border-line', i === 1 && 'lg:border-t-0', i % 2 === 1 && 'lg:border-l lg:border-line', i === 6 && 'lg:col-span-2']}>
+              <a href={ruta(sv.key, 'es')} class="group grid h-full grid-cols-[30px_1fr] items-start gap-3.5 p-4 hover:bg-accent lg:grid-cols-[44px_1fr_24px] lg:items-center lg:gap-5 lg:px-7 lg:py-[22px]">
+                <IconoServicio id={sv.key} className="size-[26px] lg:size-[30px]" />
+                <span class="flex flex-col gap-1">
+                  <strong class="text-base text-foreground lg:text-[19px]">{sv.nombre}</strong>
+                  <span class="text-sm leading-normal text-body lg:text-base">{sv.linea}</span>
+                </span>
+                <ArrowRight className="hidden size-4 text-link transition-transform group-hover:translate-x-0.5 lg:block" strokeWidth={2.2} aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={ruta('services', 'es')} class={cn(buttonVariants({ variant: 'contorno', size: 'cta' }), 'mt-4 w-full lg:hidden')}><LayoutGrid aria-hidden="true" />Ver los servicios</a>
+    </div>
+  </section>
+
+  <!-- 4 · Soluciones propias -->
+  <section class="bg-background py-8 lg:py-24">
+    <div class="contenedor grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+      <div class="contents lg:flex lg:flex-col lg:gap-[18px]">
+        <h2 class={h2}>Soluciones propias</h2>
+        <p class={lead}>Sistemas que diseñamos y construimos nosotros, listos para adaptarse a tu operación.</p>
+        <div class="lg:hidden"><Muro /></div>
+        <ul>
+          {
+            soluciones.map((so) => (
+              <li class="flex gap-3 border-t border-line py-3.5 lg:gap-4 lg:py-[18px]">
+                <Filete />
+                <div class="flex flex-col gap-1 lg:gap-1.5">
+                  <h3 class="text-base leading-[1.3] font-bold text-foreground lg:text-lg">{so.t}</h3>
+                  <p class="text-sm leading-normal text-body lg:text-[15px]">{so.d}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="flex flex-col gap-4 pt-1.5 lg:flex-row lg:items-center lg:gap-[22px]">
+          <a href={contacto} class={cn(buttonVariants({ size: 'cta' }), 'w-full lg:w-auto')}><MessageCircle aria-hidden="true" />Conversemos sobre tu caso</a>
+          <EnlaceFlecha href={ruta('solutions', 'es')} class="self-start text-[15px] lg:self-auto">Ver las soluciones propias</EnlaceFlecha>
+        </div>
+      </div>
+      <div class="hidden lg:block"><Muro /></div>
+    </div>
+  </section>
+
+  <!-- 5 · Cómo trabajamos y Versión Cero -->
+  <section class="bg-secondary py-8 lg:py-24">
+    <div class="contenedor">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <div class="flex flex-col gap-4">
+          <Antetitulo>Cómo trabajamos</Antetitulo>
+          <h2 class={h2}>Método Integral: cinco etapas, sin sorpresas</h2>
+          <p class={lead}>Sabes qué recibes en cada etapa y decides si sigues.</p>
+        </div>
+        <EnlaceFlecha href={ruta('method', 'es')} class="self-start text-[15px] lg:self-auto">Ver cómo trabajamos</EnlaceFlecha>
+      </div>
+
+      <div id="version-cero" class="mt-8 grid gap-3.5 rounded-[14px] bg-band px-[22px] py-7 text-white lg:mt-16 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:rounded-2xl lg:px-14 lg:py-12">
+        <div class="flex flex-col gap-3.5 lg:gap-4">
+          <Antetitulo claro>Versión Cero</Antetitulo>
+          <h2 class="text-[26px] leading-[1.1] font-bold tracking-[-0.02em] text-white lg:text-4xl">Tu primera versión, funcionando, antes de invertir.</h2>
+          <p class="max-w-[760px] text-[15px] leading-[1.55] text-sobre-banda lg:text-[17px]">
+            No es una maqueta ni una presentación: es la parte más importante de tu proceso, funcionando, para que la pruebes con tu equipo. Si quieres seguir, te presentamos una propuesta con lo que incluye y su costo.
+          </p>
+          <ul class="flex flex-col gap-2 pt-1 text-sm lg:flex-row lg:items-center lg:gap-4 lg:text-[15px]">
+            {
+              condiciones.map((c, i) => (
+                <li class="flex items-center gap-2.5 lg:gap-4">
+                  <span class:list={['inline-flex', i === 0 && 'lg:hidden']}><Filete alto={16} claro /></span>
+                  {c}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <a href={contacto} class={cn(buttonVariants({ variant: 'aqua', size: 'cta-lg' }), 'w-full lg:w-auto')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Lo que puedes exigirnos -->
+  <section class="bg-background py-8 lg:py-24">
+    <div class="contenedor">
+      <div class="flex flex-col gap-4">
+        <Antetitulo>Por qué confiar</Antetitulo>
+        <h2 class={h2}>Lo que puedes exigirnos</h2>
+      </div>
+      <ul class="mt-6 grid gap-[22px] lg:mt-12 lg:grid-cols-3 lg:gap-x-14 lg:gap-y-12">
+        {
+          exigir.map((e) => (
+            <li class="flex gap-3.5 lg:gap-[18px]">
+              <Filete />
+              <div class="flex flex-col gap-1.5 lg:gap-2">
+                <h3 class="text-[17px] leading-[1.3] font-bold text-foreground lg:text-xl">{e.t}</h3>
+                <p class="text-sm leading-normal text-body lg:text-base">{e.d}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 · Preguntas frecuentes -->
+  <section class="bg-secondary py-8 lg:py-24">
+    <div class="contenedor grid gap-3.5 lg:grid-cols-[4fr_8fr] lg:gap-16">
+      <h2 class={h2}>Preguntas frecuentes</h2>
+      <Preguntas client:visible preguntas={preguntas} abierta={1} />
+    </div>
+  </section>
+
+  <!-- 8 · Cierre (conserva el ancla #contacto de la portada anterior) -->
+  <section id="contacto" class="bg-band py-8 text-white lg:py-[88px]">
+    <div class="contenedor grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
+      <div class="flex flex-col gap-4">
+        <h2 class="text-[32px] leading-[1.1] font-bold tracking-[-0.02em] text-white lg:text-5xl">Cuéntanos qué se te complica hoy.</h2>
+        <p class="text-base leading-[1.55] text-sobre-banda lg:text-[19px]">Te respondemos con una idea concreta de por dónde empezar.</p>
+      </div>
+      <div class="grid gap-2.5 lg:grid-cols-2 lg:gap-4">
+        <a href={contacto} class={cn(buttonVariants({ variant: 'aqua', size: 'cta-lg' }), 'w-full')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+        <a href={whatsappUrl(mensajeWhatsApp)} target="_blank" rel="noopener" class={cn(buttonVariants({ variant: 'contorno-blanco', size: 'cta-lg' }), 'w-full')}><IconoWhatsApp />Escribir por WhatsApp</a>
       </div>
     </div>
   </section>

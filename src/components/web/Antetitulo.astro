@@ -1,0 +1,13 @@
+---
+/** Antetítulo con filete (eyebrow de los tableros F3). */
+interface Props {
+  claro?: boolean;
+  class?: string;
+}
+const { claro = false, class: clase = '' } = Astro.props;
+---
+
+<p class:list={['inline-flex items-center gap-2.5 text-sm font-bold tracking-[0.02em]', claro ? 'text-aqua' : 'text-link', clase]}>
+  <span class:list={['h-4 w-1 shrink-0 rounded-[1px]', claro ? 'bg-aqua' : 'bg-primary']} aria-hidden="true"></span>
+  <slot />
+</p>

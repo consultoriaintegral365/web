@@ -1,0 +1,10 @@
+---
+/** Filete vertical turquesa (fil() de los tableros F3). */
+interface Props {
+  alto?: number;
+  claro?: boolean;
+}
+const { alto, claro = false } = Astro.props;
+---
+
+<span class:list={['w-1 shrink-0 rounded-[1px]', claro ? 'bg-aqua' : 'bg-primary', !alto && 'self-stretch']} style={alto ? `height:${alto}px` : undefined} aria-hidden="true"></span>

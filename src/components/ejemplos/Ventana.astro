@@ -1,0 +1,22 @@
+---
+/** Ventana de una pantalla de ejemplo: barra marino con el título y el rótulo
+ *  «Datos de ejemplo» (E3). Todo en HTML y CSS, cambia con el modo oscuro. */
+interface Props {
+  titulo: string;
+  sombra?: boolean;
+  class?: string;
+  /** Tamaño de letra de la barra (px). */
+  tam?: number;
+  /** Relleno interior (px); 0 para pantallas con su propio relleno. */
+  relleno?: number;
+}
+const { titulo, sombra = true, class: clase = '', tam = 12, relleno = 14 } = Astro.props;
+---
+
+<div class:list={['overflow-hidden rounded-xl border border-border bg-card text-foreground', sombra && 'shadow-ej', clase]} aria-hidden="true">
+  <div class="flex items-center justify-between bg-ej-cabeza text-white" style={`padding:${tam * 0.83}px ${tam * 1.17}px`}>
+    <span class="font-bold" style={`font-size:${tam}px`}>{titulo}</span>
+    <span class="text-ej-cabeza-texto" style={`font-size:${tam - 2}px`}>Datos de ejemplo</span>
+  </div>
+  <div style={`padding:${relleno}px`}><slot /></div>
+</div>

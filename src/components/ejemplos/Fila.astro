@@ -1,0 +1,12 @@
+---
+/** Fila «texto · estado» con línea arriba, dentro de una ventana de ejemplo. */
+interface Props {
+  texto: string;
+}
+const { texto } = Astro.props;
+---
+
+<div class="flex items-center justify-between gap-2.5 border-t border-line py-[7px] text-xs">
+  <span class="text-body">{texto}</span>
+  <slot />
+</div>

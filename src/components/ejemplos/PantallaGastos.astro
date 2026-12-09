@@ -1,0 +1,47 @@
+---
+import Ventana from './Ventana.astro';
+import Etiqueta from './Etiqueta.astro';
+
+/** Pantalla ficticia «Aprobación de gastos» (screen_gastos de la F3.1). */
+interface Props {
+  compacta?: boolean;
+  class?: string;
+}
+const { compacta = false, class: clase = '' } = Astro.props;
+const filas = [
+  { a: 'Materiales de instalación', b: 'S/ 3 450,00', e: 'Por aprobar', t: 'turquesa' as const },
+  { a: 'Alquiler de equipo', b: 'S/ 1 280,00', e: 'Aprobado', t: 'gris' as const },
+  { a: 'Transporte', b: 'S/ 640,00', e: 'Aprobado', t: 'gris' as const },
+];
+---
+
+<Ventana titulo="Aprobación de gastos" tam={13} relleno={0} class={clase}>
+  <div class="flex flex-col gap-3 px-5 py-[18px]">
+    <div class="flex items-baseline justify-between">
+      <span class="text-[17px] font-bold">Proyecto A-12</span>
+      <span class="text-xs text-muted-foreground">Solicitud n.º 0142</span>
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <div class="flex justify-between text-xs text-body"><span>Presupuesto disponible</span><strong class="text-foreground">S/ 18 200 de S/ 60 000</strong></div>
+      <div class="h-2 overflow-hidden rounded-md bg-ej-pista"><div class="h-full w-[70%] bg-ej-cabeza"></div></div>
+      <span class="text-[11px] text-muted-foreground">Con esta solicitud quedan S/ 14 750</span>
+    </div>
+    <div>
+      {
+        (compacta ? filas.slice(0, 1) : filas).map((f) => (
+          <div class="flex items-center justify-between border-t border-line py-[9px] text-[13px]">
+            <span class="text-body">{f.a}</span>
+            <span class="flex items-center gap-3.5">
+              <strong class="text-foreground">{f.b}</strong>
+              <Etiqueta tono={f.t} tam={11}>{f.e}</Etiqueta>
+            </span>
+          </div>
+        ))
+      }
+    </div>
+    <div class="flex gap-2.5 pt-1">
+      <span class="flex-1 rounded-[7px] bg-primary p-2.5 text-center text-[13px] font-bold text-white">Aprobar</span>
+      <span class="flex-1 rounded-[7px] border-[1.5px] border-foreground p-[9px] text-center text-[13px] font-bold">Observar</span>
+    </div>
+  </div>
+</Ventana>

@@ -1,0 +1,61 @@
+---
+import Etiqueta from './Etiqueta.astro';
+import Fila from './Fila.astro';
+
+/** Tarjetas de las etapas del Método Integral (tablero F3.1, pieza B), que
+ *  comparten la línea de producción de la portada y la portada en inglés.
+ *  Ilustración: quien la use la oculta a los lectores de pantalla. */
+interface Props {
+  tipo: 'boceto' | 'criterios' | 'muestra' | 'operacion';
+  class?: string;
+}
+const { tipo, class: clase } = Astro.props;
+const criterios = ['Cada gasto muestra el saldo del proyecto', 'Aprueba quien corresponde al monto', 'Avisa por correo al aprobar'];
+---
+
+{
+  tipo === 'boceto' && (
+    <div class:list={['flex flex-col gap-[7px] rounded-[10px] border-[1.5px] border-dashed border-muted-foreground bg-card p-3', clase]}>
+      <span class="h-[9px] w-[60%] rounded-[3px] bg-line" />
+      <span class="h-7 rounded bg-ej-gris" />
+      <span class="h-[9px] w-[80%] rounded-[3px] bg-line" />
+      <span class="h-[9px] w-1/2 rounded-[3px] bg-line" />
+      <span class="h-[22px] w-[45%] rounded-[5px] bg-line" />
+    </div>
+  )
+}
+{
+  tipo === 'criterios' && (
+    <div class:list={['flex flex-col gap-[7px] rounded-[10px] border border-border bg-card p-3', clase]}>
+      <strong class="text-xs">Criterios de aceptación</strong>
+      {criterios.map((c) => (
+        <div class="flex items-start gap-1.5 text-[11px] leading-snug">
+          <span class="font-bold text-link">✓</span>
+          <span>{c}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+{
+  tipo === 'muestra' && (
+    <div class:list={['flex flex-col gap-2 rounded-[10px] border-[1.5px] border-primary bg-card p-3', clase]}>
+      <strong class="text-xs">Proyecto A-12</strong>
+      <div class="h-1.5 rounded bg-ej-pista">
+        <div class="h-full w-[70%] rounded bg-ej-cabeza" />
+      </div>
+      <span class="text-[11px] text-body">Materiales · S/ 3 450</span>
+      <span class="rounded-md bg-primary p-1.5 text-center text-[11px] font-bold text-white">Aprobar</span>
+    </div>
+  )
+}
+{
+  tipo === 'operacion' && (
+    <div class:list={['flex flex-col gap-2 rounded-[10px] border border-border bg-card p-3', clase]}>
+      <strong class="text-xs">En operación</strong>
+      <Fila texto="Solicitudes del mes"><Etiqueta>214</Etiqueta></Fila>
+      <Fila texto="Ajuste pedido"><Etiqueta>Atendido</Etiqueta></Fila>
+      <span class="text-[10px] text-muted-foreground">Soporte 365 al día</span>
+    </div>
+  )
+}

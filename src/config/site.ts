@@ -21,6 +21,8 @@ export const site = {
 
   /** RUC. Confirmado por el usuario el 2026-09-18 y validado por dígito verificador. */
   taxId: '20610886770',
+  /** Consulta RUC pública de SUNAT, para verificar el RUC (portada en inglés). */
+  consultaRuc: 'https://e-consultaruc.sunat.gob.pe/cl-ti-itmrconsruc/FrameCriterioBusquedaWeb.jsp',
 
   /**
    * Domicilio. `street` se omite deliberadamente (decisión del usuario,

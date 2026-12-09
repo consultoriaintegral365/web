@@ -1,0 +1,12 @@
+---
+import Ventana from './Ventana.astro';
+import Fila from './Fila.astro';
+import Etiqueta from './Etiqueta.astro';
+---
+
+<Ventana titulo="Robot · T-Registro">
+  <Fila texto="Altas registradas"><Etiqueta>128 de 130</Etiqueta></Fila>
+  <Fila texto="Bajas registradas"><Etiqueta>12 de 12</Etiqueta></Fila>
+  <Fila texto="Requieren revisión"><Etiqueta tono="aviso">2</Etiqueta></Fila>
+  <div class="pt-1.5 text-[10px] text-muted-foreground">Terminó a las 07:42 · aviso enviado a RR. HH.</div>
+</Ventana>

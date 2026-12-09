@@ -1,0 +1,36 @@
+---
+import Ventana from './Ventana.astro';
+import Etiqueta from './Etiqueta.astro';
+
+/** Pantalla ficticia «Contratos» (screen_contratos de la F3.1). */
+interface Props {
+  n?: number;
+  class?: string;
+}
+const { n = 4, class: clase = '' } = Astro.props;
+const filas = [
+  { a: 'Arrendamiento de almacén', e: 'Vigente', d: 'Vence 30/09/2027', t: 'gris' as const },
+  { a: 'Mantenimiento de equipos', e: 'Por vencer', d: 'Vence en 28 días', t: 'aviso' as const },
+  { a: 'Licencias de software', e: 'En revisión', d: 'Legal · 2 observaciones', t: 'turquesa' as const },
+  { a: 'Transporte de personal', e: 'Solicitud', d: 'Área de Operaciones', t: 'marino' as const },
+].slice(0, n);
+---
+
+<Ventana titulo="Contratos" tam={13} relleno={0} class={clase}>
+  <div class="flex gap-2 px-[18px] py-3.5 text-xs">
+    <span class="rounded-full bg-ej-cabeza px-3 py-[5px] font-bold text-white">Todos · 24</span>
+    <span class="rounded-full border border-border px-3 py-[5px]">Por vencer · 3</span>
+    <span class="rounded-full border border-border px-3 py-[5px]">En revisión · 2</span>
+  </div>
+  {
+    filas.map((f) => (
+      <div class="grid grid-cols-[1.6fr_1fr_1.3fr] items-center gap-2.5 border-t border-line px-[18px] py-[11px] text-[13px]">
+        <strong>{f.a}</strong>
+        <span>
+          <Etiqueta tono={f.t} tam={11}>{f.e}</Etiqueta>
+        </span>
+        <span class="text-body">{f.d}</span>
+      </div>
+    ))
+  }
+</Ventana>

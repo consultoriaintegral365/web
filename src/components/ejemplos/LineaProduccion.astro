@@ -1,0 +1,69 @@
+---
+import PantallaGastos from './PantallaGastos.astro';
+import TarjetaEtapa from './TarjetaEtapa.astro';
+
+/** «Línea de producción» de la primera pantalla (F3.1, pieza B): la misma
+ *  solución avanza por las cinco etapas del Método Integral. Horizontal en
+ *  computadora y vertical en el celular. Ilustración: los lectores de pantalla
+ *  leen solo la lista de etapas. */
+const etapas = ['Entendemos', 'Establecemos los criterios de aceptación', 'Te mostramos', 'Construimos', 'Operamos contigo'];
+---
+
+
+<div class="linea">
+  <ol class="sr-only">
+    {etapas.map((e) => <li>{e}</li>)}
+  </ol>
+
+  <!-- Computadora -->
+  <div class="hidden flex-col gap-4 lg:flex" aria-hidden="true">
+    <div class="grid grid-cols-5 items-end gap-7">
+      <div class="flex h-[190px] flex-col justify-end">
+        <TarjetaEtapa tipo="boceto" />
+      </div>
+      <div class="flex h-[190px] flex-col justify-end">
+        <TarjetaEtapa tipo="criterios" />
+      </div>
+      <div class="flex h-[190px] flex-col justify-end">
+        <TarjetaEtapa tipo="muestra" />
+      </div>
+      <div class="flex h-[190px] flex-col justify-end">
+        <div style="zoom:0.7"><PantallaGastos compacta /></div>
+      </div>
+      <div class="flex h-[190px] flex-col justify-end">
+        <TarjetaEtapa tipo="operacion" />
+      </div>
+    </div>
+    <div class="relative grid grid-cols-5 gap-7">
+      <span class="absolute top-[7px] right-2 left-2 h-[3px] bg-primary"></span>
+      {
+        etapas.map((e, i) => (
+          <div class="relative flex flex-col gap-1.5">
+            <span class:list={['size-[17px] rounded-full border-[3px] border-primary', i === 2 ? 'bg-primary' : 'bg-card']} />
+            <strong class="text-[15px] leading-snug">{i + 1}. {e}</strong>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Celular -->
+  <div class="lg:hidden" aria-hidden="true">
+    {
+      etapas.map((e, i) => (
+        <div class:list={['relative grid grid-cols-[20px_1fr] gap-3', i < 4 && 'pb-[18px]']}>
+          {i < 4 && <span class="absolute top-[18px] bottom-0 left-2 w-[3px] bg-primary" />}
+          <span class:list={['relative z-[1] mt-px size-[13px] rounded-full border-[3px] border-primary', i === 2 ? 'bg-primary' : 'bg-card']} />
+          <div class="flex flex-col gap-2.5">
+            <strong class="text-[15px] leading-snug">{i + 1}. {e}</strong>
+            {i === 0 && <TarjetaEtapa tipo="boceto" />}
+            {i === 1 && <TarjetaEtapa tipo="criterios" />}
+            {i === 2 && <TarjetaEtapa tipo="muestra" />}
+            {i === 3 && <div style="zoom:0.8"><PantallaGastos compacta /></div>}
+            {i === 4 && <TarjetaEtapa tipo="operacion" />}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>

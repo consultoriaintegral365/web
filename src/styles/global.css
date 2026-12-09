@@ -40,6 +40,18 @@
   --line: #d5dee8; /* separadores */
   --band: #1d3b63; /* banda marino del cierre */
   --icono-acento: #0d7f78;
+
+  /* Pantallas de ejemplo (portada y soluciones): mismos tonos de los tableros F3 */
+  --ej-cabeza: #1d3b63; /* barra de título de cada pantalla */
+  --ej-cabeza-texto: #c9d6e6;
+  --ej-gris: #eef1f5; /* fondo de etiqueta neutra */
+  --ej-pista: #e6ecf3; /* barras de progreso, etiqueta marino */
+  --ej-lateral: #f5f8fb;
+  --ej-aviso: #8a5a00;
+  --ej-aviso-fondo: #fbf1dd;
+  --ej-sombra: 0 16px 36px rgba(29, 59, 99, 0.14);
+  --aqua: #5cd6c8;
+  --sobre-banda: #e4ecf5;
 }
 
 .dark {
@@ -67,6 +79,15 @@
   --line: #24384f;
   --band: #24497a;
   --icono-acento: #5cd6c8;
+
+  --ej-cabeza: #24497a;
+  --ej-cabeza-texto: #c9d6e6;
+  --ej-gris: #1b2f4a;
+  --ej-pista: #1b2f4a;
+  --ej-lateral: #172a42;
+  --ej-aviso: #f0c060;
+  --ej-aviso-fondo: #3a2e12;
+  --ej-sombra: 0 16px 36px rgba(0, 0, 0, 0.35);
 }
 
 @theme inline {
@@ -96,6 +117,16 @@
   --color-body: var(--body);
   --color-line: var(--line);
   --color-band: var(--band);
+  --color-aqua: var(--aqua);
+  --color-sobre-banda: var(--sobre-banda);
+  --color-ej-cabeza: var(--ej-cabeza);
+  --color-ej-cabeza-texto: var(--ej-cabeza-texto);
+  --color-ej-gris: var(--ej-gris);
+  --color-ej-pista: var(--ej-pista);
+  --color-ej-lateral: var(--ej-lateral);
+  --color-ej-aviso: var(--ej-aviso);
+  --color-ej-aviso-fondo: var(--ej-aviso-fondo);
+  --shadow-ej: var(--ej-sombra);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);

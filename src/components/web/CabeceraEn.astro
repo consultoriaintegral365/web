@@ -1,5 +1,5 @@
 ---
-import { Send } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import Logo from './Logo.astro';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -16,12 +16,12 @@ const s = t('en');
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-  <div class="contenedor flex h-16 items-center justify-between gap-6 lg:h-[84px]">
+  <div class="contenedor flex h-16 items-center justify-between gap-3 sm:gap-6 lg:h-[84px]">
     <Logo href={ruta('home', 'en')} alto="h-4 sm:h-[21px]" />
-    <nav class="flex items-center gap-5 sm:gap-8">
-      <a href={espanol} hreflang="es-PE" lang="es" class="text-base font-medium text-foreground hover:text-link">{s.nav.spanish}</a>
-      <a href={`${ruta('home', 'en')}#contact`} class={cn(buttonVariants({ size: 'cta' }))}>
-        <Send aria-hidden="true" />
+    <nav class="flex items-center gap-4 sm:gap-8">
+      <a href={espanol} hreflang="es-PE" lang="es" class="text-[15px] font-medium text-foreground hover:text-link sm:text-base">{s.nav.spanish}</a>
+      <a href={`${ruta('home', 'en')}#contact`} class={cn(buttonVariants({ size: 'cta' }), 'max-sm:h-10 max-sm:px-3.5 max-sm:text-sm')}>
+        <MessageCircle aria-hidden="true" />
         {s.nav.cta}
       </a>
     </nav>

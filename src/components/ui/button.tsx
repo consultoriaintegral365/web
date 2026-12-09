@@ -18,6 +18,9 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
         // CI365: secundario de los mockups (borde marino de 1,5 px, fondo de la página).
+        // CI365: sobre la banda marino (cierre y Versión Cero).
+        aqua: "bg-aqua text-[#1d3b63] hover:bg-aqua/85",
+        "contorno-blanco": "border-[1.5px] border-white bg-transparent text-white hover:bg-white/10",
         contorno:
           "border-[1.5px] border-foreground bg-background text-foreground hover:bg-accent dark:border-foreground/80",
       },

@@ -1,0 +1,16 @@
+---
+/** Etiqueta de estado dentro de las pantallas de ejemplo (tableros F3). */
+interface Props {
+  tono?: 'turquesa' | 'marino' | 'gris' | 'aviso';
+  tam?: number;
+}
+const { tono = 'turquesa', tam = 10 } = Astro.props;
+const tonos = {
+  turquesa: 'bg-accent text-link',
+  marino: 'bg-ej-pista text-foreground',
+  gris: 'bg-ej-gris text-muted-foreground',
+  aviso: 'bg-ej-aviso-fondo text-ej-aviso',
+};
+---
+
+<span class:list={['rounded-full font-bold whitespace-nowrap', tonos[tono]]} style={`font-size:${tam}px;padding:${tam * 0.2}px ${tam * 0.8}px`}><slot /></span>

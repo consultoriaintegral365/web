@@ -1,0 +1,61 @@
+---
+import PantallaContratos from './PantallaContratos.astro';
+import PantallaGastos from './PantallaGastos.astro';
+import VentanaBI from './VentanaBI.astro';
+import VentanaRobot from './VentanaRobot.astro';
+import VentanaAvisos from './VentanaAvisos.astro';
+
+/** «Muro de soluciones» (F3.1, pieza A): varias pantallas escalonadas en
+ *  computadora; en el celular, dos pantallas que se deslizan. Ilustración. */
+---
+
+<!-- Computadora -->
+<div class="hidden rounded-2xl bg-secondary px-8 py-9 lg:block" aria-hidden="true">
+  <div class="relative h-[520px]">
+    <div class="absolute top-0 left-0 w-[310px]"><div style="zoom:0.74"><PantallaContratos n={3} /></div></div>
+    <div class="absolute top-0 right-0 w-[250px]"><VentanaBI /></div>
+    <div class="absolute top-[300px] left-0 z-[1] w-[250px]"><VentanaAvisos /></div>
+    <div class="absolute top-[300px] right-0 z-[4] w-[250px]"><VentanaRobot /></div>
+    <div class="absolute top-[170px] left-[150px] z-[3] w-[290px]"><div style="zoom:0.76"><PantallaGastos compacta /></div></div>
+  </div>
+</div>
+
+<!-- Celular: se desliza de lado (Carousel del tablero F3.1) -->
+<div class="muro-celular flex flex-col gap-3 overflow-hidden rounded-[14px] bg-secondary pt-[18px] pb-3.5 lg:hidden" aria-hidden="true">
+  <div class="muro-pista flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div class="w-[270px] shrink-0 snap-start"><div style="zoom:0.7"><PantallaContratos n={3} /></div></div>
+    <div class="w-[230px] shrink-0 snap-start"><VentanaBI /></div>
+    <div class="w-[230px] shrink-0 snap-start"><VentanaRobot /></div>
+    <div class="w-[230px] shrink-0 snap-start"><VentanaAvisos /></div>
+  </div>
+  <div class="flex justify-center gap-1.5">
+    {[0, 1, 2, 3].map((i) => <span class:list={['muro-punto h-[7px] rounded-full transition-all', i === 0 ? 'w-[18px] bg-ej-cabeza' : 'w-[7px] bg-border']} />)}
+  </div>
+</div>
+
+<script>
+  // Puntos del carrusel: marcan la pantalla que está a la vista.
+  for (const muro of document.querySelectorAll<HTMLElement>('.muro-celular')) {
+    const pista = muro.querySelector<HTMLElement>('.muro-pista')!;
+    const puntos = [...muro.querySelectorAll<HTMLElement>('.muro-punto')];
+    const items = [...pista.children] as HTMLElement[];
+    pista.addEventListener(
+      'scroll',
+      () => {
+        const x = pista.scrollLeft;
+        let activo = 0;
+        items.forEach((it, i) => {
+          if (it.offsetLeft - pista.offsetLeft - 12 <= x + 4) activo = i;
+        });
+        if (pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 4) activo = items.length - 1;
+        puntos.forEach((p, i) => {
+          p.classList.toggle('w-[18px]', i === activo);
+          p.classList.toggle('bg-ej-cabeza', i === activo);
+          p.classList.toggle('w-[7px]', i !== activo);
+          p.classList.toggle('bg-border', i !== activo);
+        });
+      },
+      { passive: true },
+    );
+  }
+</script>

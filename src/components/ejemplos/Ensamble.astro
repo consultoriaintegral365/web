@@ -1,0 +1,73 @@
+---
+import { IconoServicio } from '@/components/web/IconoServicio';
+import PantallaGastos from './PantallaGastos.astro';
+
+/** «Piezas que se ensamblan» (F3.1, pieza C): módulos que encajan en un solo
+ *  sistema. Ilustración. */
+const modulos = [
+  { id: 'automatizacion-microsoft-365', t: 'Aprobaciones', d: 'desde Teams o el correo' },
+  { id: 'automatizacion-rpa', t: 'Robot', d: 'registra en SAP' },
+  { id: 'inteligencia-de-negocios', t: 'Tablero', d: 'números al día' },
+  { id: 'inteligencia-artificial', t: 'Asistente', d: 'lee documentos' },
+];
+const kpis = [
+  ['Robot', '128 altas'],
+  ['Ventas del mes', 'S/ 412 k'],
+];
+---
+
+<div aria-hidden="true">
+  <!-- Computadora -->
+  <div class="hidden grid-cols-[200px_40px_1fr] items-center lg:grid">
+    <div class="flex flex-col gap-2.5">
+      {
+        modulos.map((m) => (
+          <div class="flex items-center gap-2.5 rounded-[10px] border border-border bg-card px-3.5 py-3">
+            <IconoServicio id={m.id} className="size-6 shrink-0" />
+            <div class="flex flex-col"><strong class="text-[13px]">{m.t}</strong><span class="text-[11px] text-muted-foreground">{m.d}</span></div>
+          </div>
+        ))
+      }
+    </div>
+    <svg width="40" height="300" viewBox="0 0 40 300" fill="none" class="stroke-primary" stroke-width="2"><path d="M0 40 H20 V260 H0 M0 112 H20 M0 188 H20 M20 150 H40" /></svg>
+    <div class="overflow-hidden rounded-[14px] border-2 border-ej-cabeza bg-card shadow-ej">
+      <div class="flex items-center justify-between bg-ej-cabeza px-4 py-3 text-white"><span class="text-[13px] font-bold">Tu sistema</span><span class="text-[10px] text-ej-cabeza-texto">Datos de ejemplo</span></div>
+      <div class="grid min-h-[300px] grid-cols-[120px_1fr]">
+        <div class="flex flex-col gap-2 border-r border-line bg-ej-lateral p-3 text-xs">
+          <strong class="text-link">Aprobaciones</strong><span>Contratos</span><span>Robots</span><span>Tableros</span><span>Asistente</span>
+        </div>
+        <div class="flex flex-col gap-2.5 p-3">
+          <div style="zoom:0.62"><PantallaGastos compacta /></div>
+          <div class="flex gap-2">
+            {kpis.map(([a, b]) => <div class="flex-1 rounded-lg border border-line p-2 text-[10px] text-muted-foreground">{a}<div class="text-sm font-bold text-foreground">{b}</div></div>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celular -->
+  <div class="flex flex-col lg:hidden">
+    <div class="grid grid-cols-2 gap-2">
+      {
+        modulos.map((m) => (
+          <div class="flex items-center gap-2 rounded-[9px] border border-border bg-card px-2.5 py-[9px]">
+            <IconoServicio id={m.id} className="size-5 shrink-0" />
+            <div class="flex flex-col"><strong class="text-xs">{m.t}</strong><span class="text-[10px] text-muted-foreground">{m.d}</span></div>
+          </div>
+        ))
+      }
+    </div>
+    <svg class="h-[30px] w-full stroke-primary" viewBox="0 0 350 30" preserveAspectRatio="none" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"><path d="M86 0 V12 H264 V0 M175 12 V30" vector-effect="non-scaling-stroke" /></svg>
+    <div class="overflow-hidden rounded-xl border-2 border-ej-cabeza bg-card shadow-ej">
+      <div class="flex items-center justify-between bg-ej-cabeza px-3 py-2.5 text-white"><span class="text-xs font-bold">Tu sistema</span><span class="text-[10px] text-ej-cabeza-texto">Datos de ejemplo</span></div>
+      <div class="flex gap-3.5 border-b border-line bg-ej-lateral px-3 py-[9px] text-[11px]"><strong class="text-link">Aprobaciones</strong><span>Contratos</span><span>Robots</span><span>Tableros</span></div>
+      <div class="flex flex-col gap-2 p-2.5">
+        <div style="zoom:0.72"><PantallaGastos compacta /></div>
+        <div class="flex gap-2">
+          {kpis.map(([a, b]) => <div class="flex-1 rounded-lg border border-line p-[7px] text-[10px] text-muted-foreground">{a}<div class="text-[13px] font-bold text-foreground">{b}</div></div>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
