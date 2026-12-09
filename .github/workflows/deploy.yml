@@ -49,14 +49,20 @@ jobs:
       - name: Instalar dependencias
         run: npm install --no-audit --no-fund
 
-      # Variables públicas del sitio (no son secretos: acaban en el HTML). Si no
-      # están definidas en Settings > Secrets and variables > Actions > Variables,
-      # el sitio se construye sin formulario ni medición.
+      # Variables públicas del sitio (no son secretos: acaban en el HTML). Se
+      # definen en Settings > Secrets and variables > Actions > Variables. Sin
+      # ellas, el sitio se construye con el formulario apagado (los botones llevan
+      # a /contacto/) y sin medición.
+      #   PUBLIC_FORMULARIO      real = formulario encendido (necesita el endpoint)
+      #   PUBLIC_LEADS_ENDPOINT  URL del Worker de solicitudes, sin barra final
+      #   PUBLIC_MEDICION        si = medición mínima por canal encendida
+      # Se encienden recién con la política aprobada por el abogado (B3).
       - name: Construir con Astro
         run: npm run build
         env:
+          PUBLIC_FORMULARIO: ${{ vars.PUBLIC_FORMULARIO }}
           PUBLIC_LEADS_ENDPOINT: ${{ vars.PUBLIC_LEADS_ENDPOINT }}
-          PUBLIC_UMAMI_ID: ${{ vars.PUBLIC_UMAMI_ID }}
+          PUBLIC_MEDICION: ${{ vars.PUBLIC_MEDICION }}
 
       - name: Subir el artefacto
         uses: actions/upload-pages-artifact@v5

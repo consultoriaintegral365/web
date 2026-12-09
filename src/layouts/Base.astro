@@ -7,6 +7,7 @@ import Migas, { type Miga } from '@/components/web/Migas.astro';
 import PieEn from '@/components/web/PieEn.astro';
 import VentanaVersionCero from '@/components/web/VentanaVersionCero';
 import { MODO_FORMULARIO, propsFormulario } from '@/config/formulario';
+import { MEDICION_ACTIVA } from '@/lib/medicion';
 import { site } from '@/config/site';
 import { LOCALE_META } from '@/i18n/config';
 import { alternates, defaultAlternateLocale, hasRoute, localizedPath } from '@/i18n/utils';
@@ -173,5 +174,13 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
 
     {locale === 'en' ? <PieEn routeKey={routeKey} /> : <Pie routeKey={routeKey} />}
     {MODO_FORMULARIO !== 'apagado' && <VentanaVersionCero client:idle {...propsFormulario(locale)} />}
+    {
+      MEDICION_ACTIVA && (
+        <script>
+          import { iniciarMedicion } from '@/lib/medicion';
+          iniciarMedicion();
+        </script>
+      )
+    }
   </body>
 </html>

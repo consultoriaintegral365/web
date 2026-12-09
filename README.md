@@ -41,6 +41,28 @@ Producción compila sin `PUBLIC_FORMULARIO`, así que el formulario está apagad
 hasta que la captura real y la política de privacidad estén aprobadas. Ver
 `.env.example`.
 
+**Medición mínima por canal** (`src/lib/medicion.ts`): con `PUBLIC_MEDICION=si`
+cuenta solo tres clics (Versión Cero, WhatsApp y correo), sin cookies, sin
+almacenamiento en el navegador ni identificador de sesión, y respeta «No
+rastrear». Apagada por defecto.
+
+## Worker de solicitudes (`worker/`)
+
+Recibe el formulario y la medición, los valida y los escribe en dos listas de
+SharePoint con Microsoft Graph, con una app de permiso mínimo (`Sites.Selected`).
+No guarda nada por sí mismo.
+
+```bash
+cd worker
+npm test               # pruebas automáticas, sin credenciales
+npx wrangler deploy    # despliegue
+```
+
+Los identificadores de Microsoft 365 y el secreto **no van en el repositorio**:
+se cargan como secretos de Cloudflare (`npx wrangler secret put …`, ver
+`worker/wrangler.toml`). `worker/m365/preparar-sharepoint.ps1` crea las listas y
+concede el permiso de la app solo sobre el sitio.
+
 ## Estructura
 
 ```
@@ -68,6 +90,7 @@ public/
   CNAME                Dominio propio para GitHub Pages
   og/                  Imagen para compartir en redes (una por idioma)
   marca/               Logotipo para los datos estructurados
+worker/                Worker de solicitudes y script de SharePoint
 scripts/
   audit-design.mjs     Auditoría del sistema de diseño anterior; no refleja el diseño actual
 ```

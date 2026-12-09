@@ -1,0 +1,29 @@
+# Worker de solicitudes «Solicita tu Versión Cero» (B2). Despliegue desde esta carpeta:
+#   npx wrangler deploy
+# Los identificadores de Microsoft 365 y el secreto NO van aquí: este repositorio es
+# público. Se cargan una sola vez como secretos de Cloudflare (los escribe el dueño):
+#   npx wrangler secret put TENANT_ID
+#   npx wrangler secret put CLIENT_ID
+#   npx wrangler secret put CLIENT_SECRET
+#   npx wrangler secret put SITE_ID
+#   npx wrangler secret put LEADS_LIST_ID
+#   npx wrangler secret put EVENTS_LIST_ID
+
+name = "ci365-leads"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+# Orígenes que pueden llamar al Worker.
+ALLOWED_ORIGINS = "https://consultoriaintegral365.com,https://staging.consultoriaintegral365.com"
+# Orígenes de prueba: lo que llega desde aquí se guarda con Estado «Prueba».
+TEST_ORIGINS = "https://staging.consultoriaintegral365.com"
+
+# Límite de envíos por IP, dentro del propio Worker. La dirección workers.dev no
+# pasa por las reglas WAF de la zona, así que el límite va aquí. 10 por minuto
+# alcanza para una persona y frena el envío masivo.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
