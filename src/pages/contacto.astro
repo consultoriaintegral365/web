@@ -1,0 +1,147 @@
+---
+import { Mail, Rocket } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import Antetitulo from '@/components/web/Antetitulo.astro';
+import Filete from '@/components/web/Filete.astro';
+import { IconoWhatsApp } from '@/components/web/IconoWhatsApp';
+import FormularioPaso1 from '@/components/ejemplos/FormularioPaso1.astro';
+import TarjetaEtapa from '@/components/ejemplos/TarjetaEtapa.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { H2, MENSAJE_WHATSAPP } from '@/config/contenido';
+import { site, whatsappUrl } from '@/config/site';
+import { localizedPath as ruta } from '@/i18n/utils';
+
+/* Contacto (F5.4). Textos: tanda 4. Diseño: tablero F3.4. Sin el cierre común:
+ * la página ya es el cierre. El formulario de verdad llega en la F5.5. */
+const whatsapp = whatsappUrl(MENSAJE_WHATSAPP);
+const correo = `mailto:${site.email.general}`;
+const migas = [
+  { nombre: 'Inicio', href: ruta('home', 'es') },
+  { nombre: 'Contacto', href: ruta('contact', 'es') },
+];
+const schema = [
+  {
+    '@type': 'ContactPage',
+    '@id': `${site.url}/contacto/#webpage`,
+    url: `${site.url}/contacto/`,
+    name: 'Contacto',
+    about: { '@id': `${site.url}/#organization` },
+    inLanguage: 'es-PE',
+  },
+];
+const pasos = [
+  { t: '1. Te respondemos', d: 'En un día hábil, por el medio que elegiste.' },
+  { t: '2. Conversamos', d: 'Con quienes viven el problema, para entender el proceso real.' },
+  { t: '3. Evaluamos tu caso para hacerlo posible', d: 'Y te proponemos por dónde empezar, con tu Versión Cero.' },
+];
+const caja = 'flex flex-col gap-2 rounded-xl border border-border bg-card p-5 lg:p-7';
+const h3 = 'text-[17px] leading-[1.3] font-bold text-foreground lg:text-[21px]';
+const texto = 'text-sm leading-normal text-body lg:text-base';
+const boton = 'mt-auto w-full';
+---
+
+<Base
+  locale="es"
+  routeKey="contact"
+  title="Contacto"
+  description="Escríbenos por el formulario, WhatsApp o correo. Cuéntanos qué se te complica hoy y te respondemos con una idea concreta de por dónde empezar."
+  migas={migas}
+  schema={schema}
+>
+  <!-- Primera pantalla -->
+  <section class="bg-secondary pt-7 pb-8 lg:pt-[72px] lg:pb-20">
+    <div class="contenedor grid grid-cols-[minmax(0,1fr)] gap-7 lg:grid-cols-[minmax(0,1fr)_520px] lg:items-center lg:gap-16">
+      <div class="flex flex-col gap-[18px] lg:gap-6">
+        <Antetitulo>Contacto</Antetitulo>
+        <h1 class="[text-wrap:wrap] text-[34px] leading-[1.05] font-bold tracking-[-0.03em] text-foreground lg:text-[60px] lg:leading-[1.03]">Cuéntanos qué se te complica hoy</h1>
+        <p class="max-w-[520px] text-base leading-[1.55] text-body lg:text-xl">Te respondemos con una idea concreta de por dónde empezar. Elige el medio que te quede más cómodo.</p>
+      </div>
+      <div id="formulario" class="hidden scroll-mt-24 lg:block" aria-hidden="true"><FormularioPaso1 /></div>
+    </div>
+  </section>
+
+  <!-- Tres formas de escribirnos -->
+  <section class="bg-background py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class={H2}>Tres formas de escribirnos</h2>
+      <div class="mt-5 grid gap-4 lg:mt-8 lg:grid-cols-3 lg:gap-6">
+        <div class={caja}>
+          <h3 class={h3}>Formulario</h3>
+          <p class={texto}>Cuatro preguntas cortas para entender tu caso.</p>
+          <div class="my-3 flex flex-col gap-2 rounded-lg border border-border px-3.5 py-3" aria-hidden="true">
+            <span class="text-[11px] text-muted-foreground">Paso 1 de 4</span>
+            <div class="grid grid-cols-4 gap-1.5"><span class="h-1 rounded bg-primary"></span><span class="h-1 rounded bg-line"></span><span class="h-1 rounded bg-line"></span><span class="h-1 rounded bg-line"></span></div>
+            <strong class="text-[13px] text-foreground">¿Qué te gustaría resolver?</strong>
+          </div>
+          <a href="#formulario" class={cn(buttonVariants({ size: 'cta' }), boton)}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+        </div>
+        <div class={caja}>
+          <h3 class={h3}>WhatsApp</h3>
+          <p class={texto}>Escríbenos al número de la empresa.</p>
+          <div class="my-3 flex flex-col items-end gap-1 lg:pl-6" aria-hidden="true">
+            <span class="rounded-lg rounded-tr-sm bg-accent px-3 py-2 text-[13px] leading-snug text-foreground">{MENSAJE_WHATSAPP.trim()}</span>
+            <span class="text-[10px] text-muted-foreground">09:41 ✓✓</span>
+          </div>
+          <a href={whatsapp} class={cn(buttonVariants({ variant: 'contorno', size: 'cta' }), boton)}><IconoWhatsApp className="size-[18px]" />Escribir por WhatsApp</a>
+        </div>
+        <div class={caja}>
+          <h3 class={h3}>Correo</h3>
+          <p class={texto}>Para enviarnos documentos o detalles.</p>
+          <div class="my-3 rounded-lg border border-border text-[13px]" aria-hidden="true">
+            <div class="flex gap-3 px-3 py-2"><span class="w-12 text-muted-foreground">Para</span><span class="text-foreground">Consultoría Integral 365</span></div>
+            <div class="flex gap-3 border-t border-line px-3 py-2"><span class="w-12 text-muted-foreground">Adjunto</span><span class="text-foreground">proceso-de-compras.xlsx</span></div>
+            <div class="flex flex-col gap-1.5 border-t border-line px-3 py-3"><span class="h-1.5 w-4/5 rounded bg-line"></span><span class="h-1.5 w-1/2 rounded bg-line"></span></div>
+          </div>
+          <a href={correo} class={cn(buttonVariants({ variant: 'contorno', size: 'cta' }), boton)}><Mail aria-hidden="true" />Escribir un correo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qué pasa después -->
+  <section class="bg-secondary py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class={H2}>Qué pasa después</h2>
+      <div class="mt-10 hidden grid-cols-3 items-end gap-12 lg:grid" aria-hidden="true">
+        <div class="flex flex-col gap-2 rounded-[10px] border border-border bg-card p-3">
+          <div class="flex justify-between text-xs"><strong>Consultoría Integral 365</strong><span class="text-muted-foreground">10:15</span></div>
+          <span class="h-1.5 w-[85%] rounded bg-line"></span><span class="h-1.5 w-[65%] rounded bg-line"></span>
+          <span class="self-start rounded bg-accent px-2 py-0.5 text-[10px] font-bold text-link">Respondido</span>
+        </div>
+        <TarjetaEtapa tipo="boceto" />
+        <TarjetaEtapa tipo="muestra" />
+      </div>
+      <ol class="mt-5 flex flex-col lg:mt-4 lg:grid lg:grid-cols-3 lg:gap-12">
+        {
+          pasos.map((p, i) => (
+            <li class="relative grid grid-cols-[18px_minmax(0,1fr)] gap-x-3.5 pb-6 last:pb-0 lg:flex lg:flex-col lg:gap-3 lg:pb-0">
+              {i < 2 && <span class="absolute top-2 bottom-0 left-[7.5px] w-[3px] bg-primary lg:top-[9px] lg:bottom-auto lg:left-2.5 lg:h-[3px] lg:w-[calc(100%+48px)]" aria-hidden="true" />}
+              <span class:list={['relative z-[1] mt-0.5 size-[18px] rounded-full border-[3px] border-primary lg:mt-0 lg:size-5', i === 2 ? 'bg-primary' : 'bg-secondary']} aria-hidden="true" />
+              <div class="flex flex-col gap-1.5 lg:gap-3">
+                <h3 class="text-base leading-[1.3] font-bold text-foreground lg:text-xl">{p.t}</h3>
+                <p class="text-sm leading-normal text-body lg:text-base">{p.d}</p>
+                <div class="mt-1.5 lg:hidden" aria-hidden="true">
+                  {i === 0 && (
+                    <div class="flex flex-col gap-2 rounded-[10px] border border-border bg-card p-3">
+                      <div class="flex justify-between text-xs"><strong>Consultoría Integral 365</strong><span class="text-muted-foreground">10:15</span></div>
+                      <span class="h-1.5 w-[85%] rounded bg-line" /><span class="h-1.5 w-[65%] rounded bg-line" />
+                      <span class="self-start rounded bg-accent px-2 py-0.5 text-[10px] font-bold text-link">Respondido</span>
+                    </div>
+                  )}
+                  {i === 1 && <TarjetaEtapa tipo="boceto" />}
+                  {i === 2 && <TarjetaEtapa tipo="muestra" />}
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Datos de la empresa -->
+  <div class="border-t border-line bg-background py-6 lg:py-7">
+    <p class="contenedor flex items-center gap-3 text-sm text-body lg:text-base"><Filete alto={18} />{site.legalName} · RUC {site.taxId} · Lima, Perú</p>
+  </div>
+</Base>

@@ -1,0 +1,271 @@
+---
+import { Rocket } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import Antetitulo from '@/components/web/Antetitulo.astro';
+import Filete from '@/components/web/Filete.astro';
+import Preguntas, { type Pregunta } from '@/components/web/Preguntas';
+import Cierre from '@/components/web/Cierre.astro';
+import PantallaGastos from '@/components/ejemplos/PantallaGastos.astro';
+import TarjetaEtapa from '@/components/ejemplos/TarjetaEtapa.astro';
+import VentanaEntrega from '@/components/ejemplos/VentanaEntrega.astro';
+import VentanaServicio from '@/components/ejemplos/VentanaServicio.astro';
+import VentanaInforme from '@/components/ejemplos/VentanaInforme.astro';
+import Detalle from '@/components/ejemplos/Detalle.astro';
+import Chip from '@/components/ejemplos/Chip.astro';
+import Etiqueta from '@/components/ejemplos/Etiqueta.astro';
+import Barra from '@/components/ejemplos/Barra.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { H2, LEAD } from '@/config/contenido';
+import { localizedPath as ruta } from '@/i18n/utils';
+
+/* Cómo trabajamos (F5.4). Textos: tanda 3. Diseño: tablero F3.3. */
+const contacto = ruta('contact', 'es');
+const migas = [
+  { nombre: 'Inicio', href: ruta('home', 'es') },
+  { nombre: 'Cómo trabajamos', href: ruta('method', 'es') },
+];
+const etapas = [
+  { t: '1. Entendemos', d: 'Conversamos con quienes hacen el trabajo y miramos el proceso real.', r: 'El mapa de tu proceso y de lo que hoy se pierde.' },
+  { t: '2. Establecemos los criterios de aceptación', d: 'Escribimos qué hará el sistema y cómo comprobaremos juntos que funciona.', r: 'Qué incluye, por escrito, antes de construir.' },
+  { t: '3. Te mostramos', d: 'Diseñamos las pantallas y construimos la Versión Cero.', r: 'Algo funcionando para probar con tu equipo.' },
+  { t: '4. Construimos', d: 'Desarrollamos con pruebas; cada requisito se comprueba contra su criterio.', r: 'El sistema completo, probado y documentado.' },
+  { t: '5. Operamos contigo', d: 'Lo mantenemos funcionando y lo ajustamos cuando tu operación cambia.', r: 'Soporte 365.' },
+];
+const pasosVc = [
+  { t: '1. Cuéntanos tu caso', d: 'Qué se te complica hoy y quiénes lo hacen.' },
+  { t: '2. Evaluamos tu caso para hacerlo posible', d: 'Elegimos contigo la parte que más valor muestra.' },
+  { t: '3. Acordamos por escrito qué incluye', d: 'Y sus criterios de aceptación.' },
+  { t: '4. Te la mostramos funcionando', d: 'Si quieres seguir, te presentamos una propuesta con lo que incluye y su costo.' },
+];
+const condiciones = ['Una por empresa', 'Evaluamos tu caso para hacerlo posible', 'Qué incluye, acordado por escrito'];
+const preguntas: Pregunta[] = [
+  { p: '¿Y si después de la Versión Cero no quiero seguir?', r: 'No sigues. Decides con algo real en la mano.' },
+  { p: '¿Puedo pedir más de una Versión Cero?', r: 'Es una por empresa, para la parte de tu proceso que más valor muestre.' },
+  { p: '¿Qué pasa si quiero un cambio grande después de la entrega?', r: 'Lo estimamos y te enviamos la cotización antes de empezar.' },
+  { p: '¿Lo que entregan tiene garantía?', r: 'Sí. Si algo no cumple los criterios de aceptación, lo corregimos. El plazo se acuerda según el proyecto.' },
+];
+const rotulo = 'text-[13px] font-bold tracking-[0.02em] text-foreground lg:text-sm';
+const caja = 'rounded-xl border border-border bg-card p-5 lg:p-7';
+const h3 = 'text-[17px] leading-[1.3] font-bold text-foreground lg:text-xl';
+const texto = 'text-sm leading-normal text-body lg:text-[15px]';
+---
+
+<Base
+  locale="es"
+  routeKey="method"
+  title="Prototipo funcional de software"
+  description="Así trabajamos: Método Integral en cinco etapas, tu prototipo funcional de software antes de invertir (Versión Cero) y Soporte 365 después de la entrega."
+  migas={migas}
+>
+  <!-- Primera pantalla -->
+  <section class="bg-secondary pt-7 pb-8 lg:pt-[72px] lg:pb-20">
+    <div class="contenedor grid grid-cols-[minmax(0,1fr)] gap-7 lg:grid-cols-[minmax(0,1fr)_560px] lg:items-center lg:gap-12">
+      <div class="flex flex-col gap-[18px] lg:gap-6">
+        <Antetitulo>Cómo trabajamos</Antetitulo>
+        <h1 class="[text-wrap:wrap] text-[34px] leading-[1.05] font-bold tracking-[-0.03em] text-foreground lg:text-[52px] lg:leading-[1.05]">Cómo trabajamos: ves tu software funcionando antes de invertir</h1>
+        <p class="max-w-[560px] text-base leading-[1.55] text-body lg:text-xl">Un método en cinco etapas, una primera versión que pruebas con tu equipo y un soporte que sigue después de la entrega. Sabes qué recibes en cada paso.</p>
+        <div><a href={contacto} class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full sm:w-auto')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a></div>
+      </div>
+      <div aria-hidden="true" class="relative max-lg:pt-6 lg:h-[440px]">
+        <span class="absolute top-0 right-0 z-[3] rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-bold text-white max-lg:right-3 max-lg:text-xs">Versión Cero</span>
+        <div class="w-[417px] [zoom:0.83] lg:absolute lg:top-[46px] lg:right-0 lg:w-[440px] lg:[zoom:1]"><PantallaGastos /></div>
+        <div class="absolute top-[372px] left-0 z-[2] hidden w-[270px] rounded-[10px] shadow-ej lg:block"><TarjetaEtapa tipo="criterios" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Método Integral -->
+  <section id="metodo-integral" class="scroll-mt-20 bg-background py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class={H2}>Método Integral: cinco etapas, sin sorpresas</h2>
+      <p class={cn(LEAD, 'mt-2.5 lg:mt-3')}>Sabes qué recibes en cada etapa y decides si sigues.</p>
+
+      <!-- Computadora -->
+      <div class="hidden lg:block">
+        <div class="mt-10 grid grid-cols-5 items-end gap-6 xl:gap-8" aria-hidden="true">
+          <TarjetaEtapa tipo="boceto" />
+          <TarjetaEtapa tipo="criterios" />
+          <TarjetaEtapa tipo="muestra" />
+          <div class="w-[417px] [zoom:0.42] xl:[zoom:0.48]"><PantallaGastos compacta /></div>
+          <TarjetaEtapa tipo="operacion" />
+        </div>
+        <ol class="mt-4 grid grid-cols-5 gap-6 xl:gap-8">
+          {
+            etapas.map((e, i) => (
+              <li class="relative flex flex-col gap-3">
+                {i < 4 && <span class="absolute top-[9px] left-2.5 h-[3px] w-[calc(100%+24px)] bg-primary xl:w-[calc(100%+32px)]" aria-hidden="true" />}
+                <span class:list={['relative z-[1] size-5 rounded-full border-[3px] border-primary', i === 2 ? 'bg-primary' : 'bg-background']} aria-hidden="true" />
+                <h3 class="text-[17px] leading-[1.3] font-bold text-foreground">{e.t}</h3>
+                <p class="text-[15px] leading-normal text-body">{e.d}</p>
+                <div class="mt-auto rounded-lg border border-border bg-ej-lateral px-3 py-2.5">
+                  <span class="text-xs font-bold text-link">Qué recibes</span>
+                  <p class="text-[13px] leading-snug text-foreground">{e.r}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <!-- Celular -->
+      <ol class="mt-5 flex flex-col lg:hidden">
+        {
+          etapas.map((e, i) => (
+            <li class="relative grid grid-cols-[18px_minmax(0,1fr)] gap-x-3.5 pb-6 last:pb-0">
+              {i < 4 && <span class="absolute top-2 bottom-0 left-[7.5px] w-[3px] bg-primary" aria-hidden="true" />}
+              <span class:list={['relative z-[1] mt-0.5 size-[18px] rounded-full border-[3px] border-primary', i === 2 ? 'bg-primary' : 'bg-background']} aria-hidden="true" />
+              <div class="flex flex-col gap-2">
+                <h3 class="text-base leading-[1.3] font-bold text-foreground">{e.t}</h3>
+                <p class="text-sm leading-normal text-body">{e.d}</p>
+                <div class="mt-1.5" aria-hidden="true">
+                  {i === 0 && <TarjetaEtapa tipo="boceto" />}
+                  {i === 1 && <TarjetaEtapa tipo="criterios" />}
+                  {i === 2 && <TarjetaEtapa tipo="muestra" />}
+                  {i === 3 && <div class="w-[417px] [zoom:0.72]"><PantallaGastos compacta /></div>}
+                  {i === 4 && <TarjetaEtapa tipo="operacion" />}
+                </div>
+                <div class="rounded-lg border border-border bg-ej-lateral px-3 py-2.5">
+                  <span class="text-xs font-bold text-link">Qué recibes</span>
+                  <p class="text-[13px] leading-snug text-foreground">{e.r}</p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Versión Cero -->
+  <section class="bg-secondary py-8 lg:py-20">
+    <div class="contenedor">
+      <div id="version-cero" class="scroll-mt-20 rounded-[14px] bg-band px-[22px] py-7 text-white lg:rounded-2xl lg:px-12 lg:py-12">
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-12">
+          <div class="flex flex-col gap-3.5 lg:gap-4">
+            <Antetitulo claro>Versión Cero</Antetitulo>
+            <h2 class="text-[26px] leading-[1.1] font-bold tracking-[-0.02em] text-white lg:text-4xl">Tu primera versión, funcionando, antes de invertir.</h2>
+            <p class="max-w-[560px] text-[15px] leading-[1.55] text-sobre-banda lg:text-[17px]">No es una maqueta ni una presentación: es un prototipo funcional con la parte más importante de tu proceso, para que la pruebes con tu equipo y decidas con algo real en la mano.</p>
+          </div>
+          <div aria-hidden="true"><div class="w-[417px] [zoom:0.73] lg:w-auto lg:[zoom:1]"><PantallaGastos compacta /></div></div>
+        </div>
+
+        <h3 class="mt-7 text-lg font-bold lg:mt-10 lg:text-xl">Cómo la solicitas</h3>
+        <ol class="mt-4 flex flex-col lg:mt-5 lg:grid lg:grid-cols-4 lg:gap-8">
+          {
+            pasosVc.map((p, i) => (
+              <li class="relative grid grid-cols-[18px_minmax(0,1fr)] gap-x-3.5 pb-5 last:pb-0 lg:flex lg:flex-col lg:gap-3 lg:pb-0">
+                {i < 3 && <span class="absolute top-2 bottom-0 left-[7.5px] w-[3px] bg-aqua lg:top-[9px] lg:bottom-auto lg:left-2.5 lg:h-[3px] lg:w-[calc(100%+32px)]" aria-hidden="true" />}
+                <span class:list={['relative z-[1] mt-0.5 size-[18px] rounded-full border-[3px] border-aqua lg:mt-0 lg:size-5', i === 3 ? 'bg-aqua' : 'bg-band']} aria-hidden="true" />
+                <div class="flex flex-col gap-1.5">
+                  <strong class="text-base leading-[1.3] lg:text-[17px]">{p.t}</strong>
+                  <span class="text-sm leading-normal text-sobre-banda lg:text-[15px]">{p.d}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="mt-7 flex flex-col gap-5 border-t border-white/15 pt-6 lg:mt-10 lg:flex-row lg:items-center lg:justify-between lg:pt-8">
+          <ul class="flex flex-col gap-2 text-sm lg:flex-row lg:items-center lg:gap-4 lg:text-[15px]">
+            {
+              condiciones.map((c, i) => (
+                <li class="flex items-center gap-2.5 lg:gap-4">
+                  <span class:list={['inline-flex', i === 0 && 'lg:hidden']}><Filete alto={16} claro /></span>
+                  {c}
+                </li>
+              ))
+            }
+          </ul>
+          <a href={contacto} class={cn(buttonVariants({ variant: 'aqua', size: 'cta-lg' }), 'w-full lg:w-auto')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tú eliges -->
+  <section class="bg-background py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class={H2}>Tú eliges</h2>
+      <div class="mt-5 grid gap-4 lg:mt-9 lg:grid-cols-2 lg:gap-6">
+        <div class={cn(caja, 'grid gap-4 sm:grid-cols-[minmax(0,1fr)_230px] sm:items-center')}>
+          <div class="flex flex-col gap-2"><h3 class={h3}>Con el código para ti</h3><p class={texto}>El sistema es tuyo: puedes operarlo y modificarlo sin depender de nosotros.</p></div>
+          <div aria-hidden="true"><VentanaEntrega /></div>
+        </div>
+        <div class={cn(caja, 'grid gap-4 sm:grid-cols-[minmax(0,1fr)_230px] sm:items-center')}>
+          <div class="flex flex-col gap-2"><h3 class={h3}>Como servicio</h3><p class={texto}>Lo usas con una suscripción y nosotros lo operamos, con el soporte incluido en la propuesta.</p></div>
+          <div aria-hidden="true"><VentanaServicio /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Soporte 365 -->
+  <section id="soporte-365" class="scroll-mt-20 bg-secondary py-8 lg:py-20">
+    <div class="contenedor">
+      <div class="grid gap-3 lg:grid-cols-2 lg:items-end lg:gap-16">
+        <h2 class={cn(H2, '[text-wrap:wrap]')}>Soporte 365: tu sistema, atendido mes a mes</h2>
+        <p class="text-[15px] leading-[1.55] text-body lg:text-[17px]">Después de la entrega no te dejamos solo. El mismo equipo que construyó tu sistema lo mantiene funcionando y lo ajusta cuando tu operación cambia.</p>
+      </div>
+
+      <h3 class={cn(rotulo, 'mt-7 lg:mt-10')}>Dos formas de contratarlo</h3>
+      <div class="mt-3 grid gap-4 lg:grid-cols-2 lg:gap-6">
+        <div class={cn(caja, 'flex flex-col gap-2')}>
+          <h4 class={h3}>Plan mensual</h4>
+          <p class={texto}>Para los sistemas que tu equipo usa todos los días. Un equipo que ya conoce tu sistema, disponible cada mes.</p>
+          <Detalle class="mt-2">
+            <div class="grid w-full grid-cols-4 gap-1.5 text-center text-[11px] font-bold lg:text-xs">
+              {['Set', 'Oct', 'Nov'].map((m) => <span class="rounded-md border border-border bg-card py-1.5">{m} <span class="text-link">✓</span></span>)}
+              <span class="rounded-md bg-ej-cabeza py-1.5 text-white">Dic</span>
+            </div>
+          </Detalle>
+        </div>
+        <div class={cn(caja, 'flex flex-col gap-2')}>
+          <h4 class={h3}>Bolsa de horas</h4>
+          <p class={texto}>Para cuando lo necesites. Contratas un número de horas y las usas según tus pedidos.</p>
+          <Detalle class="mt-2"><Barra rotulo="Horas usadas" valor="14 de 40" lleno={35} tono="marino" /></Detalle>
+        </div>
+      </div>
+
+      <h3 class={cn(rotulo, 'mt-7 lg:mt-10')}>Qué incluye</h3>
+      <div class="mt-3 grid gap-4 lg:grid-cols-3 lg:gap-6">
+        <div class={cn(caja, 'flex flex-col gap-2')}>
+          <h4 class={h3}>Tu sistema, funcionando</h4>
+          <p class={texto}>Si algo no responde como lo acordamos en los criterios de aceptación, lo revisamos y lo resolvemos.</p>
+          <Detalle class="mt-auto"><span class="text-[11px] text-body lg:text-xs">Pedido n.º 0231 · el reporte no carga</span><span class="ml-auto"><Etiqueta>Resuelto</Etiqueta></span></Detalle>
+        </div>
+        <div class={cn(caja, 'flex flex-col gap-2')}>
+          <h4 class={h3}>Ajustes del día a día</h4>
+          <p class={texto}>Un campo nuevo, un cambio en un reporte o en una regla sencilla.</p>
+          <Detalle class="mt-auto"><span class="text-[11px] text-body lg:text-xs">Campo nuevo · centro de costo</span><span class="ml-auto"><Etiqueta>Listo</Etiqueta></span></Detalle>
+        </div>
+        <div class={cn(caja, 'flex flex-col gap-2')}>
+          <h4 class={h3}>Al día con tu entorno</h4>
+          <p class={texto}>Revisamos que todo siga funcionando cuando cambian Microsoft 365, SAP o una norma de SUNAT.</p>
+          <Detalle class="mt-auto"><Chip>Microsoft 365 ✓</Chip><Chip>SAP ✓</Chip><Chip>SUNAT ✓</Chip></Detalle>
+        </div>
+      </div>
+
+      <div class={cn(caja, 'mt-4 grid gap-5 lg:mt-6 lg:grid-cols-[1fr_1fr_280px] lg:items-center lg:gap-10')}>
+        <div class="flex gap-3.5"><Filete /><div class="flex flex-col gap-1.5"><h4 class={h3}>Cuando el cambio es mayor</h4><p class={texto}>Lo estimamos y te enviamos la cotización antes de empezar. Nada se cobra sin tu aprobación.</p></div></div>
+        <div class="flex gap-3.5"><Filete /><div class="flex flex-col gap-1.5"><h4 class={h3}>Garantía</h4><p class={texto}>Si algo de lo entregado no cumple los criterios de aceptación, lo corregimos. El plazo de la garantía se acuerda según el proyecto.</p></div></div>
+        <div aria-hidden="true"><VentanaInforme /></div>
+      </div>
+
+      <p class="mt-4 max-w-[860px] text-sm leading-normal text-body lg:mt-5 lg:text-[15px]"><strong class="text-foreground">Lo que incluye tu soporte se acuerda en cada proyecto.</strong> Por ejemplo: cada pedido con su número y su estado, un informe cada mes con lo atendido, primero lo que detiene tu operación, y la documentación de tu sistema siempre al día.</p>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes -->
+  <section class="bg-background py-8 lg:py-20">
+    <div class="contenedor grid gap-3.5 lg:grid-cols-[4fr_8fr] lg:gap-16">
+      <div class="flex flex-col gap-8">
+        <h2 class={cn(H2, '[text-wrap:wrap]')}>Preguntas frecuentes</h2>
+        <div class="hidden w-[250px] rounded-[10px] shadow-ej lg:block" aria-hidden="true"><TarjetaEtapa tipo="criterios" /></div>
+      </div>
+      <Preguntas client:visible preguntas={preguntas} todas />
+    </div>
+  </section>
+
+  <Cierre href={contacto} />
+</Base>

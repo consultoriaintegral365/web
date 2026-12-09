@@ -1,0 +1,12 @@
+---
+import Ventana from './Ventana.astro';
+import Fila from './Fila.astro';
+import Etiqueta from './Etiqueta.astro';
+/** El sistema usado como servicio (tablero F3.3, «Tú eliges»). */
+---
+
+<Ventana titulo="En servicio">
+  <Fila texto="Estado"><Etiqueta>En operación</Etiqueta></Fila>
+  <Fila texto="Soporte 365"><Etiqueta tono="marino">Incluido</Etiqueta></Fila>
+  <Fila texto="Usuarios activos"><Etiqueta tono="marino">38</Etiqueta></Fila>
+</Ventana>

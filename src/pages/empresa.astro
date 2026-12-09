@@ -1,0 +1,202 @@
+---
+import { Image } from 'astro:assets';
+import { ExternalLink, Mail, Rocket } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import Antetitulo from '@/components/web/Antetitulo.astro';
+import Filete from '@/components/web/Filete.astro';
+import EnlaceFlecha from '@/components/web/EnlaceFlecha.astro';
+import Cierre from '@/components/web/Cierre.astro';
+import { IconoServicio } from '@/components/web/IconoServicio';
+import { IconoWhatsApp } from '@/components/web/IconoWhatsApp';
+import PantallaGastos from '@/components/ejemplos/PantallaGastos.astro';
+import VentanaRobot from '@/components/ejemplos/VentanaRobot.astro';
+import VentanaAsistente from '@/components/ejemplos/VentanaAsistente.astro';
+import VentanaEntrega from '@/components/ejemplos/VentanaEntrega.astro';
+import TarjetaEtapa from '@/components/ejemplos/TarjetaEtapa.astro';
+import Detalle from '@/components/ejemplos/Detalle.astro';
+import Chip from '@/components/ejemplos/Chip.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { H2, MENSAJE_WHATSAPP, TARJETAS_SERVICIOS } from '@/config/contenido';
+import { site, whatsappUrl } from '@/config/site';
+import { localizedPath as ruta } from '@/i18n/utils';
+import fundador from '@/assets/fundador.jpg';
+
+/* Empresa (F5.4). Textos: tanda 4. Diseño: tablero F3.4. */
+const contacto = ruta('contact', 'es');
+const whatsapp = whatsappUrl(MENSAJE_WHATSAPP);
+const migas = [
+  { nombre: 'Inicio', href: ruta('home', 'es') },
+  { nombre: 'Empresa', href: ruta('company', 'es') },
+];
+const schema = [
+  {
+    '@type': 'AboutPage',
+    '@id': `${site.url}/empresa/#webpage`,
+    url: `${site.url}/empresa/`,
+    name: 'Quiénes somos',
+    about: { '@id': `${site.url}/#organization` },
+    inLanguage: 'es-PE',
+  },
+];
+const creemos = [
+  { t: 'Lo que funciona se ve', d: 'Por eso te mostramos la Versión Cero antes de que inviertas.' },
+  { t: 'Lo acordado se escribe', d: 'Los criterios de aceptación quedan por escrito antes de construir.' },
+  { t: 'El problema elige la herramienta', d: 'Somos especialistas en Microsoft y no revendemos licencias: recomendamos lo que tu caso necesita.' },
+  { t: 'Tu sistema no depende de una persona', d: 'Lo entregamos probado y documentado, y el código puede ser tuyo.' },
+];
+const caja = 'flex flex-col gap-2 rounded-xl border border-border bg-card p-5 lg:p-7';
+const h3 = 'text-[17px] leading-[1.3] font-bold text-foreground lg:text-[21px]';
+const texto = 'text-sm leading-normal text-body lg:text-[15px]';
+const enlaceDato = 'inline-flex items-center gap-2 font-semibold text-link underline-offset-4 hover:underline';
+---
+
+<Base
+  locale="es"
+  routeKey="company"
+  title="Quiénes somos"
+  description="Consultoría Integral 365 E.I.R.L., RUC 20610886770: empresa peruana de software, automatización e IA en Lima. Especialistas en Microsoft."
+  migas={migas}
+  schema={schema}
+>
+  <!-- Primera pantalla -->
+  <section class="bg-secondary pt-7 pb-8 lg:pt-[72px] lg:pb-20">
+    <div class="contenedor grid grid-cols-[minmax(0,1fr)] gap-7 lg:grid-cols-[minmax(0,1fr)_600px] lg:items-center lg:gap-12">
+      <div class="flex flex-col gap-[18px] lg:gap-6">
+        <Antetitulo>Empresa</Antetitulo>
+        <h1 class="[text-wrap:wrap] text-[34px] leading-[1.05] font-bold tracking-[-0.03em] text-foreground lg:text-[52px] lg:leading-[1.05]">Una empresa peruana de software, automatización e inteligencia artificial</h1>
+        <p class="max-w-[560px] text-base leading-[1.55] text-body lg:text-xl">Construimos sistemas, robots y asistentes para empresas en Perú, con método, con todo por escrito y con una empresa formal detrás.</p>
+      </div>
+      <div aria-hidden="true">
+        <div class="relative hidden h-[420px] lg:block">
+          <div class="absolute top-0 left-0 z-[1] w-[330px]"><div class="w-[417px]" style="zoom:0.79"><PantallaGastos compacta /></div></div>
+          <div class="absolute top-10 right-0 z-[2] w-[270px]"><VentanaRobot /></div>
+          <div class="absolute top-[250px] left-[110px] z-[3] w-[320px]"><VentanaAsistente /></div>
+        </div>
+        <div class="relative h-[290px] lg:hidden">
+          <div class="absolute top-0 left-0 w-[240px]"><VentanaRobot /></div>
+          <div class="absolute top-[118px] right-0 w-[230px]"><VentanaAsistente /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lo que hacemos -->
+  <section class="bg-background py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class={H2}>Lo que hacemos</h2>
+      <div class="mt-5 grid gap-4 lg:mt-8 lg:grid-cols-3 lg:gap-6">
+        <div class={caja}>
+          <h3 class={h3}>Siete servicios</h3>
+          <p class={texto}>Del software a medida a la integración de sistemas.</p>
+          <Detalle class="mt-2 justify-between text-foreground">
+            {TARJETAS_SERVICIOS.map((s) => <span title={s.nombre}><IconoServicio id={s.key} className="size-[22px]" /></span>)}
+          </Detalle>
+          <EnlaceFlecha href={ruta('services', 'es')} class="mt-2 self-start text-sm lg:text-base">Ver los servicios</EnlaceFlecha>
+        </div>
+        <div class={caja}>
+          <h3 class={h3}>Soluciones propias</h3>
+          <p class={texto}>Contratos, gastos, mantenimiento e incidencias.</p>
+          <Detalle class="mt-2"><Chip>Contratos</Chip><Chip>Gastos</Chip><Chip>Mantenimiento</Chip><Chip>Incidencias</Chip></Detalle>
+          <EnlaceFlecha href={ruta('solutions', 'es')} class="mt-2 self-start text-sm lg:text-base">Ver las soluciones propias</EnlaceFlecha>
+        </div>
+        <div class={caja}>
+          <h3 class={h3}>Un método</h3>
+          <p class={texto}>Cinco etapas, y tu primera versión funcionando antes de invertir.</p>
+          <Detalle class="mt-2">
+            <div class="relative flex w-full items-center justify-between px-1 py-1" aria-hidden="true">
+              <span class="absolute inset-x-3 top-1/2 h-[3px] -translate-y-1/2 bg-primary"></span>
+              {[0, 1, 2, 3, 4].map((i) => <span class:list={['relative rounded-full border-[3px] border-primary', i === 2 ? 'size-5 bg-primary' : 'size-4 bg-card']} />)}
+            </div>
+          </Detalle>
+          <EnlaceFlecha href={ruta('method', 'es')} class="mt-2 self-start text-sm lg:text-base">Ver cómo trabajamos</EnlaceFlecha>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- En qué creemos -->
+  <section class="bg-secondary py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class={H2}>En qué creemos</h2>
+      <ul class="mt-5 grid gap-px overflow-hidden rounded-xl border border-border bg-line lg:mt-8 lg:grid-cols-2">
+        {
+          creemos.map((c, i) => (
+            <li class="flex gap-3.5 bg-card p-5 lg:gap-4 lg:px-8 lg:py-7">
+              <Filete />
+              <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+                <h3 class="text-[17px] leading-[1.3] font-bold text-foreground lg:text-xl">{c.t}</h3>
+                <p class={texto}>{c.d}</p>
+                <div class="mt-2.5 max-w-[320px]" aria-hidden="true">
+                  {i === 0 && <TarjetaEtapa tipo="muestra" />}
+                  {i === 1 && <TarjetaEtapa tipo="criterios" />}
+                  {i === 2 && <Detalle><Chip>Microsoft 365</Chip><Chip marino>Software a medida</Chip><Chip>Robots (RPA)</Chip><Chip>Inteligencia de negocios</Chip></Detalle>}
+                  {i === 3 && <VentanaEntrega />}
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Quién te atiende -->
+  <section class="bg-background py-8 lg:py-20">
+    <div class="contenedor grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-center lg:gap-14">
+      <div class="order-2 flex items-center gap-4 lg:order-1 lg:flex-col lg:items-stretch lg:gap-4">
+        <Image src={fundador} alt="Jhonatan Ora Badillo, fundador y director" widths={[160, 340, 680]} sizes="(min-width: 1024px) 340px, 80px" class="size-20 shrink-0 rounded-xl object-cover lg:size-[340px] lg:rounded-2xl" />
+        <div class="flex flex-col gap-1 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex flex-col gap-0.5">
+            <strong class="text-base text-foreground lg:text-xl">Jhonatan Ora Badillo</strong>
+            <span class="text-sm text-body lg:text-[15px]">Fundador y director</span>
+          </div>
+          <EnlaceFlecha href={site.social.linkedin} class="self-start text-sm lg:self-auto lg:text-[15px]">LinkedIn</EnlaceFlecha>
+        </div>
+      </div>
+      <div class="order-1 flex flex-col gap-4 lg:order-2 lg:gap-6">
+        <Antetitulo>Quién te atiende</Antetitulo>
+        <p class="[text-wrap:wrap] text-[24px] leading-[1.2] font-bold tracking-[-0.02em] text-foreground lg:text-[44px] lg:leading-[1.15]">Tu equipo sabe qué puede mejorar, nosotros sabemos cómo resolverlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Datos de la empresa -->
+  <section class="bg-secondary py-8 lg:py-20">
+    <div class="contenedor grid gap-5 lg:grid-cols-[4fr_8fr] lg:items-start lg:gap-16">
+      <div class="flex flex-col gap-6">
+        <h2 class={H2}>Datos de la empresa</h2>
+        <div class="hidden lg:inline-grid lg:grid-flow-row lg:auto-cols-fr lg:gap-3 lg:self-start">
+          <a href={contacto} class={cn(buttonVariants({ size: 'cta' }))}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+          <a href={whatsapp} class={cn(buttonVariants({ variant: 'contorno', size: 'cta' }))}><IconoWhatsApp className="size-[18px]" />Escribir por WhatsApp</a>
+        </div>
+      </div>
+      <dl class="rounded-xl border border-border bg-card">
+        <div class="flex flex-col gap-1 px-5 py-4 lg:grid lg:grid-cols-[180px_1fr] lg:items-center lg:gap-6 lg:px-7 lg:py-5">
+          <dt class="text-[13px] text-muted-foreground lg:text-[15px]">Razón social</dt>
+          <dd class="text-base font-semibold text-foreground lg:text-[17px]">{site.legalName}</dd>
+        </div>
+        <div class="flex flex-col gap-1 border-t border-line px-5 py-4 lg:grid lg:grid-cols-[180px_1fr] lg:items-center lg:gap-6 lg:px-7 lg:py-5">
+          <dt class="text-[13px] text-muted-foreground lg:text-[15px]">RUC</dt>
+          <dd class="text-base lg:text-[17px]">
+            <span class="group relative inline-flex items-center">
+              <a href={site.consultaRuc} target="_blank" rel="noopener" class={cn(enlaceDato, 'underline')}>
+                {site.taxId}<ExternalLink className="size-4" aria-hidden="true" /><span class="sr-only"> (consultar en SUNAT, se abre en otra pestaña)</span>
+              </a>
+              <span class="pointer-events-none absolute top-1/2 left-[calc(100%+12px)] hidden -translate-y-1/2 rounded-md bg-ej-cabeza px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white group-focus-within:block group-hover:block" aria-hidden="true">Consultar en SUNAT</span>
+            </span>
+          </dd>
+        </div>
+        <div class="flex flex-col gap-1 border-t border-line px-5 py-4 lg:grid lg:grid-cols-[180px_1fr] lg:items-center lg:gap-6 lg:px-7 lg:py-5">
+          <dt class="text-[13px] text-muted-foreground lg:text-[15px]">Contacto</dt>
+          <dd class="flex flex-wrap gap-6 text-base">
+            <a href={whatsapp} class={enlaceDato}><IconoWhatsApp className="size-4" />WhatsApp</a>
+            <a href={`mailto:${site.email.general}`} class={enlaceDato}><Mail className="size-4" aria-hidden="true" />Correo</a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <Cierre href={contacto} />
+</Base>

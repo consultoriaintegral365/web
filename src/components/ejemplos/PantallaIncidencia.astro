@@ -1,0 +1,32 @@
+---
+import Ventana from './Ventana.astro';
+import Etiqueta from './Etiqueta.astro';
+/** Una incidencia de punta a punta (tablero F3.3, ficha de Gestión de incidencias). */
+const pasos = [
+  { h: '08:12', t: 'Reportada por correo', d: 'Sin acceso al sistema de compras' },
+  { h: '08:20', t: 'Asignada', d: 'Mesa de ayuda · nivel 2' },
+  { h: '09:05', t: 'En revisión', d: 'Se restableció el permiso' },
+  { h: '10:05', t: 'Resuelta', d: 'Confirmada por quien la reportó' },
+];
+---
+
+<Ventana titulo="Incidencias">
+  <div class="flex items-center justify-between pb-2.5"><strong class="text-sm">INC-0147</strong><Etiqueta>Resuelta</Etiqueta></div>
+  <div class="flex flex-wrap items-center gap-1.5 border-t border-line pt-2 pb-3 text-[10px] font-bold">
+    {['Correo', 'WhatsApp', 'Teléfono'].map((c) => <span class="rounded-full border border-border px-2 py-[3px]">{c}</span>)}
+    <span class="text-link">→</span>
+    <span class="rounded-full bg-ej-cabeza px-2 py-[3px] text-white">Un solo registro</span>
+  </div>
+  {
+    pasos.map((p, i) => (
+      <div class:list={['grid grid-cols-[44px_14px_1fr] gap-2.5', i < 3 && 'pb-3']}>
+        <span class="pt-px text-[11px] text-muted-foreground">{p.h}</span>
+        <span class="relative">
+          <span class:list={['absolute top-[3px] left-1 size-2.5 rounded-full border-2 border-primary', i === 3 ? 'bg-primary' : 'bg-card']} />
+          {i < 3 && <span class="absolute top-[13px] -bottom-3 left-2 w-0.5 bg-primary" />}
+        </span>
+        <div class="flex flex-col gap-0.5"><strong class="text-xs">{p.t}</strong><span class="text-[11px] text-body">{p.d}</span></div>
+      </div>
+    ))
+  }
+</Ventana>

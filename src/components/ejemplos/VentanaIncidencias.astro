@@ -1,0 +1,12 @@
+---
+import Ventana from './Ventana.astro';
+import Fila from './Fila.astro';
+import Etiqueta from './Etiqueta.astro';
+/** Lista corta de incidencias (tablero F3.3, primera pantalla de Soluciones). */
+---
+
+<Ventana titulo="Incidencias">
+  <Fila texto="Sin acceso a compras"><Etiqueta>Resuelta</Etiqueta></Fila>
+  <Fila texto="Error en factura F001-233"><Etiqueta tono="marino">Asignada</Etiqueta></Fila>
+  <Fila texto="Impresora del 3.er piso"><Etiqueta tono="aviso">Nueva</Etiqueta></Fila>
+</Ventana>

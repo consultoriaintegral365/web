@@ -4,9 +4,10 @@ export type Pregunta = { p: string; r: string; enlace?: { texto: string; href: s
 
 /** Preguntas frecuentes (Accordion, S4). Las respuestas quedan en el HTML aunque
  *  estén cerradas, para buscadores y lectores. */
-export default function Preguntas({ preguntas, abierta }: { preguntas: Pregunta[]; abierta?: number }) {
+export default function Preguntas({ preguntas, abierta, todas = false }: { preguntas: Pregunta[]; abierta?: number; todas?: boolean }) {
+  const abiertas = todas ? preguntas.map((_, i) => String(i)) : abierta !== undefined ? [String(abierta)] : [];
   return (
-    <Accordion multiple defaultValue={abierta !== undefined ? [String(abierta)] : []} className="border-b border-line">
+    <Accordion multiple defaultValue={abiertas} className="border-b border-line">
       {preguntas.map((q, i) => (
         <AccordionItem key={q.p} value={String(i)} className="border-t border-line not-last:border-b-0">
           <AccordionTrigger

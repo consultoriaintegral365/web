@@ -1,0 +1,164 @@
+---
+import { MessageCircle } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import Antetitulo from '@/components/web/Antetitulo.astro';
+import Tarjetas from '@/components/web/Tarjetas.astro';
+import Tarjeta from '@/components/web/Tarjeta.astro';
+import EnlaceFlecha from '@/components/web/EnlaceFlecha.astro';
+import Cierre from '@/components/web/Cierre.astro';
+import PantallaContratos from '@/components/ejemplos/PantallaContratos.astro';
+import PantallaGastos from '@/components/ejemplos/PantallaGastos.astro';
+import PantallaIncidencia from '@/components/ejemplos/PantallaIncidencia.astro';
+import TableroAvisos from '@/components/ejemplos/TableroAvisos.astro';
+import VentanaAvisos from '@/components/ejemplos/VentanaAvisos.astro';
+import VentanaIncidencias from '@/components/ejemplos/VentanaIncidencias.astro';
+import Detalle from '@/components/ejemplos/Detalle.astro';
+import Chip from '@/components/ejemplos/Chip.astro';
+import Conector from '@/components/ejemplos/Conector.astro';
+import Barra from '@/components/ejemplos/Barra.astro';
+import Selector from '@/components/ejemplos/Selector.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { H2 } from '@/config/contenido';
+import { localizedPath as ruta } from '@/i18n/utils';
+
+/* Soluciones propias (F5.4). Textos: tanda 3. Diseño: tablero F3.3. */
+const contacto = ruta('contact', 'es');
+const migas = [
+  { nombre: 'Inicio', href: ruta('home', 'es') },
+  { nombre: 'Soluciones propias', href: ruta('solutions', 'es') },
+];
+const fichas = [
+  {
+    id: 'gestion-de-contratos',
+    t: 'Gestión del ciclo de vida de contratos',
+    hoy: 'Los contratos viven en carpetas y correos, y un vencimiento se pasa sin que nadie lo note.',
+    hace: 'Cada contrato, desde la solicitud hasta su vencimiento, en un solo lugar.',
+  },
+  {
+    id: 'aprobacion-de-gastos',
+    t: 'Aprobación de gastos contra el presupuesto de proyectos',
+    hoy: 'Un gasto se aprueba sin saber si el proyecto todavía tiene presupuesto.',
+    hace: 'Cada gasto se aprueba viendo cuánto queda del presupuesto del proyecto.',
+  },
+  {
+    id: 'avisos-de-mantenimiento',
+    t: 'Avisos y órdenes de mantenimiento',
+    hoy: 'Los avisos llegan por correo o WhatsApp y nadie sabe en qué estado están.',
+    hace: 'Los avisos se registran, se asignan y se cierran, con su estado a la vista.',
+  },
+  {
+    id: 'gestion-de-incidencias',
+    t: 'Gestión de incidencias',
+    hoy: 'Las incidencias se reportan por varios canales y algunas se quedan sin respuesta.',
+    hace: 'Cada incidencia registrada, asignada y seguida hasta resolverse.',
+  },
+];
+const btnContorno = cn(buttonVariants({ variant: 'contorno', size: 'cta' }), 'w-full sm:w-auto');
+---
+
+<Base
+  locale="es"
+  routeKey="solutions"
+  title="Software de gestión de contratos"
+  description="Gestión del ciclo de vida de contratos, aprobación de gastos contra presupuesto, avisos de mantenimiento e incidencias: soluciones propias para tu empresa."
+  migas={migas}
+>
+  <!-- Primera pantalla -->
+  <section class="bg-secondary pt-7 pb-8 lg:pt-[72px] lg:pb-20">
+    <div class="contenedor grid grid-cols-[minmax(0,1fr)] gap-7 lg:grid-cols-[minmax(0,1fr)_620px] lg:items-center lg:gap-12">
+      <div class="flex flex-col gap-[18px] lg:gap-6">
+        <Antetitulo>Soluciones propias</Antetitulo>
+        <h1 class="[text-wrap:wrap] text-[34px] leading-[1.05] font-bold tracking-[-0.03em] text-foreground lg:text-[56px] lg:leading-[1.04]">Soluciones propias para tu operación</h1>
+        <p class="max-w-[560px] text-base leading-[1.55] text-body lg:text-xl">Sistemas que diseñamos y construimos nosotros para cuatro procesos que casi toda empresa lleva en correos y Excel: contratos, gastos, mantenimiento e incidencias.</p>
+        <div><a href={contacto} class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full sm:w-auto')}><MessageCircle aria-hidden="true" />Conversemos sobre tu caso</a></div>
+      </div>
+      <div aria-hidden="true">
+        <div class="relative hidden h-[470px] lg:block">
+          <div class="absolute top-0 left-0 z-[1] w-[330px]"><div class="w-[434px]" style="zoom:0.76"><PantallaContratos n={3} /></div></div>
+          <div class="absolute top-[30px] right-0 z-[2] w-[280px]"><VentanaAvisos /></div>
+          <div class="absolute top-[228px] left-[30px] z-[3] w-[300px]"><div class="w-[417px]" style="zoom:0.72"><PantallaGastos compacta /></div></div>
+          <div class="absolute top-[250px] right-5 z-[4] w-[270px]"><VentanaIncidencias /></div>
+        </div>
+        <div class="relative h-[290px] lg:hidden">
+          <div class="absolute top-0 left-0 w-[250px]"><div class="w-[434px]" style="zoom:0.576"><PantallaContratos n={3} /></div></div>
+          <div class="absolute top-[120px] right-0 w-[215px]"><VentanaIncidencias /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cuatro fichas -->
+  <section class="bg-background py-8 lg:py-20">
+    <div class="contenedor">
+      {
+        fichas.map((f, i) => (
+          <article id={f.id} class:list={['grid scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-5 lg:items-center lg:gap-16', i % 2 === 0 ? 'lg:grid-cols-[5fr_7fr]' : 'lg:grid-cols-[7fr_5fr]', i > 0 && 'mt-8 border-t border-line pt-8 lg:mt-16 lg:pt-16']}>
+            <div class:list={['contents lg:flex lg:flex-col lg:gap-[22px]', i % 2 === 1 && 'lg:order-2']}>
+              <h2 class="text-[22px] leading-[1.15] font-bold tracking-[-0.02em] text-foreground lg:text-[34px] lg:leading-[1.12]">{f.t}</h2>
+              <div class="flex gap-3 lg:gap-4">
+                <span class="w-1 shrink-0 self-stretch rounded-[1px] bg-border" aria-hidden="true" />
+                <div class="flex flex-col gap-1 lg:gap-1.5">
+                  <span class="text-xs font-bold tracking-[0.02em] text-muted-foreground lg:text-[13px]">Lo que pasa hoy</span>
+                  <p class="text-[15px] leading-normal text-body lg:text-[17px]">{f.hoy}</p>
+                </div>
+              </div>
+              <div class="flex gap-3 lg:gap-4">
+                <span class="w-1 shrink-0 self-stretch rounded-[1px] bg-primary" aria-hidden="true" />
+                <div class="flex flex-col gap-1 lg:gap-1.5">
+                  <span class="text-xs font-bold tracking-[0.02em] text-link lg:text-[13px]">Lo que hace la solución</span>
+                  <p class="text-[17px] leading-[1.4] font-medium text-foreground lg:text-xl">{f.hace}</p>
+                </div>
+              </div>
+              <div class="order-last lg:order-none">
+                <a href={contacto} class={btnContorno}><MessageCircle aria-hidden="true" />Conversemos sobre tu caso</a>
+              </div>
+            </div>
+            <div class:list={['flex justify-center rounded-[14px] bg-secondary p-3 lg:rounded-2xl lg:px-12 lg:py-11', i % 2 === 1 && 'lg:order-1']} aria-hidden="true">
+              {i === 0 && <div class="w-full max-w-[540px] [zoom:0.7] lg:[zoom:1]"><div class="w-[500px] max-w-full lg:w-auto"><PantallaContratos /></div></div>}
+              {i === 1 && <div class="w-full max-w-[540px] [zoom:0.8] lg:[zoom:1]"><PantallaGastos /></div>}
+              {i === 2 && <div class="w-[520px] [zoom:0.6] lg:w-full lg:max-w-[540px] lg:[zoom:1]"><TableroAvisos /></div>}
+              {i === 3 && <div class="w-full max-w-[400px]"><PantallaIncidencia /></div>}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Se adapta a tu operación -->
+  <section class="bg-secondary py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class={H2}>Se adapta a tu operación</h2>
+      <Tarjetas class="mt-5 lg:mt-9">
+        <Tarjeta icono="probado" titulo="Tus reglas">
+          Ajustamos estados, responsables y aprobaciones a cómo trabaja tu empresa.
+          <Detalle slot="detalle">
+            <Chip>Solicitud</Chip><span class="font-bold text-link">→</span><Chip marino>Revisión legal</Chip><span class="font-bold text-link">→</span><Chip>Firmado</Chip>
+            <span class="text-[11px] text-muted-foreground sm:ml-auto lg:text-xs">Responsable · Legal</span>
+          </Detalle>
+        </Tarjeta>
+        <Tarjeta icono="integracion-de-sistemas" titulo="Conectada a tus sistemas">
+          Con Microsoft 365, SAP o lo que ya usas.
+          <div slot="detalle" class="flex flex-col gap-2">
+            <Detalle><Chip>SAP</Chip><Conector /><Chip marino>Tu sistema</Chip><Conector /><Chip>Microsoft 365</Chip><Chip>Bancos</Chip></Detalle>
+            <EnlaceFlecha href={ruta('integracion-de-sistemas', 'es')} class="self-start text-sm lg:text-base">Ver integración de sistemas</EnlaceFlecha>
+          </div>
+        </Tarjeta>
+        <Tarjeta icono="software-a-medida" titulo="Construida con método">
+          Con criterios de aceptación y pruebas, como todo nuestro software.
+          <div slot="detalle" class="flex flex-col gap-2">
+            <Detalle><Barra rotulo="Pruebas de aceptación" valor="✓ 24 de 24" /></Detalle>
+            <EnlaceFlecha href={ruta('software-a-medida', 'es')} class="self-start text-sm lg:text-base">Ver software a medida</EnlaceFlecha>
+          </div>
+        </Tarjeta>
+        <Tarjeta icono="eliges" titulo="Tú eliges">
+          Te la entregamos con su código o la usas como servicio y nosotros la operamos.
+          <Detalle slot="detalle"><Selector opciones={['Código tuyo', 'Lo operamos']} /></Detalle>
+        </Tarjeta>
+      </Tarjetas>
+    </div>
+  </section>
+
+  <Cierre href={contacto} />
+</Base>

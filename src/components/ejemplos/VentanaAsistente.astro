@@ -1,0 +1,14 @@
+---
+import Ventana from './Ventana.astro';
+import Etiqueta from './Etiqueta.astro';
+/** El asistente que revisa un contrato (tablero F3.4, primera pantalla de Empresa). */
+---
+
+<Ventana titulo="Asistente · revisión de contrato">
+  <p class="text-xs leading-normal text-body">Revisé el contrato de mantenimiento. Encontré <strong class="text-foreground">2 puntos</strong> que conviene mirar:</p>
+  <div class="mt-2 flex flex-col gap-1.5 text-[11px]">
+    <div class="flex gap-2"><span class="w-1 shrink-0 self-stretch rounded-[1px] bg-primary"></span><span>Penalidad sin tope en la cláusula 9</span></div>
+    <div class="flex gap-2"><span class="w-1 shrink-0 self-stretch rounded-[1px] bg-primary"></span><span>Falta la fecha de renovación</span></div>
+  </div>
+  <div class="mt-2.5 flex"><Etiqueta tono="marino">Lo revisa una persona</Etiqueta></div>
+</Ventana>

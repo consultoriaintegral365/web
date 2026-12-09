@@ -1,0 +1,13 @@
+---
+import Ventana from './Ventana.astro';
+import Fila from './Fila.astro';
+import Etiqueta from './Etiqueta.astro';
+/** Informe mensual del soporte (tablero F3.3, Soporte 365). */
+---
+
+<Ventana titulo="Informe de noviembre">
+  <Fila texto="Pedido n.º 0231"><Etiqueta>Resuelto</Etiqueta></Fila>
+  <Fila texto="Pedido n.º 0232"><Etiqueta tono="marino">En curso</Etiqueta></Fila>
+  <Fila texto="Urgentes, atendidos primero"><Etiqueta>2 de 2</Etiqueta></Fila>
+  <Fila texto="Documentación"><Etiqueta>Al día</Etiqueta></Fila>
+</Ventana>
