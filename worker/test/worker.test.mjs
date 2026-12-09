@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { newTicket } from '../src/index.js';
+import worker, { newTicket, whatsapp } from '../src/index.js';
 
 const env = {
   TENANT_ID: 'tenant',
@@ -229,4 +229,25 @@ test('el límite usa la IP y la ruta como clave, y si falla deja pasar', async (
   assert.equal((await pedir(conLimite)).status, 200);
   assert.deepEqual(claves, ['lead:203.0.113.7']);
   assert.equal((await pedir(roto)).status, 200);
+});
+
+test('WhatsApp: deja el número listo para wa.me solo cuando es claro', () => {
+  assert.equal(whatsapp('987 654 321'), '51987654321');
+  assert.equal(whatsapp('987-654-321'), '51987654321');
+  assert.equal(whatsapp('+51 987 654 321'), '51987654321');
+  assert.equal(whatsapp('51987654321'), '51987654321');
+  assert.equal(whatsapp('0051 987654321'), '51987654321');
+  assert.equal(whatsapp('+1 (415) 555-0100'), '14155550100');
+  assert.equal(whatsapp('(01) 555-1234'), '', 'un fijo de Lima no es WhatsApp');
+  assert.equal(whatsapp('12345'), '');
+  assert.equal(whatsapp(''), '');
+  assert.equal(whatsapp(undefined), '');
+});
+
+test('la solicitud guarda el teléfono tal cual y el WhatsApp normalizado', async () => {
+  const calls = mockGraph();
+  await post('/lead', { ...goodLead, phone: '987 654 321' });
+  const fields = JSON.parse(leadWrite(calls).body).fields;
+  assert.equal(fields.Telefono, '987 654 321');
+  assert.equal(fields.WhatsApp, '51987654321');
 });

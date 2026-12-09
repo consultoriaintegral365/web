@@ -117,6 +117,24 @@ async function companySeen(env, domain) {
   return Array.isArray(data.value) && data.value.length > 0;
 }
 
+/**
+ * Número de WhatsApp listo para un enlace wa.me (solo dígitos, con código de
+ * país), o '' si no se puede saber. El formulario pide «WhatsApp o teléfono» en
+ * texto libre. Un celular peruano de 9 dígitos que empieza en 9 recibe el 51; un
+ * número con «+» o «00» se respeta; un fijo o algo dudoso queda vacío (y el
+ * teléfono original se guarda igual en Telefono).
+ */
+export function whatsapp(v) {
+  const crudo = text(v, 40);
+  const internacional = /^\s*(\+|00)/.test(crudo);
+  let d = crudo.replace(/\D/g, '');
+  if (crudo.trim().startsWith('00')) d = d.slice(2);
+  if (internacional) return d.length >= 8 && d.length <= 15 ? d : '';
+  if (d.length === 9 && d.startsWith('9')) return '51' + d;
+  if (d.length === 11 && d.startsWith('519')) return d;
+  return '';
+}
+
 /** D2: VC-<año>-<4 caracteres al azar>. No deja ver cuántas solicitudes hay. */
 export function newTicket(now = new Date()) {
   const bytes = crypto.getRandomValues(new Uint8Array(4));
@@ -146,6 +164,7 @@ async function handleLead(request, env, origin) {
     Empresa: text(b.company, 160),
     Cargo: text(b.role, 120),
     Telefono: text(b.phone, 40),
+    WhatsApp: whatsapp(b.phone),
     Necesidad: text(b.need, 40),
     Tamano: text(b.size, 40),
     Urgencia: text(b.urgency, 40),
