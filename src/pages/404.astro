@@ -10,7 +10,7 @@ import { t } from '@/i18n/ui';
    Pages la sirve ante cualquier dirección inexistente, sin saber el idioma:
    por eso lleva una línea en inglés. */
 const s = t('es');
-const boton = cn(buttonVariants({ variant: 'contorno', size: 'cta' }), 'w-full sm:w-auto');
+const boton = cn(buttonVariants({ variant: 'contorno', size: 'cta' }), 'w-full');
 ---
 
 <Base locale="es" routeKey="home" title={s.meta.notFoundTitle} description="Puede que el enlace esté desactualizado o que la dirección haya cambiado." fullTitle noindex>
@@ -18,8 +18,8 @@ const boton = cn(buttonVariants({ variant: 'contorno', size: 'cta' }), 'w-full s
     <p class="text-sm font-bold text-link">404</p>
     <h1 class="text-4xl font-bold text-foreground lg:text-[52px] lg:leading-tight">Esta página no existe</h1>
     <p class="max-w-xl text-lg text-body">Puede que el enlace esté desactualizado o que la dirección haya cambiado.</p>
-    <div class="mt-2 grid gap-3 sm:flex sm:flex-wrap">
-      <a href={ruta('home', 'es')} class={cn(buttonVariants({ size: 'cta' }), 'w-full sm:w-auto')}><House aria-hidden="true" />Ir al inicio</a>
+    <div class="mt-2 grid gap-3 sm:w-fit sm:grid-cols-3">
+      <a href={ruta('home', 'es')} class={cn(buttonVariants({ size: 'cta' }), 'w-full')}><House aria-hidden="true" />Ir al inicio</a>
       <a href={ruta('services', 'es')} class={boton}><LayoutGrid aria-hidden="true" />Ver los servicios</a>
       <a href={ruta('contact', 'es')} class={boton}><Send aria-hidden="true" />Contacto</a>
     </div>

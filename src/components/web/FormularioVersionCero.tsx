@@ -133,7 +133,7 @@ export default function FormularioVersionCero({ t, endpoint, lang, privacidad, w
   return (
     <div className={cn('flex max-h-full flex-col overflow-hidden rounded-xl border border-border bg-card text-foreground', clase)}>
       <div className="flex shrink-0 items-center justify-between gap-4 border-b border-line px-5 py-4">
-        {titulo ?? <p className="text-base font-bold">{t.titulo}</p>}
+        {titulo ?? <h2 className="text-base font-bold">{t.titulo}</h2>}
         {alCerrar && (
           <button type="button" onClick={alCerrar} className="inline-flex items-center gap-1 rounded text-[13px] text-muted-foreground hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
             {t.cerrar}
