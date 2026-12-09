@@ -41,6 +41,11 @@ const xDefault = new URL(localizedPath(routeKey, defaultAlternateLocale(routeKey
 const pageTitle = fullTitle || routeKey === 'home' ? title : `${title} — ${site.name}`;
 const espanol = hasRoute(routeKey, 'es') ? localizedPath(routeKey, 'es') : '/';
 
+/* Imagen para compartir en redes (F5.7, opción B «Marino»): una por idioma para todo el sitio. */
+const ogImagen = new URL(`/og/ci365-${locale}.png`, Astro.site).href;
+const ogAlt =
+  locale === 'en' ? 'Consultoría Integral 365: We integrate your operation.' : 'Consultoría Integral 365: Integramos tu operación.';
+
 /* Datos estructurados (F2): una sola ficha de la empresa, enlazada desde todas
    las páginas. Sin dirección de calle (decisión del 2026-09-18). */
 const orgId = `${site.url}/#organization`;
@@ -132,6 +137,14 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={meta.ogLocale} />
+    <meta property="og:image" content={ogImagen} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImagen} />
+    <meta name="twitter:image:alt" content={ogAlt} />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
