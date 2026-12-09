@@ -1,0 +1,112 @@
+---
+import { Mail } from 'lucide-react';
+import Logo from './Logo.astro';
+import PieAcordeon, { type GrupoPie } from './PieAcordeon';
+import Preferencias from './Preferencias';
+import { IconoWhatsApp } from './IconoWhatsApp';
+import { SERVICIOS } from '@/config/servicios';
+import { site, whatsappUrl } from '@/config/site';
+import { alternates, localizedPath as ruta } from '@/i18n/utils';
+import { LOCALE_META } from '@/i18n/config';
+import { t } from '@/i18n/ui';
+import type { RouteKey } from '@/i18n/routes';
+
+/** Pie en español (F2.2 y tablero F3.1). El anexo de tratamiento de datos no se
+ *  enlaza mientras el abogado no decida si la página es pública (B3). */
+interface Props {
+  routeKey: RouteKey;
+}
+const { routeKey } = Astro.props;
+const s = t('es');
+
+const grupos: GrupoPie[] = [
+  { titulo: s.footer.services, enlaces: SERVICIOS.map((x) => ({ href: ruta(x.key, 'es'), label: x.pie })) },
+  {
+    titulo: s.footer.company,
+    enlaces: [
+      { href: ruta('solutions', 'es'), label: s.nav.solutions },
+      { href: ruta('method', 'es'), label: s.nav.method },
+      { href: ruta('company', 'es'), label: s.nav.company },
+      { href: ruta('contact', 'es'), label: s.nav.contact },
+    ],
+  },
+  {
+    titulo: s.footer.legal,
+    enlaces: [
+      { href: ruta('terms', 'es'), label: 'Términos de servicio' },
+      { href: ruta('privacy', 'es'), label: 'Política de privacidad' },
+    ],
+  },
+  {
+    titulo: s.footer.contact,
+    enlaces: [
+      { href: whatsappUrl('Hola, quiero solicitar mi Versión Cero. Lo que hoy se nos complica es: '), label: s.footer.whatsapp, icono: 'whatsapp', externo: true },
+      { href: `mailto:${site.email.general}`, label: s.footer.email, icono: 'correo' },
+      { label: s.footer.place },
+    ],
+  },
+];
+
+const idiomas = alternates(routeKey).map((a) => ({
+  code: LOCALE_META[a.locale].label,
+  label: LOCALE_META[a.locale].nativeName,
+  href: a.path,
+  lang: LOCALE_META[a.locale].htmlLang,
+  actual: a.locale === 'es',
+}));
+const columnas = 'grid-cols-[3.2fr_2.2fr_1.8fr_2fr_2.4fr]';
+---
+
+<footer class="border-t border-line bg-background">
+  <div class="contenedor pt-8 pb-7 lg:pt-16 lg:pb-8">
+    <!-- Computadora: cinco columnas -->
+    <div class:list={['hidden gap-10 lg:grid', columnas]}>
+      <div class="flex flex-col gap-4">
+        <Logo href={ruta('home', 'es')} alto="h-[19px]" class="self-start" />
+        <p class="max-w-[260px] text-sm leading-relaxed text-body">{s.footer.tagline}</p>
+      </div>
+      {
+        grupos.map((g) => (
+          <div class="flex flex-col gap-3">
+            <h2 class="text-[15px] font-bold text-foreground">{g.titulo}</h2>
+            <ul class="flex flex-col gap-3">
+              {g.enlaces.map((e) => (
+                <li>
+                  {e.href ? (
+                    <a
+                      href={e.href}
+                      {...(e.externo ? { target: '_blank', rel: 'noopener' } : {})}
+                      class="inline-flex items-center gap-2 text-sm text-body hover:text-foreground hover:underline underline-offset-4"
+                    >
+                      {e.icono === 'whatsapp' && <IconoWhatsApp className="size-4" />}
+                      {e.icono === 'correo' && <Mail className="size-4" aria-hidden="true" />}
+                      {e.label}
+                    </a>
+                  ) : (
+                    <span class="text-sm text-body">{e.label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Celular: marca, línea y Accordion -->
+    <div class="flex flex-col gap-3.5 lg:hidden">
+      <Logo href={ruta('home', 'es')} alto="h-4" class="self-start" />
+      <p class="text-sm leading-relaxed text-body">{s.footer.tagline}</p>
+      <PieAcordeon client:visible grupos={grupos} />
+    </div>
+
+    <div class="mt-6 flex flex-col-reverse gap-4 border-line text-[13px] text-muted-foreground lg:mt-12 lg:flex-row lg:items-center lg:justify-between lg:border-t lg:pt-5">
+      <p class="text-xs lg:text-[13px]">{s.footer.legalLine}</p>
+      <Preferencias
+        client:idle
+        idiomas={idiomas}
+        rotulos={{ boton: s.prefs.label, idioma: s.prefs.language, modo: s.prefs.mode, claro: s.prefs.light, oscuro: s.prefs.dark }}
+      />
+    </div>
+  </div>
+</footer>

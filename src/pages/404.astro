@@ -1,46 +1,31 @@
 ---
-import Base from '../layouts/Base.astro';
-import { LOCALES, LOCALE_META } from '../i18n/config';
-import { localizedPath } from '../i18n/utils';
+import { House, LayoutGrid, Send } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { localizedPath as ruta } from '@/i18n/utils';
+import { t } from '@/i18n/ui';
 
-/* GitHub Pages sirve este archivo ante cualquier ruta inexistente, sin saber
-   el idioma del visitante: por eso ofrecemos la vuelta al inicio en los tres. */
-const locale = 'es' as const;
+/* Textos de la 404 (docs/B4.11-F2-TEXTOS.md, tanda 4; tablero F3.4). GitHub
+   Pages la sirve ante cualquier dirección inexistente, sin saber el idioma:
+   por eso lleva una línea en inglés. */
+const s = t('es');
+const boton = cn(buttonVariants({ variant: 'contorno', size: 'cta' }), 'w-full sm:w-auto');
 ---
 
-<Base
-  locale={locale}
-  routeKey="home"
-  title="Página no encontrada — Consultoría Integral 365"
-  description="La página solicitada no existe o ha cambiado de dirección."
->
-  <section class="container-page flex min-h-[60vh] flex-col justify-center py-20">
-    <p class="label">Error 404</p>
-    <h1 class="h-title mt-4 max-w-2xl">
-      Esta página no existe
-    </h1>
-    <p class="mt-5 max-w-xl text-lead text-body">
-      Puede que el enlace esté desactualizado o que la dirección se haya escrito de otra forma.
+<Base locale="es" routeKey="home" title={s.meta.notFoundTitle} description="Puede que el enlace esté desactualizado o que la dirección haya cambiado." fullTitle noindex>
+  <section class="contenedor flex min-h-[60vh] flex-col justify-center gap-5 py-16 lg:py-24">
+    <p class="text-sm font-bold text-link">404</p>
+    <h1 class="text-4xl font-bold text-foreground lg:text-[52px] lg:leading-tight">Esta página no existe</h1>
+    <p class="max-w-xl text-lg text-body">Puede que el enlace esté desactualizado o que la dirección haya cambiado.</p>
+    <div class="mt-2 grid gap-3 sm:flex sm:flex-wrap">
+      <a href={ruta('home', 'es')} class={cn(buttonVariants({ size: 'cta' }), 'w-full sm:w-auto')}><House aria-hidden="true" />Ir al inicio</a>
+      <a href={ruta('services', 'es')} class={boton}><LayoutGrid aria-hidden="true" />Ver los servicios</a>
+      <a href={ruta('contact', 'es')} class={boton}><Send aria-hidden="true" />Contacto</a>
+    </div>
+    <p lang="en" class="mt-4 flex flex-wrap items-center gap-2.5 border-t border-line pt-5 text-[15px] text-body">
+      This page does not exist.
+      <a href={ruta('home', 'en')} hreflang="en-US" class="font-bold text-link underline underline-offset-4">Go to the English page</a>
     </p>
-    <p class="mt-2 max-w-xl text-muted">
-      <span lang="en">This page does not exist.</span>
-      <span lang="pt">Esta página não existe.</span>
-    </p>
-
-    <ul class="mt-9 flex flex-wrap gap-3">
-      {
-        LOCALES.map((l) => (
-          <li>
-            <a
-              href={localizedPath('home', l)}
-              hreflang={LOCALE_META[l].htmlLang}
-              class="btn-secondary"
-            >
-              {LOCALE_META[l].nativeName}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
   </section>
 </Base>

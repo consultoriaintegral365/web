@@ -1,21 +1,41 @@
 ---
-import Base from "../../layouts/Base.astro";
-import HomePage from "../../components/HomePage.astro";
-import { t } from "../../i18n/ui";
+import { Mail, Send } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import { IconoWhatsApp } from '@/components/web/IconoWhatsApp';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { site, whatsappUrl } from '@/config/site';
+import { t } from '@/i18n/ui';
 
-const locale = "en" as const;
-const strings = t(locale);
-
-/* PUBLIC_COMING_SOON=1 muestra el aviso «Muy pronto» en lugar de la portada. */
-const comingSoon = import.meta.env.PUBLIC_COMING_SOON === "1";
+/* F5.1: primera pantalla y contacto, para revisar la plantilla en inglés. La
+   portada corta completa se construye en la F5.2 (docs/B4.11-F2-TEXTOS.md). */
+const s = t('en');
 ---
 
-<Base
-  locale={locale}
-  routeKey="home"
-  title={comingSoon ? strings.soon.metaTitle : strings.meta.homeTitle}
-  description={comingSoon ? strings.soon.metaDescription : strings.meta.homeDescription}
-  minimal={comingSoon}
->
-  <HomePage locale={locale} />
+<Base locale="en" routeKey="home" title={s.meta.homeTitle} description={s.meta.homeDescription}>
+  <section class="bg-secondary">
+    <div class="contenedor py-14 lg:py-20">
+      <div class="flex max-w-[640px] flex-col gap-6">
+        <h1 class="text-[44px] leading-none font-bold tracking-[-0.035em] text-foreground lg:text-[68px]">We integrate your operation.</h1>
+        <p class="text-lg leading-relaxed text-body lg:text-[21px]">
+          Software, automation and AI that bring your emails, spreadsheets, approvals and SAP together in one system. A Peruvian company based in Lima.
+        </p>
+        <div>
+          <a href="#contact" class={cn(buttonVariants({ size: 'cta-lg' }))}><Send aria-hidden="true" />Contact us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="contenedor flex flex-col gap-5 py-14 lg:py-20">
+    <h2 class="text-3xl font-bold text-foreground">Contact</h2>
+    <p class="text-lg text-body">The form in English, WhatsApp and email. We work in Spanish and English.</p>
+    <ul class="flex flex-col gap-3 sm:flex-row sm:gap-8">
+      <li>
+        <a href={whatsappUrl()} target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-link underline-offset-4 hover:underline"><IconoWhatsApp />WhatsApp</a>
+      </li>
+      <li>
+        <a href={`mailto:${site.email.general}`} class="inline-flex items-center gap-2 font-semibold text-link underline-offset-4 hover:underline"><Mail className="size-[18px]" aria-hidden="true" />Email</a>
+      </li>
+    </ul>
+  </section>
 </Base>

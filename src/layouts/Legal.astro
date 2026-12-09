@@ -1,20 +1,20 @@
 ---
 import Base from './Base.astro';
-import { site } from '../config/site';
-import { LOCALE_META } from '../i18n/config';
-import { localizedPath } from '../i18n/utils';
-import { t } from '../i18n/ui';
-import type { Locale } from '../i18n/config';
-import type { RouteKey } from '../i18n/routes';
+import { site } from '@/config/site';
+import { LOCALE_META } from '@/i18n/config';
+import { localizedPath } from '@/i18n/utils';
+import { t } from '@/i18n/ui';
+import type { Locale } from '@/i18n/config';
+import type { RouteKey } from '@/i18n/routes';
 
+/** Páginas legales: mismas direcciones y mismo contenido (F2); solo cambia el
+ *  aspecto al tema de CI365. */
 interface Props {
   locale: Locale;
   routeKey: RouteKey;
   title: string;
   description: string;
-  /** Fecha propia del documento (ISO 8601). Por defecto, la de la política.
-   *  Los anexos se actualizan por su cuenta y no deben arrastrar la fecha
-   *  de la política ni al revés. */
+  /** Fecha propia del documento (ISO 8601). Por defecto, la de la política. */
   lastUpdated?: string;
 }
 
@@ -22,31 +22,29 @@ const { locale, routeKey, title, description, lastUpdated } = Astro.props;
 const updatedIso = lastUpdated ?? site.legalLastUpdated;
 const strings = t(locale);
 
-const updated = new Date(`${updatedIso}T00:00:00Z`).toLocaleDateString(
-  LOCALE_META[locale].htmlLang,
-  { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' },
-);
+const updated = new Date(`${updatedIso}T00:00:00Z`).toLocaleDateString(LOCALE_META[locale].htmlLang, {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
 ---
 
 <Base locale={locale} routeKey={routeKey} title={title} description={description}>
-  <article class="container-page max-w-3xl py-16 sm:py-20">
+  <article class="contenedor max-w-3xl! py-14 sm:py-20">
     <header class="border-b border-line pb-8">
-      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
-      <p class="mt-4 text-sm text-muted">
-        {strings.legal.lastUpdated}:{' '}
-        <time datetime={updatedIso}>{updated}</time>
+      <h1 class="text-3xl font-bold text-foreground sm:text-[40px] sm:leading-tight">{title}</h1>
+      <p class="mt-4 text-sm text-muted-foreground">
+        {strings.legal.lastUpdated}: <time datetime={updatedIso}>{updated}</time>
       </p>
     </header>
 
-    <div class="prose-legal">
+    <div class="prose-legal mt-8">
       <slot />
     </div>
 
     <footer class="mt-14 border-t border-line pt-8">
-      <a
-        href={localizedPath('home', locale)}
-        class="text-sm font-semibold transition-colors hover:opacity-80" style="color: var(--ci-brand-ink);"
-      >
+      <a href={localizedPath('home', locale)} class="text-sm font-bold text-link underline-offset-4 hover:underline">
         &larr; {strings.legal.backHome}
       </a>
     </footer>

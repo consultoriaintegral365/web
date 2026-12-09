@@ -14,7 +14,7 @@ export function hasRoute(key: RouteKey, locale: Locale): boolean {
 
 /**
  * Construye la ruta absoluta de una página en un idioma dado.
- * localizedPath('terms', 'en') → '/en/terms-of-service'
+ * localizedPath('terms', 'en') → '/en/terms-of-service/'
  * localizedPath('home', 'es')  → '/'
  *
  * Lanza si la página no existe en ese idioma. Es deliberado: el sitio se genera
@@ -27,8 +27,9 @@ export function localizedPath(key: RouteKey, locale: Locale): string {
     throw new Error(`La página «${key}» no está publicada en «${locale}». Revisa src/i18n/routes.ts.`);
   }
   const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`;
-  if (!slug) return prefix || '/';
-  return `${prefix}/${slug}`;
+  // Todas las direcciones terminan en barra: es la forma que sirve GitHub Pages
+  // sin redirigir, y la misma que declara cada página como oficial (canonical).
+  return `${prefix}/${slug ? `${slug}/` : ''}`;
 }
 
 /**

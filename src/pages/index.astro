@@ -1,21 +1,40 @@
 ---
-import Base from "../layouts/Base.astro";
-import HomePage from "../components/HomePage.astro";
-import { t } from "../i18n/ui";
+import { LayoutGrid, Rocket } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { localizedPath as ruta } from '@/i18n/utils';
+import { t } from '@/i18n/ui';
 
-const locale = "es" as const;
-const strings = t(locale);
-
-/* PUBLIC_COMING_SOON=1 muestra el aviso «Muy pronto» en lugar de la portada. */
-const comingSoon = import.meta.env.PUBLIC_COMING_SOON === "1";
+/* F5.1: solo la primera pantalla, para revisar la plantilla. La portada
+   completa se construye en la F5.2 (textos de docs/B4.11-F2-TEXTOS.md, tanda 1). */
+const s = t('es');
 ---
 
-<Base
-  locale={locale}
-  routeKey="home"
-  title={comingSoon ? strings.soon.metaTitle : strings.meta.homeTitle}
-  description={comingSoon ? strings.soon.metaDescription : strings.meta.homeDescription}
-  minimal={comingSoon}
->
-  <HomePage locale={locale} />
+<Base locale="es" routeKey="home" title={s.meta.homeTitle} description={s.meta.homeDescription}>
+  <section class="bg-secondary">
+    <div class="contenedor py-14 lg:py-20">
+      <div class="flex max-w-[600px] flex-col gap-6">
+        <p class="text-sm font-bold tracking-wide text-link uppercase">Consultoría Integral 365 · Lima, Perú</p>
+        <h1 class="text-[44px] leading-none font-bold tracking-[-0.035em] text-foreground lg:text-[76px]">Integramos tu operación.</h1>
+        <p class="text-lg leading-relaxed text-body lg:text-[21px]">
+          Software, automatización e inteligencia artificial que unen tus correos, Excel, aprobaciones y SAP en un solo sistema. Lo ves funcionar antes de invertir.
+        </p>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <a href={ruta('contact', 'es')} class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full')}>
+            <Rocket aria-hidden="true" />Solicita tu Versión Cero
+          </a>
+          <a href={ruta('services', 'es')} class={cn(buttonVariants({ variant: 'contorno', size: 'cta-lg' }), 'w-full')}>
+            <LayoutGrid aria-hidden="true" />Ver los servicios
+          </a>
+        </div>
+        <div class="flex max-w-[560px] gap-3.5">
+          <span class="w-[3px] shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+          <p class="text-[15px] leading-relaxed text-body">
+            <strong class="text-foreground">Nuestro compromiso:</strong> evaluamos tu caso para hacerlo posible, acordamos por escrito qué incluye y te lo mostramos funcionando.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>

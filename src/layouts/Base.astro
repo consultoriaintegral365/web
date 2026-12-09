@@ -1,54 +1,53 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { site } from '../config/site';
-import { LOCALE_META } from '../i18n/config';
-import { alternates, defaultAlternateLocale, localizedPath } from '../i18n/utils';
-import { t } from '../i18n/ui';
-import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
-import type { Locale } from '../i18n/config';
-import type { RouteKey } from '../i18n/routes';
+import Cabecera from '@/components/web/Cabecera.astro';
+import CabeceraEn from '@/components/web/CabeceraEn.astro';
+import Pie from '@/components/web/Pie.astro';
+import PieEn from '@/components/web/PieEn.astro';
+import { site } from '@/config/site';
+import { LOCALE_META } from '@/i18n/config';
+import { alternates, defaultAlternateLocale, hasRoute, localizedPath } from '@/i18n/utils';
+import { t } from '@/i18n/ui';
+import onestLatin from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
+import type { Locale } from '@/i18n/config';
+import type { RouteKey } from '@/i18n/routes';
 
 interface Props {
   locale: Locale;
   routeKey: RouteKey;
   title: string;
   description: string;
+  /** El título ya lleva la marca (portada, 404): no se le añade el sufijo. */
+  fullTitle?: boolean;
+  /** Páginas que no deben indexarse (404). */
+  noindex?: boolean;
 }
 
-const { locale, routeKey, title, description } = Astro.props;
+const { locale, routeKey, title, description, fullTitle = false, noindex = false } = Astro.props;
 const strings = t(locale);
 const meta = LOCALE_META[locale];
 
 const canonical = new URL(localizedPath(routeKey, locale), Astro.site).href;
-const langAlternates = alternates(routeKey).map(({ locale: l, path }) => ({
-  hrefLang: LOCALE_META[l].htmlLang,
-  href: new URL(path, Astro.site).href,
-}));
+const langAlternates = alternates(routeKey);
 const xDefault = new URL(localizedPath(routeKey, defaultAlternateLocale(routeKey)), Astro.site).href;
+const pageTitle = fullTitle || routeKey === 'home' ? title : `${title} — ${site.name}`;
+const espanol = hasRoute(routeKey, 'es') ? localizedPath(routeKey, 'es') : '/';
 
-// El título de la home ya incluye la marca; el resto la añade como sufijo.
-const fullTitle = routeKey === 'home' ? title : `${title} — ${site.name}`;
-
-/* Captura de leads y medición: ambas son opcionales y se activan con variables
-   de entorno en el build. Sin ellas el sitio se comporta como antes. */
-const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT as string | undefined;
-const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
-
-/** Datos estructurados: ayudan a Google y sirven de señal de legitimidad
- *  en revisiones manuales (p. ej. verificación de editor de Microsoft). */
-const organizationSchema = {
-  '@context': 'https://schema.org',
+/* Datos estructurados (F2): una sola ficha de la empresa, enlazada desde todas
+   las páginas. Sin dirección de calle (decisión del 2026-09-18). */
+const orgId = `${site.url}/#organization`;
+const organization = {
   '@type': 'Organization',
+  '@id': orgId,
   name: site.name,
   legalName: site.legalName,
   alternateName: site.shortName,
-  url: site.url,
+  url: `${site.url}/`,
+  logo: `${site.url}/marca/ci365-logo-linea.svg`,
   email: site.email.general,
   telephone: site.phone,
-  foundingDate: String(site.foundedYear),
-  description: strings.meta.homeDescription,
+  taxID: site.taxId,
+  areaServed: { '@type': 'Country', name: 'Perú' },
   address: {
     '@type': 'PostalAddress',
     addressLocality: site.address.city,
@@ -57,134 +56,87 @@ const organizationSchema = {
   },
   ...(site.social.linkedin ? { sameAs: [site.social.linkedin] } : {}),
 };
+const graph: Record<string, unknown>[] = [organization];
+if (routeKey === 'home' && locale === 'es') {
+  graph.push({
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    name: site.name,
+    alternateName: site.shortName,
+    url: `${site.url}/`,
+    publisher: { '@id': orgId },
+    inLanguage: meta.htmlLang,
+  });
+}
+const schema = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <!doctype html>
 <html lang={meta.htmlLang}>
   <head>
     <meta charset="utf-8" />
-
     <script is:inline>
-      /* Resuelve el tema antes del primer pintado para que no haya parpadeo,
-         y marca html.js para que las animaciones de aparicion solo existan
-         cuando hay JavaScript: sin el, el contenido se ve igualmente. */
+      /* Modo claro u oscuro antes del primer pintado (sin parpadeo): la elección
+         guardada o, si no hay, la del sistema. ?modo=oscuro|claro lo fuerza sin
+         guardarlo (pruebas). */
       (function () {
-        var root = document.documentElement;
-        root.classList.add('js');
-        /* El tema oscuro es el predeterminado (el neón luce más); el visitante puede
-           cambiarlo y su elección se recuerda. */
-        var theme = 'dark';
+        var m = null;
+        try { m = localStorage.getItem('ci-modo'); } catch (e) {}
         try {
-          theme = localStorage.getItem('ci-theme') || 'dark';
+          var q = new URLSearchParams(location.search).get('modo');
+          if (q === 'claro' || q === 'oscuro') m = q;
         } catch (e) {}
-        /* ?theme=light|dark fuerza el tema sin guardarlo (útil para compartir y para pruebas). */
-        try {
-          var q = new URLSearchParams(location.search).get('theme');
-          if (q === 'light' || q === 'dark') theme = q;
-        } catch (e) {}
-        root.dataset.theme = theme;
+        if (!m) m = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+        if (m === 'oscuro') document.documentElement.classList.add('dark');
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
-    <title>{fullTitle}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     {
-      langAlternates.map((alt) => (
-        <link rel="alternate" hreflang={alt.hrefLang} href={alt.href} />
-      ))
+      !noindex &&
+        langAlternates.length > 1 &&
+        langAlternates.map((alt) => (
+          <link rel="alternate" hreflang={LOCALE_META[alt.locale].htmlLang} href={new URL(alt.path, Astro.site).href} />
+        ))
     }
-    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    {!noindex && langAlternates.length > 1 && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={meta.ogLocale} />
-    <meta name="twitter:card" content="summary_large_image" />
 
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={onestLatin} crossorigin />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13243a" />
 
-    <!-- Tipografía del primer pantallazo, precargada: el texto aparece ya con su
-         fuente definitiva y no «salta» al cargarla (estabilidad visual, CLS). La
-         monoespaciada y la serif solo se usan más abajo y se cargan cuando hacen falta. -->
-    <link rel="preload" as="font" type="font/woff2" href={geistLatin} crossorigin />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4ef" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16171a" />
-
-    {leadsEndpoint && <meta name="ci-leads-endpoint" content={leadsEndpoint} />}
-    {
-      umamiId && (
-        <script
-          is:inline
-          defer
-          src="https://cloud.umami.is/script.js"
-          data-website-id={umamiId}
-          data-do-not-track="true"
-        />
-      )
-    }
-
-    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
   </head>
 
   <body class="flex min-h-screen flex-col">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-brand"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-primary-foreground"
     >
       {strings.nav.skipToContent}
     </a>
 
-    <Header locale={locale} routeKey={routeKey} />
+    {locale === 'en' ? <CabeceraEn espanol={espanol} /> : <Cabecera />}
 
     <main id="main" class="flex-1">
       <slot />
     </main>
 
-    <Footer locale={locale} />
-
-    <script>
-      import '../lib/track';
-    </script>
-
-    <script is:inline>
-      /* Una sola aparicion por elemento; se deja de observar tras revelarlo. */
-      (function () {
-        var targets = document.querySelectorAll('.reveal');
-        if (!targets.length) return;
-
-        function revealAll() {
-          targets.forEach(function (el) { el.classList.add('is-visible'); });
-        }
-
-        /* Red de seguridad: el CSS oculta .reveal en cuanto hay JavaScript, asi
-           que cualquier fallo del observador dejaria la pagina en blanco de
-           forma permanente. Pase lo que pase, a los 2 s se muestra todo. */
-        setTimeout(revealAll, 2000);
-
-        if (!('IntersectionObserver' in window) ||
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          revealAll();
-          return;
-        }
-        var io = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (!entry.isIntersecting) return;
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            });
-          },
-          { rootMargin: '0px 0px -12% 0px', threshold: 0.05 }
-        );
-        targets.forEach(function (el) { io.observe(el); });
-      })();
-    </script>
-
+    {locale === 'en' ? <PieEn routeKey={routeKey} /> : <Pie routeKey={routeKey} />}
   </body>
 </html>

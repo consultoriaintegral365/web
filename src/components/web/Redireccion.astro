@@ -1,0 +1,26 @@
+---
+/** Direcciones antiguas en portugués (retirado en la F2, A2): llevan al instante
+ *  a su equivalente en español, sin indexarse y declarando el español como
+ *  dirección oficial. No usan la plantilla: son una sola línea. */
+interface Props {
+  destino: string;
+  titulo: string;
+}
+const { destino, titulo } = Astro.props;
+const url = new URL(destino, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <title>{titulo}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={url} />
+    <meta http-equiv="refresh" content={`0; url=${destino}`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body style="font-family:system-ui,sans-serif;padding:2rem">
+    <p><a href={destino}>{titulo}</a></p>
+  </body>
+</html>

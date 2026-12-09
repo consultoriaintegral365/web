@@ -1,0 +1,40 @@
+---
+import Logo from './Logo.astro';
+import Preferencias from './Preferencias';
+import { alternates, localizedPath as ruta } from '@/i18n/utils';
+import { LOCALE_META } from '@/i18n/config';
+import { t } from '@/i18n/ui';
+import type { RouteKey } from '@/i18n/routes';
+
+/** Pie de las páginas en inglés (tablero F3.4). */
+interface Props {
+  routeKey: RouteKey;
+}
+const { routeKey } = Astro.props;
+const s = t('en');
+const idiomas = alternates(routeKey).map((a) => ({
+  code: LOCALE_META[a.locale].label,
+  label: LOCALE_META[a.locale].nativeName,
+  href: a.path,
+  lang: LOCALE_META[a.locale].htmlLang,
+  actual: a.locale === 'en',
+}));
+---
+
+<footer class="border-t border-line bg-background">
+  <div class="contenedor flex flex-col gap-6 py-8 text-sm text-body lg:flex-row lg:items-center lg:justify-between lg:py-10">
+    <div class="flex flex-col gap-2.5">
+      <Logo href={ruta('home', 'en')} alto="h-[19px]" class="self-start" />
+      <p>{s.footer.legalLine}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+      <a href={ruta('terms', 'en')} class="hover:text-foreground hover:underline underline-offset-4">{s.meta.termsTitle}</a>
+      <a href={ruta('privacy', 'en')} class="hover:text-foreground hover:underline underline-offset-4">{s.meta.privacyTitle}</a>
+      <Preferencias
+        client:idle
+        idiomas={idiomas}
+        rotulos={{ boton: s.prefs.label, idioma: s.prefs.language, modo: s.prefs.mode, claro: s.prefs.light, oscuro: s.prefs.dark }}
+      />
+    </div>
+  </div>
+</footer>

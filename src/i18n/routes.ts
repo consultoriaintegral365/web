@@ -1,30 +1,28 @@
 import type { Locale } from './config';
 
 /**
- * Mapa de rutas: clave de página → slug en cada idioma.
- *
- * Las URLs están traducidas (mejor SEO por mercado). El selector de idioma
- * usa este mapa para saltar a la página equivalente en vez de volver al inicio.
+ * Mapa de rutas: clave de página → slug en cada idioma (arquitectura de la F2).
  *
  * Una página puede existir solo en algunos idiomas: basta con omitir los demás.
- * El selector de idioma, las etiquetas `hreflang` y el sitemap se ajustan solos
- * a los idiomas realmente publicados.
- *
- * Al añadir una página nueva: registrarla aquí y crear los archivos .astro de
- * los idiomas que se declaren.
+ * El selector de idioma, `hreflang` y el mapa del sitio se ajustan solos.
+ * Todas las direcciones terminan en barra (ver utils.ts).
  */
 export const ROUTES = {
-  home: { es: '', en: '', pt: '' },
-  terms: {
-    es: 'terminos-de-servicio',
-    en: 'terms-of-service',
-    pt: 'termos-de-servico',
-  },
-  privacy: {
-    es: 'politica-de-privacidad',
-    en: 'privacy-policy',
-    pt: 'politica-de-privacidade',
-  },
+  home: { es: '', en: '' },
+  services: { es: 'servicios' },
+  'software-a-medida': { es: 'servicios/software-a-medida' },
+  'modernizacion-de-sistemas': { es: 'servicios/modernizacion-de-sistemas' },
+  'automatizacion-microsoft-365': { es: 'servicios/automatizacion-microsoft-365' },
+  'automatizacion-rpa': { es: 'servicios/automatizacion-rpa' },
+  'inteligencia-de-negocios': { es: 'servicios/inteligencia-de-negocios' },
+  'inteligencia-artificial': { es: 'servicios/inteligencia-artificial' },
+  'integracion-de-sistemas': { es: 'servicios/integracion-de-sistemas' },
+  solutions: { es: 'soluciones' },
+  method: { es: 'como-trabajamos' },
+  company: { es: 'empresa' },
+  contact: { es: 'contacto' },
+  terms: { es: 'terminos-de-servicio', en: 'terms-of-service' },
+  privacy: { es: 'politica-de-privacidad', en: 'privacy-policy' },
 } as const satisfies Record<string, Partial<Record<Locale, string>>>;
 
 export type RouteKey = keyof typeof ROUTES;

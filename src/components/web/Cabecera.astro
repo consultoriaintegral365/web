@@ -1,0 +1,61 @@
+---
+import { Rocket } from 'lucide-react';
+import Logo from './Logo.astro';
+import MenuEscritorio from './MenuEscritorio';
+import MenuCelular from './MenuCelular';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { SERVICIOS } from '@/config/servicios';
+import { site, whatsappUrl } from '@/config/site';
+import { localizedPath as ruta } from '@/i18n/utils';
+import { t } from '@/i18n/ui';
+
+/** Cabecera en español (F2 y F4.3): Servicios ▾ · Cómo trabajamos · Empresa + botón. */
+const s = t('es');
+const actual = Astro.url.pathname;
+const servicios = SERVICIOS.map((x) => ({ href: ruta(x.key, 'es'), label: x.menu, id: x.key }));
+// En el celular, los nombres cortos del tablero F3.1 («Menú abierto»).
+const serviciosCelular = SERVICIOS.map((x) => ({ href: ruta(x.key, 'es'), label: x.pie, id: x.key }));
+const soluciones = { href: ruta('solutions', 'es'), label: s.nav.solutions };
+const enlaces = [
+  { href: ruta('method', 'es'), label: s.nav.method },
+  { href: ruta('company', 'es'), label: s.nav.company },
+];
+const cta = { href: ruta('contact', 'es'), label: s.nav.cta };
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
+  <div class="contenedor flex h-16 items-center justify-between gap-6 lg:h-[84px]">
+    <Logo href={ruta('home', 'es')} alto="h-4 lg:h-[21px]" />
+
+    <div class="hidden items-center gap-6 lg:flex">
+      <MenuEscritorio
+        client:idle
+        servicios={servicios}
+        soluciones={soluciones}
+        enlaces={enlaces}
+        actual={actual}
+        rotulos={{ servicios: s.nav.services, menu: s.nav.mainNav }}
+      />
+      <a href={cta.href} class={cn(buttonVariants({ size: 'cta' }))}>
+        <Rocket aria-hidden="true" />
+        {cta.label}
+      </a>
+    </div>
+
+    <div class="lg:hidden">
+      <MenuCelular
+        client:idle
+        servicios={serviciosCelular}
+        soluciones={soluciones}
+        enlaces={[...enlaces, { href: ruta('contact', 'es'), label: s.nav.contact }]}
+        cta={cta}
+        whatsapp={{ href: whatsappUrl('Hola, quiero solicitar mi Versión Cero. Lo que hoy se nos complica es: '), label: 'Escribir por WhatsApp' }}
+        inicio={ruta('home', 'es')}
+        logo={{ claro: '/marca/ci365-logo-linea.svg', oscuro: '/marca/ci365-logo-linea-blanco.svg', alt: site.name }}
+        rotulos={{ servicios: s.nav.services, abrir: s.nav.openMenu, cerrar: s.nav.closeMenu, menu: s.nav.mainNav }}
+        pieLegal={`${site.legalName} · RUC ${site.taxId}`}
+      />
+    </div>
+  </div>
+</header>
