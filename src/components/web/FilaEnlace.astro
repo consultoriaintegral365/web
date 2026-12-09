@@ -1,0 +1,23 @@
+---
+import EnlaceFlecha from './EnlaceFlecha.astro';
+import { IconoServicio } from './IconoServicio';
+/** Fila del enlace propio del servicio, al pie de «Qué hacemos» (tablero F3.2:
+ *  «¿Ya tienes algo que se quedó corto? Escala tu sistema»). */
+interface Props {
+  icono: string;
+  pregunta: string;
+  destacado?: string;
+  enlace: string;
+  href: string;
+}
+const { icono, pregunta, destacado, enlace, href } = Astro.props;
+---
+
+<li class="grid grid-cols-[30px_1fr] items-start gap-3.5 bg-ej-lateral p-4 lg:col-span-full lg:grid-cols-[44px_1fr_auto] lg:items-center lg:gap-5 lg:px-8 lg:py-[26px]">
+  <span class="text-foreground"><IconoServicio id={icono} className="size-[26px] lg:size-[30px]" /></span>
+  <p class="flex flex-col gap-0.5 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-3">
+    <span class="text-sm text-body lg:text-[17px]">{pregunta}</span>
+    {destacado && <strong class="text-[17px] text-foreground lg:text-[22px]">{destacado}</strong>}
+  </p>
+  <EnlaceFlecha href={href} class="col-start-2 mt-1 self-start text-sm lg:col-start-3 lg:mt-0 lg:self-auto lg:text-base">{enlace}</EnlaceFlecha>
+</li>

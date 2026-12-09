@@ -1,0 +1,66 @@
+---
+import { BadgeCheck, Workflow } from 'lucide-react';
+import Servicio from '@/layouts/Servicio.astro';
+import Tarjetas from '@/components/web/Tarjetas.astro';
+import Tarjeta from '@/components/web/Tarjeta.astro';
+import FilaEnlace from '@/components/web/FilaEnlace.astro';
+import HeroVentana from '@/components/ejemplos/HeroVentana.astro';
+import PantallaGastos from '@/components/ejemplos/PantallaGastos.astro';
+import Detalle from '@/components/ejemplos/Detalle.astro';
+import Chip from '@/components/ejemplos/Chip.astro';
+import Conector from '@/components/ejemplos/Conector.astro';
+import Etiqueta from '@/components/ejemplos/Etiqueta.astro';
+import { H2 } from '@/config/contenido';
+import { localizedPath as ruta } from '@/i18n/utils';
+
+/* S3 · Automatización con Microsoft 365 (F5.3). Textos: tanda 2. Plantilla: tablero F3.2. */
+const icono = 'size-[26px] lg:size-[30px]';
+---
+
+<Servicio
+  routeKey="automatizacion-microsoft-365"
+  nombre="Automatización con Microsoft 365"
+  titulo="Consultoría Power Platform"
+  descripcion="Consultoría Power Platform en Perú: aplicaciones, aprobaciones y tareas automáticas con Power Apps y Power Automate, sobre el Microsoft 365 que ya pagas."
+  h1="Automatización con Microsoft 365: saca provecho de lo que ya pagas"
+  subtitulo="Aplicaciones, aprobaciones y tareas automáticas sobre tu Microsoft 365, hechas por especialistas Microsoft que no revenden licencias."
+  origen="s3"
+  cuando={[
+    'Ya pagas Microsoft 365 y solo usas el correo y Excel.',
+    'Aprobar una compra toma días de correos.',
+    'Tu equipo copia datos de un lado a otro todos los días.',
+  ]}
+>
+  <HeroVentana slot="visual" modulo={{ id: 'automatizacion-microsoft-365', t: 'Aprobaciones', d: 'desde Teams o el correo' }} ancho={420} zoom={0.95} zoomCelular={0.8}>
+    <PantallaGastos />
+  </HeroVentana>
+
+  <!-- Qué hacemos -->
+  <section class="bg-secondary py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class={H2}>Qué hacemos</h2>
+      <Tarjetas class="mt-5 lg:mt-9">
+        <Tarjeta icono="automatizacion-microsoft-365" titulo="Aprobaciones">
+          Compras y gastos aprobados desde Teams o el correo, con aviso a cada responsable.
+          <Detalle slot="detalle"><Chip>Teams</Chip><Chip>Correo</Chip><Conector /><Etiqueta tam={12}>Aprobado</Etiqueta></Detalle>
+        </Tarjeta>
+        <Tarjeta icono="software-a-medida" titulo="Aplicaciones para tu equipo">
+          Para registrar, consultar y dar seguimiento, hechas con Power Apps y conectadas a SharePoint y Excel.
+          <Detalle slot="detalle"><Chip marino>Power Apps</Chip><Conector /><Chip>SharePoint</Chip><Chip>Excel</Chip></Detalle>
+        </Tarjeta>
+        <Tarjeta titulo="Tareas automáticas">
+          <span slot="icono"><Workflow className={icono} strokeWidth={1.8} aria-hidden="true" /></span>
+          Con Power Automate: recordatorios, archivos que se ordenan solos y datos que pasan de un sistema a otro.
+          <Detalle slot="detalle"><Chip marino>Power Automate</Chip><Conector /><Chip>Recordatorios</Chip><Chip>Archivos</Chip><Chip>Datos</Chip></Detalle>
+        </Tarjeta>
+        <Tarjeta titulo="Recomendación honesta">
+          <span slot="icono"><BadgeCheck className={icono} strokeWidth={1.8} aria-hidden="true" /></span>
+          Te decimos qué licencia necesitas de verdad, y cuándo no necesitas ninguna nueva.
+          <Detalle slot="detalle"><Etiqueta tam={12}>Sin reventa de licencias</Etiqueta></Detalle>
+        </Tarjeta>
+        <FilaEnlace icono="modernizacion-de-sistemas" pregunta="¿Tu aplicación ya no alcanza?" enlace="Ver modernización de sistemas" href={ruta('modernizacion-de-sistemas', 'es')} />
+        <FilaEnlace icono="inteligencia-de-negocios" pregunta="Reportes con las mismas herramientas" enlace="Ver inteligencia de negocios" href={ruta('inteligencia-de-negocios', 'es')} />
+      </Tarjetas>
+    </div>
+  </section>
+</Servicio>

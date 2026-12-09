@@ -1,0 +1,12 @@
+---
+/** Selector de dos opciones (tablero F3.2, «Código tuyo / Lo operamos»). */
+interface Props {
+  opciones: [string, string];
+}
+const { opciones } = Astro.props;
+---
+
+<div class="flex gap-[3px] rounded-lg border border-border bg-card p-[3px]">
+  <span class="rounded-md bg-ej-cabeza px-3 py-1.5 text-[11px] font-bold text-white lg:text-xs">{opciones[0]}</span>
+  <span class="rounded-md px-3 py-1.5 text-[11px] font-bold text-foreground lg:text-xs">{opciones[1]}</span>
+</div>

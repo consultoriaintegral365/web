@@ -1,0 +1,29 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { IconoServicio } from './IconoServicio';
+import { TARJETAS_SERVICIOS } from '@/config/contenido';
+import { localizedPath as ruta } from '@/i18n/utils';
+
+/** Las siete tarjetas de servicio (tableros F3.1 y F3.2): portada e índice. */
+interface Props {
+  class?: string;
+}
+const { class: clase = '' } = Astro.props;
+---
+
+<ul class:list={['grid overflow-hidden rounded-xl border border-border bg-card lg:grid-cols-2', clase]}>
+  {
+    TARJETAS_SERVICIOS.map((sv, i) => (
+      <li class:list={[i > 0 && 'border-t border-line', i === 1 && 'lg:border-t-0', i % 2 === 1 && 'lg:border-l lg:border-line', i === 6 && 'lg:col-span-2']}>
+        <a href={ruta(sv.key, 'es')} class="group grid h-full grid-cols-[30px_1fr] items-start gap-3.5 p-4 hover:bg-accent lg:grid-cols-[44px_1fr_24px] lg:items-center lg:gap-5 lg:px-7 lg:py-[22px]">
+          <IconoServicio id={sv.key} className="size-[26px] lg:size-[30px]" />
+          <span class="flex flex-col gap-1">
+            <strong class="text-base text-foreground lg:text-[19px]">{sv.nombre}</strong>
+            <span class="text-sm leading-normal text-body lg:text-base">{sv.linea}</span>
+          </span>
+          <ArrowRight className="hidden size-4 text-link transition-transform group-hover:translate-x-0.5 lg:block" strokeWidth={2.2} aria-hidden="true" />
+        </a>
+      </li>
+    ))
+  }
+</ul>

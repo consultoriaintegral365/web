@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Cabecera from '@/components/web/Cabecera.astro';
 import CabeceraEn from '@/components/web/CabeceraEn.astro';
 import Pie from '@/components/web/Pie.astro';
+import Migas, { type Miga } from '@/components/web/Migas.astro';
 import PieEn from '@/components/web/PieEn.astro';
 import { site } from '@/config/site';
 import { LOCALE_META } from '@/i18n/config';
@@ -21,9 +22,14 @@ interface Props {
   fullTitle?: boolean;
   /** Páginas que no deben indexarse (404). */
   noindex?: boolean;
+  /** Migas de pan bajo la cabecera (todas las páginas menos la portada, F2). La
+   *  última es la página actual. También van en los datos estructurados. */
+  migas?: Miga[];
+  /** Datos estructurados propios de la página (p. ej. `Service`), en el mismo grafo. */
+  schema?: Record<string, unknown>[];
 }
 
-const { locale, routeKey, title, description, fullTitle = false, noindex = false } = Astro.props;
+const { locale, routeKey, title, description, fullTitle = false, noindex = false, migas = [], schema: schemaPagina = [] } = Astro.props;
 const strings = t(locale);
 const meta = LOCALE_META[locale];
 
@@ -68,6 +74,18 @@ if (routeKey === 'home' && locale === 'es') {
     inLanguage: meta.htmlLang,
   });
 }
+if (migas.length) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: migas.map((m, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: m.nombre,
+      item: new URL(m.href, Astro.site).href,
+    })),
+  });
+}
+graph.push(...schemaPagina);
 const schema = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
@@ -134,6 +152,7 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
     {locale === 'en' ? <CabeceraEn espanol={espanol} /> : <Cabecera />}
 
     <main id="main" class="flex-1">
+      {migas.length > 0 && <Migas migas={migas} />}
       <slot />
     </main>
 

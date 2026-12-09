@@ -1,0 +1,86 @@
+---
+import { MessagesSquare, ScanText, Scale, UserCheck } from 'lucide-react';
+import Servicio from '@/layouts/Servicio.astro';
+import Tarjetas from '@/components/web/Tarjetas.astro';
+import Tarjeta from '@/components/web/Tarjeta.astro';
+import FilaEnlace from '@/components/web/FilaEnlace.astro';
+import HeroVentana from '@/components/ejemplos/HeroVentana.astro';
+import PantallaContratos from '@/components/ejemplos/PantallaContratos.astro';
+import Detalle from '@/components/ejemplos/Detalle.astro';
+import Chip from '@/components/ejemplos/Chip.astro';
+import Conector from '@/components/ejemplos/Conector.astro';
+import Etiqueta from '@/components/ejemplos/Etiqueta.astro';
+import { IconoServicio } from '@/components/web/IconoServicio';
+import { H2 } from '@/config/contenido';
+import { localizedPath as ruta } from '@/i18n/utils';
+
+/* S6 · IA y agentes (F5.3). Textos: tanda 2. Plantilla: tablero F3.2. */
+const icono = 'size-[26px] lg:size-[30px]';
+---
+
+<Servicio
+  routeKey="inteligencia-artificial"
+  nombre="IA y agentes"
+  titulo="IA para empresas en Perú"
+  descripcion="Inteligencia artificial para empresas en Perú: agentes de IA que leen documentos, responden consultas y apoyan decisiones, con una persona que supervisa."
+  h1="Inteligencia artificial para empresas en Perú, con una persona que supervisa"
+  subtitulo="Agentes de IA que leen documentos, responden consultas y preparan el trabajo para que tu equipo decida más rápido, con la información de tu empresa."
+  origen="s6"
+  cuando={[
+    'Revisas documentos y contratos a mano.',
+    'Respondes las mismas consultas una y otra vez.',
+    'Tu equipo pierde horas buscando información que ya existe.',
+  ]}
+  fondoEmpezamos="gris"
+>
+  <HeroVentana slot="visual" modulo={{ id: 'inteligencia-artificial', t: 'Asistente', d: 'lee documentos' }} ancho={460} zoom={1} zoomCelular={0.72}>
+    <PantallaContratos />
+  </HeroVentana>
+
+  <!-- Qué hacemos -->
+  <section class="bg-secondary py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class={H2}>Qué hacemos</h2>
+      <Tarjetas class="mt-5 lg:mt-9">
+        <Tarjeta icono="inteligencia-artificial" titulo="Revisión de documentos">
+          Lee contratos y documentos, y marca lo que falta o no calza.
+          <Detalle slot="detalle"><span class="text-xs font-bold text-foreground">Licencias de software</span><span class="ml-auto"><Etiqueta tono="aviso" tam={12}>Legal · 2 observaciones</Etiqueta></span></Detalle>
+        </Tarjeta>
+        <Tarjeta titulo="Atención de consultas">
+          <span slot="icono"><MessagesSquare className={icono} strokeWidth={1.8} aria-hidden="true" /></span>
+          Responde a tu equipo o a tus clientes por WhatsApp o Teams, con la información de tu empresa.
+          <Detalle slot="detalle"><Chip>WhatsApp</Chip><Chip>Teams</Chip><Conector /><Chip marino>Asistente</Chip></Detalle>
+        </Tarjeta>
+        <Tarjeta titulo="Automatización con IA">
+          <span slot="icono"><ScanText className={icono} strokeWidth={1.8} aria-hidden="true" /></span>
+          Clasifica correos, saca los datos de un PDF y los carga en tus sistemas.
+          <Detalle slot="detalle"><Chip>Correo</Chip><Chip>PDF</Chip><Conector /><Chip marino>Tus sistemas</Chip></Detalle>
+        </Tarjeta>
+        <Tarjeta titulo="Vigilancia de normas">
+          <span slot="icono"><Scale className={icono} strokeWidth={1.8} aria-hidden="true" /></span>
+          Un agente podría revisar cada día las normas publicadas y avisarte de las que te afectan.
+          <Detalle slot="detalle"><Chip>Normas publicadas</Chip><Conector /><Chip marino>Aviso</Chip></Detalle>
+        </Tarjeta>
+        <FilaEnlace icono="automatizacion-rpa" pregunta="¿La tarea sigue reglas fijas?" destacado="Un robot es más simple" enlace="Ver robots (RPA)" href={ruta('automatizacion-rpa', 'es')} />
+      </Tarjetas>
+    </div>
+  </section>
+
+  <!-- Siempre con una persona que supervisa -->
+  <section class="bg-background py-8 lg:py-20">
+    <div class="contenedor grid gap-5 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+      <h2 class={H2}>Siempre con una persona que supervisa</h2>
+      <div class="flex flex-col items-stretch gap-0 lg:flex-row lg:items-center">
+        <div class="flex flex-1 items-center gap-3.5 rounded-xl border border-border bg-card p-4 lg:p-6">
+          <IconoServicio id="inteligencia-artificial" className="size-[26px] shrink-0 text-foreground lg:size-[30px]" />
+          <p class="text-base leading-[1.4] font-medium text-foreground lg:text-lg">La IA prepara y propone;</p>
+        </div>
+        <span class="mx-auto h-6 w-[3px] bg-primary lg:mx-0 lg:h-[3px] lg:w-10" aria-hidden="true"></span>
+        <div class="flex flex-1 items-center gap-3.5 rounded-xl border-[1.5px] border-primary bg-card p-4 lg:p-6">
+          <UserCheck className="size-[26px] shrink-0 text-foreground lg:size-[30px]" strokeWidth={1.8} aria-hidden="true" />
+          <p class="text-base leading-[1.4] font-medium text-foreground lg:text-lg">una persona de tu equipo revisa y aprueba.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Servicio>

@@ -1,0 +1,17 @@
+---
+/** Rótulo, valor y barra de progreso (tablero F3.2, «24 de 24»). */
+interface Props {
+  rotulo: string;
+  valor: string;
+  /** Porcentaje lleno (0–100). */
+  lleno?: number;
+  /** Turquesa (completo) o marino. */
+  tono?: 'turquesa' | 'marino';
+}
+const { rotulo, valor, lleno = 100, tono = 'turquesa' } = Astro.props;
+---
+
+<div class="flex flex-1 flex-col gap-1.5">
+  <div class="flex justify-between gap-3 text-[11px] lg:text-xs"><span class="text-body">{rotulo}</span><strong class="text-link">{valor}</strong></div>
+  <div class="h-1.5 rounded bg-ej-pista"><div class:list={['h-full rounded', tono === 'turquesa' ? 'bg-primary' : 'bg-ej-cabeza']} style={`width:${lleno}%`}></div></div>
+</div>

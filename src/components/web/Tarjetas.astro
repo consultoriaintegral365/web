@@ -1,0 +1,13 @@
+---
+/** Rejilla de tarjetas de «Qué hacemos» (tablero F3.2): una sola caja con
+ *  líneas entre tarjetas. */
+interface Props {
+  columnas?: 2 | 3;
+  class?: string;
+}
+const { columnas = 2, class: clase = '' } = Astro.props;
+---
+
+<ul class:list={['grid gap-px overflow-hidden rounded-xl border border-border bg-line', columnas === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2', clase]}>
+  <slot />
+</ul>

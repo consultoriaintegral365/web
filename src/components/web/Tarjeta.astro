@@ -1,0 +1,24 @@
+---
+import { IconoServicio } from './IconoServicio';
+/** Tarjeta de «Qué hacemos» (tablero F3.2): ícono, nombre, una línea y, debajo,
+ *  un detalle de pantalla (slot «detalle»). */
+interface Props {
+  /** Ícono de marca (servicio o extra); si falta, se usa el slot «icono». */
+  icono?: string;
+  titulo: string;
+  /** Ocupa las dos columnas (número impar de tarjetas). */
+  ancha?: boolean;
+}
+const { icono, titulo, ancha = false } = Astro.props;
+---
+
+<li class:list={['grid grid-cols-[30px_1fr] items-start gap-3.5 bg-card p-4 lg:grid-cols-[44px_1fr] lg:gap-5 lg:px-8 lg:py-[30px]', ancha && 'lg:col-span-full']}>
+  <span class="text-foreground">
+    {icono ? <IconoServicio id={icono} className="size-[26px] lg:size-[30px]" /> : <slot name="icono" />}
+  </span>
+  <div class="flex min-w-0 flex-col gap-1.5">
+    <h3 class="text-[17px] leading-[1.3] font-bold text-foreground lg:text-xl">{titulo}</h3>
+    <p class="text-sm leading-normal text-body lg:text-base"><slot /></p>
+    <slot name="detalle" />
+  </div>
+</li>

@@ -1,0 +1,104 @@
+---
+import { Rocket, ScanSearch } from 'lucide-react';
+import Base from './Base.astro';
+import Antetitulo from '@/components/web/Antetitulo.astro';
+import Filete from '@/components/web/Filete.astro';
+import ComoEmpezamos from '@/components/web/ComoEmpezamos.astro';
+import Cierre from '@/components/web/Cierre.astro';
+import PiezasAntes from '@/components/ejemplos/PiezasAntes.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { H2 } from '@/config/contenido';
+import { site } from '@/config/site';
+import { localizedPath as ruta } from '@/i18n/utils';
+import type { RouteKey } from '@/i18n/routes';
+
+/**
+ * Plantilla de servicio (tablero F3.2, aprobado con Software a medida). Cada
+ * servicio cambia el H1, los textos, la pantalla de la primera pantalla
+ * (slot «visual») y sus bloques propios (slot por defecto, entre «Cuándo te
+ * sirve» y «Cómo empezamos»). Textos: docs/B4.11-F2-TEXTOS.md, tanda 2.
+ */
+interface Props {
+  routeKey: RouteKey;
+  /** Nombre del servicio: antetítulo y miga. */
+  nombre: string;
+  /** Parte propia del título de Google; la marca se añade sola. */
+  titulo: string;
+  descripcion: string;
+  h1: string;
+  subtitulo: string;
+  /** Texto del botón de la primera pantalla (por defecto, «Solicita tu Versión Cero»). */
+  boton?: string;
+  /** Identificador del servicio para el formulario (?origen=s1, arquitectura F2). */
+  origen: string;
+  cuando: string[];
+  /** Fondo de «Cómo empezamos», para alternar con el bloque anterior. */
+  fondoEmpezamos?: 'blanco' | 'gris';
+}
+const { routeKey, nombre, titulo, descripcion, h1, subtitulo, boton, origen, cuando, fondoEmpezamos = 'blanco' } = Astro.props;
+
+const contacto = `${ruta('contact', 'es')}?origen=${origen}`;
+const url = new URL(ruta(routeKey, 'es'), Astro.site).href;
+const migas = [
+  { nombre: 'Inicio', href: ruta('home', 'es') },
+  { nombre: 'Servicios', href: ruta('services', 'es') },
+  { nombre, href: ruta(routeKey, 'es') },
+];
+/* Datos estructurados del servicio (F2): sin precios ni valoraciones. */
+const servicio = {
+  '@type': 'Service',
+  '@id': `${url}#servicio`,
+  name: nombre,
+  description: descripcion,
+  serviceType: nombre,
+  url,
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: { '@type': 'Country', name: 'Perú' },
+};
+---
+
+<Base locale="es" routeKey={routeKey} title={titulo} description={descripcion} migas={migas} schema={[servicio]}>
+  <!-- Primera pantalla -->
+  <section class="bg-secondary pt-7 pb-8 lg:pt-[72px] lg:pb-20">
+    <div class="contenedor grid grid-cols-[minmax(0,1fr)] gap-7 lg:grid-cols-[minmax(0,1fr)_580px] lg:items-center lg:gap-12">
+      <div class="flex flex-col gap-[18px] lg:gap-6">
+        <Antetitulo>{nombre}</Antetitulo>
+        <h1 class="[text-wrap:wrap] text-[34px] leading-[1.05] font-bold tracking-[-0.03em] text-foreground lg:text-[52px]">{h1}</h1>
+        <p class="max-w-[600px] text-base leading-[1.55] text-body lg:text-xl">{subtitulo}</p>
+        <div>
+          <a href={contacto} class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full sm:w-auto')}>
+            {boton ? <ScanSearch aria-hidden="true" /> : <Rocket aria-hidden="true" />}
+            {boton ?? 'Solicita tu Versión Cero'}
+          </a>
+        </div>
+      </div>
+      <div class="min-w-0"><slot name="visual" /></div>
+    </div>
+  </section>
+
+  <!-- Cuándo te sirve -->
+  <section class="bg-background py-8 lg:py-20">
+    <div class="contenedor grid gap-5 lg:grid-cols-[4fr_8fr] lg:items-center lg:gap-16">
+      <div class="flex flex-col gap-5 lg:gap-7">
+        <h2 class={H2}>Cuándo te sirve</h2>
+        <PiezasAntes />
+      </div>
+      <ul>
+        {
+          cuando.map((c) => (
+            <li class="flex gap-3.5 border-t border-line py-4 lg:gap-[18px] lg:py-[26px]">
+              <Filete />
+              <span class="text-[17px] leading-[1.35] font-medium text-foreground lg:text-2xl">{c}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <slot />
+
+  <ComoEmpezamos href={contacto} fondo={fondoEmpezamos} />
+  <Cierre href={contacto} />
+</Base>

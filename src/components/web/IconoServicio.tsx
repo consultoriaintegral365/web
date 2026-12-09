@@ -1,4 +1,5 @@
 import { ICONOS_SERVICIOS } from '@/config/iconos-servicios';
+import { ICONOS_EXTRA } from '@/config/iconos-extra';
 
 /** Ícono de servicio de la identidad (brand/iconos/servicios), en el color del texto. */
 export function IconoServicio({ id, className = 'size-[22px]' }: { id: string; className?: string }) {
@@ -12,7 +13,7 @@ export function IconoServicio({ id, className = 'size-[22px]' }: { id: string; c
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      dangerouslySetInnerHTML={{ __html: ICONOS_SERVICIOS[id] ?? '' }}
+      dangerouslySetInnerHTML={{ __html: ICONOS_SERVICIOS[id] ?? ICONOS_EXTRA[id] ?? '' }}
     />
   );
 }

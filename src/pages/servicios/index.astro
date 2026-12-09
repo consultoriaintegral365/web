@@ -1,0 +1,74 @@
+---
+import Base from '@/layouts/Base.astro';
+import Antetitulo from '@/components/web/Antetitulo.astro';
+import Filete from '@/components/web/Filete.astro';
+import EnlaceFlecha from '@/components/web/EnlaceFlecha.astro';
+import ListaServicios from '@/components/web/ListaServicios.astro';
+import ComoEmpezamos from '@/components/web/ComoEmpezamos.astro';
+import Cierre from '@/components/web/Cierre.astro';
+import Ensamble from '@/components/ejemplos/Ensamble.astro';
+import { DOLORES, H2 } from '@/config/contenido';
+import { localizedPath as ruta } from '@/i18n/utils';
+
+/* Índice de servicios (F5.3). Textos: tanda 2 y las frases de la tanda 1.
+   Diseño: tablero F3.2 (índice). */
+const contacto = ruta('contact', 'es');
+const migas = [
+  { nombre: 'Inicio', href: ruta('home', 'es') },
+  { nombre: 'Servicios', href: ruta('services', 'es') },
+];
+---
+
+<Base
+  locale="es"
+  routeKey="services"
+  title="Servicios de software e IA"
+  description="Software a medida, modernización de sistemas, automatización con Microsoft 365 y robots, inteligencia de negocios, IA e integración de sistemas en Perú."
+  migas={migas}
+>
+  <!-- Primera pantalla -->
+  <section class="bg-secondary pt-7 pb-8 lg:pt-[72px] lg:pb-20">
+    <div class="contenedor grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_640px] lg:items-center lg:gap-14">
+      <div class="flex flex-col gap-[18px] lg:gap-6">
+        <Antetitulo>Servicios</Antetitulo>
+        <h1 class="[text-wrap:wrap] text-[34px] leading-[1.05] font-bold tracking-[-0.03em] text-foreground lg:text-[60px] lg:leading-[1.03]">Siete servicios para integrar tu operación</h1>
+        <p class="max-w-[560px] text-base leading-[1.55] text-body lg:text-xl">Elige por el problema que tienes hoy. Si no sabes cuál necesitas, cuéntanos y te lo decimos.</p>
+      </div>
+      <Ensamble />
+    </div>
+  </section>
+
+  <!-- ¿Te suena familiar? -->
+  <section class="bg-background py-8 lg:py-20">
+    <div class="contenedor">
+      <div class="flex flex-col gap-3.5 lg:gap-4">
+        <Antetitulo>¿Te suena familiar?</Antetitulo>
+        <h2 class={H2}>Si algo de esto pasa en tu empresa, podemos ayudarte</h2>
+      </div>
+      <ul class="mt-3 grid lg:mt-7 lg:grid-cols-3 lg:gap-x-12">
+        {
+          DOLORES.map((d) => (
+            <li class="flex gap-3.5 border-t border-line py-4 lg:gap-[18px] lg:py-[26px]">
+              <Filete />
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <p class="text-lg leading-[1.35] font-medium text-foreground lg:text-[22px]">«{d.frase}»</p>
+                <EnlaceFlecha href={ruta(d.key, 'es')} class="self-start text-sm lg:text-[15px]">{d.servicio}</EnlaceFlecha>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Los siete servicios -->
+  <section class="bg-secondary py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class="sr-only">Servicios</h2>
+      <ListaServicios />
+    </div>
+  </section>
+
+  <ComoEmpezamos href={contacto} />
+  <Cierre href={contacto} />
+</Base>

@@ -1,0 +1,12 @@
+---
+/** Detalle de pantalla dentro de una tarjeta de «Qué hacemos» (tablero F3.2,
+ *  ajuste de densidad): caja gris clara con piezas de datos de ejemplo. */
+interface Props {
+  class?: string;
+}
+const { class: clase = '' } = Astro.props;
+---
+
+<div class:list={['mt-2.5 flex flex-wrap items-center gap-2 rounded-[10px] border border-line bg-ej-lateral px-3 py-2.5 lg:px-3.5 lg:py-3', clase]} aria-hidden="true">
+  <slot />
+</div>

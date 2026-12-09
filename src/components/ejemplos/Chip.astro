@@ -1,0 +1,9 @@
+---
+/** Píldora de los detalles (tablero F3.2): clara con borde o marino. */
+interface Props {
+  marino?: boolean;
+}
+const { marino = false } = Astro.props;
+---
+
+<span class:list={['rounded-full px-2.5 py-[5px] text-[11px] font-bold whitespace-nowrap lg:text-xs', marino ? 'bg-ej-cabeza text-white' : 'border border-border bg-card text-foreground']}><slot /></span>

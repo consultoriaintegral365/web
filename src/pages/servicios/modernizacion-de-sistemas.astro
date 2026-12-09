@@ -1,0 +1,106 @@
+---
+import { Database, FileSpreadsheet, Scale, TrendingUp } from 'lucide-react';
+import Servicio from '@/layouts/Servicio.astro';
+import Tarjetas from '@/components/web/Tarjetas.astro';
+import Tarjeta from '@/components/web/Tarjeta.astro';
+import FilaEnlace from '@/components/web/FilaEnlace.astro';
+import Ensamble from '@/components/ejemplos/Ensamble.astro';
+import Detalle from '@/components/ejemplos/Detalle.astro';
+import Chip from '@/components/ejemplos/Chip.astro';
+import Conector from '@/components/ejemplos/Conector.astro';
+import { H2, LEAD } from '@/config/contenido';
+import { localizedPath as ruta } from '@/i18n/utils';
+
+/* S2 · Modernización de sistemas (F5.3). Textos: tanda 2. Plantilla: tablero F3.2. */
+const icono = 'size-[26px] lg:size-[30px]';
+const pasos = [
+  { t: '1. Revisamos tu sistema', d: 'Pantallas, datos, reglas y usuarios: qué funciona y qué estorba.' },
+  { t: '2. Criterios de aceptación', d: 'Todo lo que hoy funciona debe seguir funcionando, y queda por escrito.' },
+  { t: '3. Plataforma propia', d: 'La construimos, movemos tus datos y tu equipo cambia sin quedarse sin herramienta.' },
+];
+---
+
+<Servicio
+  routeKey="modernizacion-de-sistemas"
+  nombre="Modernización de sistemas"
+  titulo="Modernización de sistemas"
+  descripcion="¿Tu Excel, Access o Power App se quedó corta? Modernizamos tu sistema y lo llevamos a una plataforma propia, sin perder lo que ya funciona."
+  h1="Escala tu sistema cuando se quedó corto"
+  subtitulo="Modernizamos lo que ya tienes (hojas de Excel, Access, una aplicación que armaste rápido o un sistema antiguo) y lo llevamos a una plataforma propia que crece contigo, sin perder lo que ya funciona."
+  boton="Evalúa tu sistema con nosotros"
+  origen="s2"
+  cuando={[
+    'Cada usuario nuevo hace más lento o más caro lo que hoy usas.',
+    'Las reglas del negocio crecieron y cada cambio se vuelve difícil.',
+    'Tu información vive en Excel o en un sistema que ya nadie sabe mantener.',
+  ]}
+  fondoEmpezamos="blanco"
+>
+  <div slot="visual" class="lg:w-[690px] lg:[zoom:0.84]"><Ensamble /></div>
+
+  <!-- De partes sueltas a un solo sistema -->
+  <section class="bg-secondary py-8 lg:py-20">
+    <div class="contenedor">
+      <div class="flex flex-col gap-3 lg:gap-4">
+        <h2 class={H2}>De partes sueltas a un solo sistema</h2>
+        <p class={LEAD}>Modernizamos lo que ya tienes, con tus datos intactos.</p>
+      </div>
+      <Tarjetas columnas={3} class="mt-5 lg:mt-9">
+        <Tarjeta titulo="Excel y hojas compartidas">
+          <span slot="icono"><FileSpreadsheet className={icono} strokeWidth={1.8} aria-hidden="true" /></span>
+          Convertimos tus hojas en una aplicación web, con una sola versión de la verdad.
+          <Detalle slot="detalle"><Chip>Excel</Chip><Conector /><Chip marino>Aplicación web</Chip></Detalle>
+        </Tarjeta>
+        <Tarjeta titulo="Access o un sistema antiguo">
+          <span slot="icono"><Database className={icono} strokeWidth={1.8} aria-hidden="true" /></span>
+          Migramos tus datos y reglas a una plataforma actual, planificando el cambio para no detener tu operación.
+          <Detalle slot="detalle"><Chip>Access</Chip><Conector /><Chip marino>Plataforma actual</Chip></Detalle>
+        </Tarjeta>
+        <Tarjeta icono="modernizacion-de-sistemas" titulo="Una aplicación que se quedó corta">
+          Si usas Power Apps y cada usuario nuevo suma una licencia premium, o necesitas conectores premium para llegar a tus otros sistemas, es momento de escalar.
+          <Detalle slot="detalle"><Chip>Power Apps</Chip><Conector /><Chip marino>Plataforma propia</Chip></Detalle>
+        </Tarjeta>
+        <FilaEnlace icono="software-a-medida" pregunta="Lo que entregamos es software a medida" enlace="Ver software a medida" href={ruta('software-a-medida', 'es')} />
+      </Tarjetas>
+    </div>
+  </section>
+
+  <!-- Cómo lo modernizamos -->
+  <section class="bg-background py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class={H2}>Cómo lo modernizamos</h2>
+      <ol class="mt-6 flex flex-col lg:mt-10 lg:grid lg:grid-cols-3 lg:gap-12">
+        {
+          pasos.map((p, i) => (
+            <li class="relative grid grid-cols-[18px_1fr] gap-x-3.5 pb-6 last:pb-0 lg:flex lg:flex-col lg:gap-3 lg:pb-0">
+              {i < 2 && <span class="absolute top-2 bottom-0 left-[7.5px] w-[3px] bg-primary lg:top-[9px] lg:bottom-auto lg:left-2.5 lg:h-[3px] lg:w-[calc(100%+48px)]" aria-hidden="true" />}
+              <span class:list={['relative z-[1] mt-0.5 size-[18px] rounded-full border-[3px] border-primary lg:mt-0 lg:size-5', i === 2 ? 'bg-primary' : 'bg-background']} aria-hidden="true" />
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <strong class="text-base leading-[1.3] text-foreground lg:text-xl">{p.t}</strong>
+                <span class="text-sm leading-normal text-body lg:text-base">{p.d}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ¿Escalar o quedarte con lo que tienes? -->
+  <section class="bg-secondary py-8 lg:py-20">
+    <div class="contenedor">
+      <h2 class={H2}>¿Escalar o quedarte con lo que tienes?</h2>
+      <Tarjetas class="mt-5 lg:mt-9">
+        <Tarjeta titulo="Quédate con lo que tienes si…">
+          <span slot="icono"><Scale className={icono} strokeWidth={1.8} aria-hidden="true" /></span>
+          Son pocos usuarios, el proceso es simple y tu herramienta actual lo resuelve.
+        </Tarjeta>
+        <Tarjeta titulo="Escala a un sistema propio si…">
+          <span slot="icono"><TrendingUp className={icono} strokeWidth={1.8} aria-hidden="true" /></span>
+          Son muchos usuarios, las reglas son complejas o necesitas conectar otros sistemas.
+        </Tarjeta>
+        <FilaEnlace icono="automatizacion-microsoft-365" pregunta="¿Prefieres seguir en Microsoft 365?" enlace="Ver automatización con Microsoft 365" href={ruta('automatizacion-microsoft-365', 'es')} />
+      </Tarjetas>
+    </div>
+  </section>
+</Servicio>

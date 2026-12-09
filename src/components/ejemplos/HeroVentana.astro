@@ -1,0 +1,28 @@
+---
+import Modulo from './Modulo.astro';
+/** Primera pantalla de un servicio (plantilla F3.2): la pantalla propia del
+ *  servicio y, unido con una línea, el módulo del ensamble que la representa
+ *  (F3.1, pieza C). La pantalla va en el slot; `ancho` es su ancho natural y
+ *  `zoom` la agranda. */
+interface Props {
+  modulo: { id: string; t: string; d: string };
+  ancho: number;
+  zoom: number;
+  zoomCelular: number;
+}
+const { modulo, ancho, zoom, zoomCelular } = Astro.props;
+const ventana = await Astro.slots.render('default');
+---
+
+<div aria-hidden="true">
+  <div class="hidden flex-col items-start lg:flex">
+    <div style={`width:${ancho}px;zoom:${zoom}`} set:html={ventana} />
+    <span class="ml-14 h-7 w-[3px] bg-primary"></span>
+    <Modulo {...modulo} class="w-[260px]" />
+  </div>
+  <div class="flex flex-col items-start lg:hidden">
+    <div style={`width:${ancho}px;zoom:${zoomCelular}`} set:html={ventana} />
+    <span class="ml-10 h-5 w-[3px] bg-primary"></span>
+    <Modulo {...modulo} class="w-[230px]" />
+  </div>
+</div>

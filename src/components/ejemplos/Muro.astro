@@ -6,19 +6,40 @@ import VentanaRobot from './VentanaRobot.astro';
 import VentanaAvisos from './VentanaAvisos.astro';
 
 /** «Muro de soluciones» (F3.1, pieza A): varias pantallas escalonadas en
- *  computadora; en el celular, dos pantallas que se deslizan. Ilustración. */
+ *  computadora; en el celular, pantallas que se deslizan. Ilustración.
+ *  `fila`: cuatro pantallas a lo ancho (prueba de Software a medida, F3.2). */
+interface Props {
+  fila?: boolean;
+}
+const { fila = false } = Astro.props;
 ---
 
 <!-- Computadora -->
-<div class="hidden rounded-2xl bg-secondary px-8 py-9 lg:block" aria-hidden="true">
-  <div class="relative h-[520px]">
-    <div class="absolute top-0 left-0 w-[310px]"><div style="zoom:0.74"><PantallaContratos n={3} /></div></div>
-    <div class="absolute top-0 right-0 w-[250px]"><VentanaBI /></div>
-    <div class="absolute top-[300px] left-0 z-[1] w-[250px]"><VentanaAvisos /></div>
-    <div class="absolute top-[300px] right-0 z-[4] w-[250px]"><VentanaRobot /></div>
-    <div class="absolute top-[170px] left-[150px] z-[3] w-[290px]"><div style="zoom:0.76"><PantallaGastos compacta /></div></div>
-  </div>
-</div>
+{
+  fila && (
+    <div class="hidden rounded-2xl bg-secondary px-8 py-9 lg:block" aria-hidden="true">
+      <div class="grid grid-cols-4 items-start gap-5">
+        <div style="zoom:0.7"><PantallaContratos n={3} /></div>
+        <div class="mt-6" style="zoom:0.7"><PantallaGastos compacta /></div>
+        <div><VentanaBI /></div>
+        <div class="mt-6"><VentanaRobot /></div>
+      </div>
+    </div>
+  )
+}
+{
+  !fila && (
+    <div class="hidden rounded-2xl bg-secondary px-8 py-9 lg:block" aria-hidden="true">
+      <div class="relative h-[520px]">
+        <div class="absolute top-0 left-0 w-[310px]"><div style="zoom:0.74"><PantallaContratos n={3} /></div></div>
+        <div class="absolute top-0 right-0 w-[250px]"><VentanaBI /></div>
+        <div class="absolute top-[300px] left-0 z-[1] w-[250px]"><VentanaAvisos /></div>
+        <div class="absolute top-[300px] right-0 z-[4] w-[250px]"><VentanaRobot /></div>
+        <div class="absolute top-[170px] left-[150px] z-[3] w-[290px]"><div style="zoom:0.76"><PantallaGastos compacta /></div></div>
+      </div>
+    </div>
+  )
+}
 
 <!-- Celular: se desliza de lado (Carousel del tablero F3.1) -->
 <div class="muro-celular flex flex-col gap-3 overflow-hidden rounded-[14px] bg-secondary pt-[18px] pb-3.5 lg:hidden" aria-hidden="true">

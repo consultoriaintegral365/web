@@ -1,0 +1,17 @@
+---
+import PantallaGastos from './PantallaGastos.astro';
+import CelularGastos from './CelularGastos.astro';
+/** La misma aplicación en web y en celular (tablero F3.2, primera pantalla de
+ *  Software a medida). Ilustración. */
+---
+
+<div aria-hidden="true">
+  <div class="relative hidden h-[440px] lg:block">
+    <div class="absolute top-2.5 left-0 w-[420px]"><PantallaGastos /></div>
+    <div class="absolute top-[120px] right-0"><CelularGastos /></div>
+  </div>
+  <div class="relative h-[300px] lg:hidden">
+    <div class="absolute top-0 left-0 w-[420px]" style="zoom:0.68"><PantallaGastos /></div>
+    <div class="absolute top-[88px] right-0" style="zoom:0.9"><CelularGastos /></div>
+  </div>
+</div>

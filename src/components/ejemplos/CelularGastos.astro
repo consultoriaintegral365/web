@@ -1,0 +1,21 @@
+---
+/** La aplicación de gastos en el celular (tablero F3.2, primera pantalla de
+ *  Software a medida): marco de teléfono con la misma solicitud. Ilustración. */
+interface Props {
+  class?: string;
+}
+const { class: clase = '' } = Astro.props;
+---
+
+<div class:list={['w-[178px] overflow-hidden rounded-3xl border-[6px] border-ej-cabeza bg-card text-foreground shadow-ej', clase]} aria-hidden="true">
+  <div class="bg-ej-cabeza px-2.5 py-[9px] text-[11px] font-bold text-white">Aprobación de gastos</div>
+  <div class="flex flex-col gap-[7px] p-2.5">
+    <strong class="text-[13px]">Proyecto A-12</strong>
+    <span class="text-[9px] text-muted-foreground">Presupuesto disponible</span>
+    <div class="h-[5px] rounded-[3px] bg-ej-pista"><div class="h-full w-[70%] rounded-[3px] bg-ej-cabeza"></div></div>
+    <span class="text-[10px] font-bold">S/ 18 200 de S/ 60 000</span>
+    <div class="flex justify-between border-t border-line pt-[7px] text-[10px]"><span class="text-body">Materiales</span><strong>S/ 3 450</strong></div>
+    <span class="rounded-md bg-primary p-[7px] text-center text-[10px] font-bold text-white">Aprobar</span>
+    <span class="rounded-md border border-foreground p-1.5 text-center text-[10px] font-bold">Observar</span>
+  </div>
+</div>

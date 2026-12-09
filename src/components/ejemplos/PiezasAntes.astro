@@ -1,0 +1,24 @@
+---
+/** Piezas del «antes» (tablero F3.2, ajuste de densidad): correos, Excel y
+ *  aprobaciones sueltos, junto a «Cuándo te sirve». Ilustración. */
+interface Props {
+  class?: string;
+}
+const { class: clase = '' } = Astro.props;
+const piezas = [
+  { t: 'Correos', d: '34 sin responder', m: 'ml-0' },
+  { t: 'Excel', d: 'versión_final_v3.xlsx', m: 'ml-4 lg:ml-11' },
+  { t: 'Aprobaciones', d: 'esperando 3 días', m: 'ml-1.5 lg:ml-4' },
+];
+---
+
+<div class:list={['flex flex-col gap-2.5 lg:gap-3', clase]} aria-hidden="true">
+  {
+    piezas.map((p) => (
+      <div class:list={['flex w-[186px] flex-col gap-0.5 rounded-[10px] border border-border bg-card px-3 py-2.5 shadow-[0_8px_20px_rgba(29,59,99,0.08)] lg:w-[230px] lg:px-4 lg:py-3 dark:shadow-none', p.m]}>
+        <strong class="text-[13px] text-foreground lg:text-[15px]">{p.t}</strong>
+        <span class="text-[11px] text-muted-foreground lg:text-[13px]">{p.d}</span>
+      </div>
+    ))
+  }
+</div>

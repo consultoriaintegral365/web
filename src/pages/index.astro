@@ -1,21 +1,20 @@
 ---
-import { ArrowRight, LayoutGrid, MessageCircle, Rocket } from 'lucide-react';
+import { LayoutGrid, MessageCircle, Rocket } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
 import Antetitulo from '@/components/web/Antetitulo.astro';
 import Filete from '@/components/web/Filete.astro';
 import EnlaceFlecha from '@/components/web/EnlaceFlecha.astro';
 import Preguntas, { type Pregunta } from '@/components/web/Preguntas';
-import { IconoServicio } from '@/components/web/IconoServicio';
-import { IconoWhatsApp } from '@/components/web/IconoWhatsApp';
+import ListaServicios from '@/components/web/ListaServicios.astro';
+import Cierre from '@/components/web/Cierre.astro';
 import LineaProduccion from '@/components/ejemplos/LineaProduccion.astro';
 import Ensamble from '@/components/ejemplos/Ensamble.astro';
 import Muro from '@/components/ejemplos/Muro.astro';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { whatsappUrl } from '@/config/site';
+import { DOLORES as dolores, H2 as h2, LEAD as lead } from '@/config/contenido';
 import { localizedPath as ruta } from '@/i18n/utils';
 import { t } from '@/i18n/ui';
-import type { RouteKey } from '@/i18n/routes';
 
 /* Portada (F5.2). Textos: docs/B4.11-F2-TEXTOS.md, tanda 1. Diseño: tableros
    F3.1 (computadora, celular y oscuro). */
@@ -23,26 +22,6 @@ const s = t('es');
 const btnGrande = cn(buttonVariants({ size: 'cta-lg' }), 'w-full');
 const btnGrandeSec = cn(buttonVariants({ variant: 'contorno', size: 'cta-lg' }), 'w-full');
 const contacto = ruta('contact', 'es');
-const mensajeWhatsApp = 'Hola, quiero solicitar mi Versión Cero. Lo que hoy se nos complica es: ';
-
-const dolores: { frase: string; servicio: string; key: RouteKey }[] = [
-  { frase: 'Todo vive en Excel y nadie sabe cuál es la última versión.', servicio: 'Software a medida', key: 'software-a-medida' },
-  { frase: 'Nuestra aplicación ya no da para más.', servicio: 'Modernización de sistemas', key: 'modernizacion-de-sistemas' },
-  { frase: 'Aprobar una compra toma días.', servicio: 'Automatización con Microsoft 365', key: 'automatizacion-microsoft-365' },
-  { frase: 'Mi equipo digita lo mismo en SAP todos los días.', servicio: 'Robots (RPA)', key: 'automatizacion-rpa' },
-  { frase: 'Mis reportes viven en Excel.', servicio: 'Inteligencia de negocios', key: 'inteligencia-de-negocios' },
-  { frase: 'Reviso documentos y contratos a mano.', servicio: 'IA y agentes', key: 'inteligencia-artificial' },
-];
-
-const servicios: { key: RouteKey; nombre: string; linea: string }[] = [
-  { key: 'software-a-medida', nombre: 'Software a medida', linea: 'Sistemas hechos para cómo trabaja tu empresa, cuando lo estándar no alcanza.' },
-  { key: 'modernizacion-de-sistemas', nombre: 'Modernización de sistemas', linea: 'Escalamos lo que ya tienes (Excel, Access o una aplicación que se quedó corta) a una plataforma propia, sin perder lo que funciona.' },
-  { key: 'automatizacion-microsoft-365', nombre: 'Automatización con Microsoft 365', linea: 'Aplicaciones, aprobaciones y tareas automáticas con el Microsoft 365 que ya pagas.' },
-  { key: 'automatizacion-rpa', nombre: 'Automatización con robots (RPA)', linea: 'Un robot hace por tu equipo las tareas repetitivas: T-Registro, tipo de cambio, facturas, conciliaciones.' },
-  { key: 'inteligencia-de-negocios', nombre: 'Inteligencia de negocios', linea: 'Tus números al día, en un solo lugar y fáciles de entender.' },
-  { key: 'inteligencia-artificial', nombre: 'Inteligencia artificial y agentes', linea: 'Asistentes que leen documentos y responden consultas, siempre con una persona que supervisa.' },
-  { key: 'integracion-de-sistemas', nombre: 'Integración de sistemas', linea: 'Conectamos SAP con tus bancos, SUNAT y demás sistemas, y automatizamos lo que hoy tu equipo digita a mano.' },
-];
 
 const soluciones = [
   { t: 'Aprobación de gastos contra el presupuesto de proyectos', d: 'Cada gasto se aprueba viendo cuánto queda del presupuesto del proyecto.' },
@@ -76,8 +55,6 @@ const preguntas: Pregunta[] = [
   },
 ];
 
-const h2 = 'text-[30px] leading-[1.1] font-bold tracking-[-0.02em] text-foreground lg:text-[40px]';
-const lead = 'text-[15px] leading-[1.55] text-body lg:text-[17px]';
 ---
 
 <Base locale="es" routeKey="home" title={s.meta.homeTitle} description={s.meta.homeDescription}>
@@ -161,22 +138,7 @@ const lead = 'text-[15px] leading-[1.55] text-body lg:text-[17px]';
         </div>
         <Ensamble />
       </div>
-      <ul class="mt-4 grid overflow-hidden rounded-xl border border-border bg-card lg:mt-14 lg:grid-cols-2">
-        {
-          servicios.map((sv, i) => (
-            <li class:list={[i > 0 && 'border-t border-line', i === 1 && 'lg:border-t-0', i % 2 === 1 && 'lg:border-l lg:border-line', i === 6 && 'lg:col-span-2']}>
-              <a href={ruta(sv.key, 'es')} class="group grid h-full grid-cols-[30px_1fr] items-start gap-3.5 p-4 hover:bg-accent lg:grid-cols-[44px_1fr_24px] lg:items-center lg:gap-5 lg:px-7 lg:py-[22px]">
-                <IconoServicio id={sv.key} className="size-[26px] lg:size-[30px]" />
-                <span class="flex flex-col gap-1">
-                  <strong class="text-base text-foreground lg:text-[19px]">{sv.nombre}</strong>
-                  <span class="text-sm leading-normal text-body lg:text-base">{sv.linea}</span>
-                </span>
-                <ArrowRight className="hidden size-4 text-link transition-transform group-hover:translate-x-0.5 lg:block" strokeWidth={2.2} aria-hidden="true" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <ListaServicios class="mt-4 lg:mt-14" />
       <a href={ruta('services', 'es')} class={cn(buttonVariants({ variant: 'contorno', size: 'cta' }), 'mt-4 w-full lg:hidden')}><LayoutGrid aria-hidden="true" />Ver los servicios</a>
     </div>
   </section>
@@ -277,16 +239,5 @@ const lead = 'text-[15px] leading-[1.55] text-body lg:text-[17px]';
   </section>
 
   <!-- 8 · Cierre (conserva el ancla #contacto de la portada anterior) -->
-  <section id="contacto" class="bg-band py-8 text-white lg:py-[88px]">
-    <div class="contenedor grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
-      <div class="flex flex-col gap-4">
-        <h2 class="text-[32px] leading-[1.1] font-bold tracking-[-0.02em] text-white lg:text-5xl">Cuéntanos qué se te complica hoy.</h2>
-        <p class="text-base leading-[1.55] text-sobre-banda lg:text-[19px]">Te respondemos con una idea concreta de por dónde empezar.</p>
-      </div>
-      <div class="grid gap-2.5 lg:grid-cols-2 lg:gap-4">
-        <a href={contacto} class={cn(buttonVariants({ variant: 'aqua', size: 'cta-lg' }), 'w-full')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
-        <a href={whatsappUrl(mensajeWhatsApp)} target="_blank" rel="noopener" class={cn(buttonVariants({ variant: 'contorno-blanco', size: 'cta-lg' }), 'w-full')}><IconoWhatsApp />Escribir por WhatsApp</a>
-      </div>
-    </div>
-  </section>
+  <Cierre href={contacto} id="contacto" />
 </Base>

@@ -1,0 +1,30 @@
+---
+import { Rocket } from 'lucide-react';
+import { IconoWhatsApp } from './IconoWhatsApp';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { whatsappUrl } from '@/config/site';
+import { MENSAJE_WHATSAPP } from '@/config/contenido';
+
+/** Cierre de todas las páginas (tanda 1, «Cierre»): banda marino con la Versión
+ *  Cero y WhatsApp. */
+interface Props {
+  /** Dirección de «Solicita tu Versión Cero» (con ?origen= en los servicios). */
+  href: string;
+  id?: string;
+}
+const { href, id } = Astro.props;
+---
+
+<section id={id} class="bg-band py-8 text-white lg:py-[88px]">
+  <div class="contenedor grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
+    <div class="flex flex-col gap-4">
+      <h2 class="[text-wrap:wrap] text-[32px] leading-[1.1] font-bold tracking-[-0.02em] text-white lg:text-5xl">Cuéntanos qué se te complica hoy.</h2>
+      <p class="text-base leading-[1.55] text-sobre-banda lg:text-[19px]">Te respondemos con una idea concreta de por dónde empezar.</p>
+    </div>
+    <div class="grid gap-2.5 lg:grid-cols-2 lg:gap-4">
+      <a href={href} class={cn(buttonVariants({ variant: 'aqua', size: 'cta-lg' }), 'w-full')}><Rocket aria-hidden="true" />Solicita tu Versión Cero</a>
+      <a href={whatsappUrl(MENSAJE_WHATSAPP)} target="_blank" rel="noopener" class={cn(buttonVariants({ variant: 'contorno-blanco', size: 'cta-lg' }), 'w-full')}><IconoWhatsApp />Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>

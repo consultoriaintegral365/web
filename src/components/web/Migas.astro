@@ -1,0 +1,29 @@
+---
+export interface Miga {
+  nombre: string;
+  href: string;
+}
+interface Props {
+  migas: Miga[];
+}
+/** Migas de pan (tablero F3.2): barra blanca bajo la cabecera. La última es la
+ *  página actual y no lleva enlace. */
+const { migas } = Astro.props;
+---
+
+<nav aria-label="Migas de pan" class="border-b border-line bg-background">
+  <ol class="contenedor flex flex-wrap items-center gap-x-2 gap-y-1 py-2.5 text-xs lg:py-3.5 lg:text-sm">
+    {
+      migas.map((m, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && <span class="text-muted-foreground" aria-hidden="true">›</span>}
+          {i < migas.length - 1 ? (
+            <a href={m.href} class="font-medium text-link underline-offset-4 hover:underline">{m.nombre}</a>
+          ) : (
+            <strong class="font-bold text-foreground" aria-current="page">{m.nombre}</strong>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
