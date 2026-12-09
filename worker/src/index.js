@@ -205,15 +205,6 @@ async function handleLead(request, env, origin) {
   return json({ ticket }, 200, origin);
 }
 
-/** Solo el dominio de la página de origen, nunca la dirección completa. */
-function dominio(v) {
-  try {
-    return new URL(text(v, 300)).hostname.slice(0, 120);
-  } catch {
-    return '';
-  }
-}
-
 async function handleEvent(request, env, origin) {
   try {
     const b = await readJson(request, 1000);
@@ -223,10 +214,6 @@ async function handleEvent(request, env, origin) {
         Title: event,
         Idioma: text(b.lang, 10),
         Ruta: text(b.path, 120),
-        UtmSource: text(b.utm_source, 80),
-        UtmMedium: text(b.utm_medium, 80),
-        UtmCampaign: text(b.utm_campaign, 80),
-        Referrer: dominio(b.referrer),
         Entorno: esPrueba(origin, env) ? 'Prueba' : 'Producción',
       });
     }

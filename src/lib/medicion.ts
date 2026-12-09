@@ -4,8 +4,8 @@
  * Solo cuenta tres clics: «Solicita tu Versión Cero», WhatsApp y correo. Sin
  * cookies, sin almacenamiento en el navegador, sin identificador de sesión y sin
  * herramientas de terceros. Envía al Worker de solicitudes el nombre del clic, el
- * idioma, la ruta, los parámetros utm_* de la dirección actual y el dominio de la
- * página de origen. Respeta «No rastrear» y Global Privacy Control.
+ * idioma y la ruta de la página. No envía parámetros de campaña (utm_*) ni la página
+ * de origen. Respeta «No rastrear» y Global Privacy Control.
  *
  * Está APAGADA salvo que se compile con PUBLIC_MEDICION=si y PUBLIC_LEADS_ENDPOINT
  * definido. Se enciende recién con la política aprobada por el abogado (B3).
@@ -32,16 +32,10 @@ function noRastrear(): boolean {
 }
 
 function enviar(evento: Evento) {
-  const q = new URLSearchParams(location.search);
-  const externo = document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer : '';
   const cuerpo = JSON.stringify({
     event: evento,
     lang: document.documentElement.lang,
     path: location.pathname,
-    utm_source: q.get('utm_source') ?? '',
-    utm_medium: q.get('utm_medium') ?? '',
-    utm_campaign: q.get('utm_campaign') ?? '',
-    referrer: externo,
   });
   /* text/plain: petición simple, sin preflight. El Worker lee el cuerpo como texto. */
   const blob = new Blob([cuerpo], { type: 'text/plain' });

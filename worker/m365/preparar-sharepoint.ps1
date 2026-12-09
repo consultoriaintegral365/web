@@ -54,8 +54,7 @@ $listas = @(
     Nombre   = 'Eventos'
     # Title (ya existe) guarda el nombre del clic: cta_version_cero, whatsapp_click o email_click.
     Columnas = @(
-      (Texto 'Idioma'), (Texto 'Ruta'), (Texto 'UtmSource'), (Texto 'UtmMedium'), (Texto 'UtmCampaign'),
-      (Texto 'Referrer'), (Texto 'Entorno')
+      (Texto 'Idioma'), (Texto 'Ruta'), (Texto 'Entorno')
     )
   }
 )

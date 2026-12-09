@@ -162,7 +162,7 @@ test('medición mínima (D4): acepta los tres clics por canal y descarta el rest
   assert.deepEqual(writes.map((w) => JSON.parse(w.body).fields.Title), ['cta_version_cero', 'whatsapp_click', 'email_click']);
 });
 
-test('un evento no guarda sesión ni la dirección completa de origen', async () => {
+test('un evento no guarda sesión, campaña ni página de origen', async () => {
   const calls = mockGraph();
   await post(
     '/event',
@@ -179,8 +179,10 @@ test('un evento no guarda sesión ni la dirección completa de origen', async ()
     'text/plain'
   );
   const fields = JSON.parse(calls.find((c) => c.url.endsWith('/lists/events/items')).body).fields;
-  assert.equal(fields.Referrer, 'www.google.com');
-  assert.equal(fields.UtmSource, 'linkedin');
+  assert.equal('Referrer' in fields, false);
+  assert.equal('UtmSource' in fields, false);
+  assert.equal('UtmMedium' in fields, false);
+  assert.equal('UtmCampaign' in fields, false);
   assert.equal(fields.Entorno, 'Prueba');
   assert.equal('Sesion' in fields, false);
   assert.equal('Datos' in fields, false);
