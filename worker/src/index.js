@@ -20,6 +20,29 @@ const GRAPH = 'https://graph.microsoft.com/v1.0';
  *  lista de solicitudes. Cualquier otro nombre se descarta. */
 export const EVENTS = new Set(['cta_version_cero', 'whatsapp_click', 'email_click']);
 
+/** Nombre legible de cada opción de «¿Qué te gustaría resolver?», para los correos
+ *  (B2.2). Debe coincidir con src/config/formulario.ts; una prueba lo comprueba. */
+export const NECESIDADES = {
+  es: {
+    sistema: 'Un sistema para mi operación',
+    escalar: 'Escalar lo que ya tengo',
+    tareas: 'Dejar de hacer tareas repetitivas',
+    numeros: 'Ver mis números claros',
+    documentos: 'Leer documentos o responder consultas',
+    sap: 'Conectar SAP con mis otros sistemas',
+    'no-claro': 'Aún no lo tengo claro',
+  },
+  en: {
+    sistema: 'A system for my operation',
+    escalar: 'Scale what I already have',
+    tareas: 'Stop doing repetitive tasks',
+    numeros: 'See my numbers clearly',
+    documentos: 'Read documents or answer questions',
+    sap: 'Connect SAP with my other systems',
+    'no-claro': 'I am not sure yet',
+  },
+};
+
 /** Dominios de correo personal: no sirven para detectar «misma empresa». */
 const FREE_MAIL = new Set([
   'gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.es', 'outlook.com', 'outlook.es',
@@ -166,6 +189,7 @@ async function handleLead(request, env, origin) {
     Telefono: text(b.phone, 40),
     WhatsApp: whatsapp(b.phone),
     Necesidad: text(b.need, 40),
+    NecesidadTexto: (NECESIDADES[text(b.lang, 2) === 'en' ? 'en' : 'es'] || {})[text(b.need, 40)] || text(b.need, 40),
     Tamano: text(b.size, 40),
     Urgencia: text(b.urgency, 40),
     Mensaje: text(b.message, 1500),

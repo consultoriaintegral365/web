@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { newTicket, whatsapp } from '../src/index.js';
+import { readFileSync } from 'node:fs';
+import worker, { newTicket, whatsapp, NECESIDADES } from '../src/index.js';
 
 const env = {
   TENANT_ID: 'tenant',
@@ -252,4 +253,26 @@ test('la solicitud guarda el teléfono tal cual y el WhatsApp normalizado', asyn
   const fields = JSON.parse(leadWrite(calls).body).fields;
   assert.equal(fields.Telefono, '987 654 321');
   assert.equal(fields.WhatsApp, '51987654321');
+});
+
+test('la necesidad se guarda también con su nombre legible, en el idioma del cliente', async () => {
+  let calls = mockGraph();
+  await post('/lead', goodLead);
+  assert.equal(JSON.parse(leadWrite(calls).body).fields.NecesidadTexto, 'Dejar de hacer tareas repetitivas');
+  calls = mockGraph();
+  await post('/lead', { ...goodLead, lang: 'en' });
+  assert.equal(JSON.parse(leadWrite(calls).body).fields.NecesidadTexto, 'Stop doing repetitive tasks');
+  calls = mockGraph();
+  await post('/lead', { ...goodLead, need: 'otra' });
+  assert.equal(JSON.parse(leadWrite(calls).body).fields.NecesidadTexto, 'otra');
+});
+
+test('los nombres de las necesidades coinciden con el formulario de la web', () => {
+  const ts = readFileSync(new URL('../../src/config/formulario.ts', import.meta.url), 'utf8');
+  const pares = [...ts.matchAll(/\{ valor: '([^']+)', titulo: '([^']+)'/g)].map((m) => [m[1], m[2]]);
+  assert.equal(pares.length, 14, 'siete opciones en español y siete en inglés');
+  const es = Object.fromEntries(pares.slice(0, 7));
+  const en = Object.fromEntries(pares.slice(7));
+  assert.deepEqual(es, NECESIDADES.es);
+  assert.deepEqual(en, NECESIDADES.en);
 });
