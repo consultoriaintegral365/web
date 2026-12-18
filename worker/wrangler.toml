@@ -12,7 +12,11 @@
 name = "ci365-leads"
 main = "src/index.js"
 compatibility_date = "2026-01-01"
-workers_dev = true
+# Dirección propia (B2.4, decidida por el dueño): Cloudflare crea solo el registro
+# DNS de este subdominio. La dirección workers.dev queda apagada.
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "solicitudes.consultoriaintegral365.com", custom_domain = true }]
 
 [vars]
 # Orígenes que pueden llamar al Worker.
@@ -20,9 +24,8 @@ ALLOWED_ORIGINS = "https://consultoriaintegral365.com,https://staging.consultori
 # Orígenes de prueba: lo que llega desde aquí se guarda con Estado «Prueba».
 TEST_ORIGINS = "https://staging.consultoriaintegral365.com"
 
-# Límite de envíos por IP, dentro del propio Worker. La dirección workers.dev no
-# pasa por las reglas WAF de la zona, así que el límite va aquí. 10 por minuto
-# alcanza para una persona y frena el envío masivo.
+# Límite de envíos por IP, dentro del propio Worker, para no depender de las reglas
+# de la zona. 10 por minuto alcanza para una persona y frena el envío masivo.
 [[ratelimits]]
 name = "LIMITE"
 namespace_id = "1001"
