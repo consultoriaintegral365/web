@@ -158,6 +158,47 @@ export function whatsapp(v) {
   return '';
 }
 
+/** Países del selector del teléfono, con el nombre que ve el dueño en SharePoint.
+ *  Debe coincidir con src/config/paises.ts; una prueba lo comprueba. */
+export const PAISES = {
+  AR: ['Argentina', '54'], BO: ['Bolivia', '591'], BR: ['Brasil', '55'], CA: ['Canadá', '1'],
+  CL: ['Chile', '56'], CO: ['Colombia', '57'], CR: ['Costa Rica', '506'], CU: ['Cuba', '53'],
+  EC: ['Ecuador', '593'], SV: ['El Salvador', '503'], ES: ['España', '34'], US: ['Estados Unidos', '1'],
+  GT: ['Guatemala', '502'], HN: ['Honduras', '504'], MX: ['México', '52'], NI: ['Nicaragua', '505'],
+  PA: ['Panamá', '507'], PY: ['Paraguay', '595'], PE: ['Perú', '51'], PR: ['Puerto Rico', '1'],
+  DO: ['República Dominicana', '1'], UY: ['Uruguay', '598'], VE: ['Venezuela', '58'],
+};
+
+/**
+ * Teléfono con el país del selector (aprobado el 2026-12-17). Devuelve las tres
+ * columnas: Telefono con su código, WhatsApp listo para wa.me y PaisTelefono.
+ * - Si la persona escribió «+» o «00», se respeta lo que escribió.
+ * - Si eligió un país, se le antepone su código y se quitan los ceros iniciales
+ *   (prefijo nacional). En Perú solo un celular (9 dígitos que empiezan en 9) es
+ *   WhatsApp. En Argentina, WhatsApp exige un 9 delante de los celulares.
+ * - «Otro país» exige el «+»; sin país (formulario anterior) se usa whatsapp().
+ */
+export function telefono(phone, pais) {
+  const crudo = text(phone, 40);
+  if (!crudo) return { Telefono: '', WhatsApp: '', PaisTelefono: '' };
+  const iso = text(pais, 5).toUpperCase();
+  const internacional = /^\s*(\+|00)/.test(crudo);
+  if (iso === 'OTRO') return { Telefono: crudo, WhatsApp: internacional ? whatsapp(crudo) : '', PaisTelefono: 'Otro' };
+  const conocido = PAISES[iso];
+  if (!conocido) return { Telefono: crudo, WhatsApp: whatsapp(crudo), PaisTelefono: '' };
+  const [nombre, codigo] = conocido;
+  if (internacional) return { Telefono: crudo, WhatsApp: whatsapp(crudo), PaisTelefono: nombre };
+  let d = crudo.replace(/\D/g, '').replace(/^0+/, '');
+  let wa = '';
+  if (iso === 'PE') wa = d.length === 9 && d.startsWith('9') ? codigo + d : '';
+  else {
+    if (iso === 'AR' && d.length === 10 && !d.startsWith('9')) d = '9' + d;
+    const total = codigo + d;
+    wa = d.length >= 6 && total.length <= 15 ? total : '';
+  }
+  return { Telefono: `+${codigo} ${crudo}`, WhatsApp: wa, PaisTelefono: nombre };
+}
+
 /** D2: VC-<año>-<4 caracteres al azar>. No deja ver cuántas solicitudes hay. */
 export function newTicket(now = new Date()) {
   const bytes = crypto.getRandomValues(new Uint8Array(4));
@@ -186,8 +227,7 @@ async function handleLead(request, env, origin) {
     Email: email,
     Empresa: text(b.company, 160),
     Cargo: text(b.role, 120),
-    Telefono: text(b.phone, 40),
-    WhatsApp: whatsapp(b.phone),
+    ...telefono(b.phone, b.phoneCountry),
     Necesidad: text(b.need, 40),
     NecesidadTexto: (NECESIDADES[text(b.lang, 2) === 'en' ? 'en' : 'es'] || {})[text(b.need, 40)] || text(b.need, 40),
     Tamano: text(b.size, 40),

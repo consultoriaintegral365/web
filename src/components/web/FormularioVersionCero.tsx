@@ -6,9 +6,12 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { IconoWhatsApp } from './IconoWhatsApp';
 import { cn } from '@/lib/utils';
 import { OPCION_POR_ORIGEN, type TextosFormulario } from '@/config/formulario';
+import { OTRO_PAIS, PAIS_POR_DEFECTO, PAISES, paisPorZona, paisesOrdenados } from '@/config/paises';
+import type { Locale } from '@/i18n/config';
 
 /** Formulario «Solicita tu Versión Cero» (tablero F3.4): cuatro pasos,
  *  confirmación y error. Va dentro de Contacto o en la ventana emergente. */
@@ -44,6 +47,8 @@ export default function FormularioVersionCero({ t, endpoint, lang, privacidad, w
   const [mensaje, setMensaje] = useState('');
   const [datos, setDatos] = useState({ name: '', email: '', company: '', role: '', phone: '', website: '' });
   const [acepto, setAcepto] = useState(false);
+  const [pais, setPais] = useState(PAIS_POR_DEFECTO);
+  const paisElegido = useRef(false);
   const [ticket, setTicket] = useState({ numero: '', demo: false });
   const abiertoEn = useRef(Date.now());
   const titular = useRef<HTMLHeadingElement>(null);
@@ -54,6 +59,17 @@ export default function FormularioVersionCero({ t, endpoint, lang, privacidad, w
     if (origen !== undefined || alCerrar) return;
     const o = new URLSearchParams(location.search).get('origen');
     if (o && OPCION_POR_ORIGEN[o]) setNecesidad(OPCION_POR_ORIGEN[o]);
+  }, []);
+
+  /* País sugerido por la zona horaria del navegador; no envía nada. Se calcula
+     tras montar para no desajustar la hidratación. */
+  useEffect(() => {
+    if (paisElegido.current) return;
+    try {
+      setPais(paisPorZona(Intl.DateTimeFormat().resolvedOptions().timeZone));
+    } catch {
+      /* se queda Perú */
+    }
   }, []);
 
   /* Al cambiar de paso, el foco va al título del paso (lectores de pantalla). */
@@ -79,6 +95,7 @@ export default function FormularioVersionCero({ t, endpoint, lang, privacidad, w
     if (paso === 3) {
       if (!datos.name.trim() || !datos.email.trim() || !datos.company.trim()) return falla(t.p4.requerido);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(datos.email.trim())) return falla(t.p4.correoMal);
+      if (pais === OTRO_PAIS && datos.phone.trim() && !/^\s*(\+|00)/.test(datos.phone)) return falla(t.p4.otroSinCodigo);
       if (!acepto) return falla(t.p4.sinAceptar);
     }
     return true;
@@ -97,6 +114,7 @@ export default function FormularioVersionCero({ t, endpoint, lang, privacidad, w
       company: datos.company.trim(),
       role: datos.role.trim(),
       phone: datos.phone.trim(),
+      phoneCountry: datos.phone.trim() ? pais : '',
       website: datos.website,
       consent: true,
       lang,
@@ -129,6 +147,13 @@ export default function FormularioVersionCero({ t, endpoint, lang, privacidad, w
   const tituloPaso = [t.p1.titulo, t.p2.titulo, t.p3.titulo, t.p4.titulo][paso];
   const etiqueta = 'text-[13px] font-bold text-foreground';
   const campo = 'h-10 rounded-lg border-border bg-card text-[15px] md:text-[15px]';
+  const idioma: Locale = lang === 'en' ? 'en' : 'es';
+  const paises = paisesOrdenados(idioma);
+  const rotuloPais = (v: unknown) => {
+    if (v === OTRO_PAIS) return t.p4.otroCorto;
+    const p = PAISES.find((x) => x.iso === v);
+    return p ? `${p[idioma]} +${p.codigo}` : '';
+  };
 
   return (
     <div className={cn('flex max-h-full flex-col overflow-hidden rounded-xl border border-border bg-card text-foreground', clase)}>
@@ -235,7 +260,6 @@ export default function FormularioVersionCero({ t, endpoint, lang, privacidad, w
                     ['email', t.p4.correo, 'email', 'email', 160],
                     ['company', t.p4.empresa, 'organization', 'text', 160],
                     ['role', t.p4.cargo, 'organization-title', 'text', 120],
-                    ['phone', t.p4.telefono, 'tel', 'tel', 40],
                   ] as const
                 ).map(([k, rotulo, auto, tipo, max]) => (
                   <label key={k} className="flex flex-col gap-1.5">
@@ -243,6 +267,45 @@ export default function FormularioVersionCero({ t, endpoint, lang, privacidad, w
                     <Input name={k} type={tipo} autoComplete={auto} maxLength={max} value={datos[k]} onChange={cambia(k)} className={campo} />
                   </label>
                 ))}
+                {/* Teléfono con selector de país (aprobado el 2026-12-17). */}
+                <div className="flex flex-col gap-1.5 sm:col-span-2">
+                  <span id={`${id}-tel`} className={etiqueta}>{t.p4.telefono}</span>
+                  <div className="flex gap-2">
+                    <Select
+                      value={pais}
+                      onValueChange={(v) => {
+                        paisElegido.current = true;
+                        setPais(String(v));
+                      }}
+                    >
+                      <SelectTrigger aria-label={t.p4.codigoPais} className="h-10 w-[8.5rem] shrink-0 rounded-lg border-border bg-card text-[15px] data-[size=default]:h-10 sm:w-44">
+                        <SelectValue className="min-w-0 truncate">{(v: unknown) => rotuloPais(v)}</SelectValue>
+                      </SelectTrigger>
+                      <SelectContent alignItemWithTrigger={false} align="start" className="max-h-72 min-w-56">
+                        {paises.map((p) => (
+                          <SelectItem key={p.iso} value={p.iso} className="py-1.5 text-[14px]">
+                            {p[idioma]} <span className="text-muted-foreground">+{p.codigo}</span>
+                          </SelectItem>
+                        ))}
+                        <SelectSeparator />
+                        <SelectItem value={OTRO_PAIS} className="py-1.5 text-[14px]">{t.p4.otroPais}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <Input
+                      name="phone"
+                      type="tel"
+                      autoComplete={pais === OTRO_PAIS ? 'tel' : 'tel-national'}
+                      maxLength={40}
+                      value={datos.phone}
+                      onChange={cambia('phone')}
+                      aria-labelledby={`${id}-tel`}
+                      aria-describedby={pais === OTRO_PAIS ? `${id}-tel-ayuda` : undefined}
+                      placeholder={pais === OTRO_PAIS ? t.p4.otroEjemplo : undefined}
+                      className={cn(campo, 'min-w-0 flex-1')}
+                    />
+                  </div>
+                  {pais === OTRO_PAIS && <span id={`${id}-tel-ayuda`} className="text-xs text-muted-foreground">{t.p4.otroAyuda}</span>}
+                </div>
                 {/* Trampa para bots: invisible y fuera del orden de tabulación. */}
                 <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={datos.website} onChange={cambia('website')} className="absolute -left-[9999px] size-px opacity-0" />
                 <div className="flex items-start gap-2.5 sm:col-span-2">

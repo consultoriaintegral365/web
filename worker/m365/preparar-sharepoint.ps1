@@ -41,7 +41,7 @@ $listas = @(
     Nombre   = 'Solicitudes Versión Cero'
     # Title (ya existe) guarda el número de solicitud VC-AAAA-XXXX.
     Columnas = @(
-      (Texto 'Nombre'), (Texto 'Email'), (Texto 'Empresa'), (Texto 'Cargo'), (Texto 'Telefono'), (Texto 'WhatsApp'),
+      (Texto 'Nombre'), (Texto 'Email'), (Texto 'Empresa'), (Texto 'Cargo'), (Texto 'Telefono'), (Texto 'WhatsApp'), (Texto 'PaisTelefono'),
       (Texto 'Necesidad'), (Texto 'NecesidadTexto'), (Texto 'Tamano'), (Texto 'Urgencia'),
       @{ name = 'Mensaje'; text = @{ allowMultipleLines = $true; textType = 'plain'; linesForEditing = 6 } },
       (Texto 'Idioma'), (Texto 'Pagina'),

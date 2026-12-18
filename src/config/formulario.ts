@@ -5,7 +5,7 @@
  *
  * El envío usa el mismo contrato que el Worker de leads de la rama
  * `captura-leads` (POST /lead con need, size, urgency, message, name, email,
- * company, role, phone, website, consent, lang, page, elapsed; responde
+ * company, role, phone, phoneCountry, website, consent, lang, page, elapsed; responde
  * { ticket, demo? }).
  */
 import type { Locale } from '@/i18n/config';
@@ -45,6 +45,13 @@ export type TextosFormulario = {
     empresa: string;
     cargo: string;
     telefono: string;
+    /** Selector de país del teléfono (aprobado el 2026-12-17). */
+    codigoPais: string;
+    otroPais: string;
+    otroCorto: string;
+    otroEjemplo: string;
+    otroAyuda: string;
+    otroSinCodigo: string;
     aceptoAntes: string;
     aceptoEnlace: string;
     requerido: string;
@@ -108,6 +115,12 @@ export const TEXTOS_FORMULARIO: Record<Locale, TextosFormulario> = {
       empresa: 'Empresa',
       cargo: 'Cargo (opcional)',
       telefono: 'WhatsApp o teléfono (opcional)',
+      codigoPais: 'Código de país',
+      otroPais: 'Otro país',
+      otroCorto: 'Otro',
+      otroEjemplo: 'Ej.: +49 30 1234567',
+      otroAyuda: 'Escribe tu número con el código de tu país.',
+      otroSinCodigo: 'Agrega el código de tu país, empezando por +.',
       aceptoAntes: 'Acepto que Consultoría Integral 365 trate estos datos para responder a mi solicitud, según la',
       aceptoEnlace: 'Política de Privacidad',
       requerido: 'Completa este campo.',
@@ -169,6 +182,12 @@ export const TEXTOS_FORMULARIO: Record<Locale, TextosFormulario> = {
       empresa: 'Company',
       cargo: 'Role (optional)',
       telefono: 'WhatsApp or phone (optional)',
+      codigoPais: 'Country code',
+      otroPais: 'Other country',
+      otroCorto: 'Other',
+      otroEjemplo: 'E.g. +49 30 1234567',
+      otroAyuda: 'Write your number with your country code.',
+      otroSinCodigo: 'Add your country code, starting with +.',
       aceptoAntes: 'I agree that Consultoría Integral 365 processes this data to respond to my request, as set out in the',
       aceptoEnlace: 'Privacy Policy',
       requerido: 'Please fill in this field.',

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import worker, { newTicket, whatsapp, NECESIDADES } from '../src/index.js';
+import worker, { newTicket, whatsapp, telefono, NECESIDADES, PAISES } from '../src/index.js';
 
 const env = {
   TENANT_ID: 'tenant',
@@ -275,4 +275,39 @@ test('los nombres de las necesidades coinciden con el formulario de la web', () 
   const en = Object.fromEntries(pares.slice(7));
   assert.deepEqual(es, NECESIDADES.es);
   assert.deepEqual(en, NECESIDADES.en);
+});
+
+test('teléfono con país: código, WhatsApp y nombre del país', () => {
+  assert.deepEqual(telefono('987 654 321', 'PE'), { Telefono: '+51 987 654 321', WhatsApp: '51987654321', PaisTelefono: 'Perú' });
+  assert.deepEqual(telefono('(01) 555-1234', 'PE'), { Telefono: '+51 (01) 555-1234', WhatsApp: '', PaisTelefono: 'Perú' }, 'un fijo de Lima no es WhatsApp');
+  assert.equal(telefono('300 123 4567', 'CO').WhatsApp, '573001234567');
+  assert.equal(telefono('9 8765 4321', 'CL').WhatsApp, '56987654321');
+  assert.equal(telefono('099 123 456', 'UY').WhatsApp, '59899123456', 'se quita el 0 del prefijo nacional');
+  assert.equal(telefono('11 2345 6789', 'AR').WhatsApp, '5491123456789', 'Argentina lleva el 9 de celular');
+  assert.equal(telefono('9 11 2345 6789', 'AR').WhatsApp, '5491123456789');
+  assert.equal(telefono('612 34 56 78', 'ES').WhatsApp, '34612345678');
+  assert.equal(telefono('(415) 555-0100', 'US').WhatsApp, '14155550100');
+  assert.equal(telefono('55 1234 5678', 'MX').WhatsApp, '525512345678');
+  assert.deepEqual(telefono('+34 612 345 678', 'PE'), { Telefono: '+34 612 345 678', WhatsApp: '34612345678', PaisTelefono: 'Perú' }, 'el «+» escrito manda');
+  assert.deepEqual(telefono('+49 30 1234567', 'OTRO'), { Telefono: '+49 30 1234567', WhatsApp: '49301234567', PaisTelefono: 'Otro' });
+  assert.equal(telefono('30 1234567', 'OTRO').WhatsApp, '', 'Otro país sin «+» no se adivina');
+  assert.deepEqual(telefono('987654321', undefined), { Telefono: '987654321', WhatsApp: '51987654321', PaisTelefono: '' }, 'formulario anterior');
+  assert.deepEqual(telefono('', 'PE'), { Telefono: '', WhatsApp: '', PaisTelefono: '' });
+  assert.equal(telefono('987654321', 'XX').PaisTelefono, '', 'un país desconocido no se inventa');
+});
+
+test('la solicitud guarda el país del teléfono', async () => {
+  const calls = mockGraph();
+  await post('/lead', { ...goodLead, phone: '300 123 4567', phoneCountry: 'CO' });
+  const f = JSON.parse(leadWrite(calls).body).fields;
+  assert.equal(f.Telefono, '+57 300 123 4567');
+  assert.equal(f.WhatsApp, '573001234567');
+  assert.equal(f.PaisTelefono, 'Colombia');
+});
+
+test('los países coinciden con el selector de la web', () => {
+  const ts = readFileSync(new URL('../../src/config/paises.ts', import.meta.url), 'utf8');
+  const web = Object.fromEntries([...ts.matchAll(/\{ iso: '([A-Z]{2})', codigo: '(\d+)', es: '([^']+)'/g)].map((m) => [m[1], [m[3], m[2]]]));
+  assert.equal(Object.keys(web).length, 23);
+  assert.deepEqual(web, PAISES);
 });
