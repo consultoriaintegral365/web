@@ -311,3 +311,12 @@ test('los países coinciden con el selector de la web', () => {
   assert.equal(Object.keys(web).length, 23);
   assert.deepEqual(web, PAISES);
 });
+
+test('los datos se guardan sin HTML ni caracteres de control', async () => {
+  const calls = mockGraph();
+  await post('/lead', { ...goodLead, name: '<b>Ana</b>\u0007', company: 'A & B <script>x</script>', message: 'Si el monto > 5000 lo aprueba gerencia.\nSegunda línea.' });
+  const f = JSON.parse(leadWrite(calls).body).fields;
+  assert.equal(f.Nombre, '‹b›Ana‹/b›');
+  assert.equal(f.Empresa, 'A & B ‹script›x‹/script›');
+  assert.equal(f.Mensaje, 'Si el monto › 5000 lo aprueba gerencia.\nSegunda línea.');
+});

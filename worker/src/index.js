@@ -55,7 +55,12 @@ const ALFABETO = '23456789ABCDEFGHJKMNPQRSTVWXYZ';
 
 let tokenCache = { value: '', exp: 0 };
 
-const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+/** Texto limpio: sin caracteres de control y con < y > cambiados por ‹ y ›, para
+ *  que nadie pueda meter HTML en los correos que arma Power Automate (B2.6). */
+const text = (v, max) =>
+  typeof v === 'string'
+    ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/</g, '‹').replace(/>/g, '›').trim().slice(0, max)
+    : '';
 
 const lista = (v) => (v || '').split(',').map((s) => s.trim()).filter(Boolean);
 
