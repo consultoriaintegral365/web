@@ -268,6 +268,8 @@ async function handleLead(request, env, origin) {
       Dominio: corporate,
       Estado: prueba ? 'Prueba' : repeated ? 'Revisar: empresa repetida' : 'Nuevo',
       Consentimiento: new Date().toISOString(),
+      TextoConsentimiento: text(b.consentText, 600),
+      VersionPolitica: text(b.policyVersion, 40),
     });
   } catch (err) {
     console.error('lead', err && err.message);

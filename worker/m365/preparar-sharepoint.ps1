@@ -47,7 +47,9 @@ $listas = @(
       (Texto 'Idioma'), (Texto 'Pagina'),
       @{ name = 'Dominio'; text = @{}; indexed = $true },
       (Texto 'Estado'),
-      (Texto 'Consentimiento')
+      (Texto 'Consentimiento'),
+      @{ name = 'TextoConsentimiento'; text = @{ allowMultipleLines = $true; textType = 'plain'; linesForEditing = 4 } },
+      (Texto 'VersionPolitica')
     )
   },
   @{

@@ -9,6 +9,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { IconoWhatsApp } from './IconoWhatsApp';
 import { cn } from '@/lib/utils';
+import { site } from '@/config/site';
 import { OPCION_POR_ORIGEN, type TextosFormulario } from '@/config/formulario';
 import { OTRO_PAIS, PAIS_POR_DEFECTO, PAISES, paisPorZona, paisesOrdenados } from '@/config/paises';
 import type { Locale } from '@/i18n/config';
@@ -117,6 +118,9 @@ export default function FormularioVersionCero({ t, endpoint, lang, privacidad, w
       phoneCountry: datos.phone.trim() ? pais : '',
       website: datos.website,
       consent: true,
+      /* Evidencia del consentimiento: el texto exacto que vio la persona y la versión de la política vigente. */
+      consentText: `${t.p4.aceptoAntes} ${t.p4.aceptoEnlace}`,
+      policyVersion: site.legalLastUpdated,
       lang,
       page: (location.pathname + location.search).slice(0, 120),
       elapsed: Date.now() - abiertoEn.current,

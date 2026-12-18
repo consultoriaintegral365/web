@@ -51,6 +51,8 @@ const goodLead = {
   phone: '',
   website: '',
   consent: true,
+  consentText: 'Acepto que Consultoría Integral 365 trate estos datos para responder a mi solicitud, según la Política de Privacidad',
+  policyVersion: '2026-12-18',
   lang: 'es',
   page: '/contacto/',
   elapsed: 30000,
@@ -91,6 +93,8 @@ test('guarda una solicitud válida y devuelve el mismo número que queda en Shar
   assert.equal(fields.Necesidad, 'tareas');
   assert.equal(fields.Pagina, '/contacto/');
   assert.match(fields.Consentimiento, /^\d{4}-\d{2}-\d{2}T/);
+  assert.match(fields.TextoConsentimiento, /^Acepto que Consultoría Integral 365/);
+  assert.equal(fields.VersionPolitica, '2026-12-18');
   assert.equal('UtmSource' in fields, false, 'la solicitud no guarda datos de campaña');
 });
 
