@@ -14,6 +14,8 @@
  *   LIMITE                               ← límite de envíos por IP (wrangler.toml)
  */
 
+import { LOGO_PNG } from './logo.js';
+
 const GRAPH = 'https://graph.microsoft.com/v1.0';
 
 /** Medición mínima (D4): solo clics por canal. Los envíos ya se cuentan en la
@@ -296,6 +298,14 @@ async function handleEvent(request, env, origin) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    /* Logo de los correos: lo único que el Worker sirve por GET. */
+    if (url.pathname === '/marca/ci365-logo-correo.png' && (request.method === 'GET' || request.method === 'HEAD')) {
+      const png = Uint8Array.from(atob(LOGO_PNG), (c) => c.charCodeAt(0));
+      return new Response(request.method === 'HEAD' ? null : png, {
+        headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400', 'x-content-type-options': 'nosniff' },
+      });
+    }
     const origin = allowedOrigin(request, env);
 
     if (request.method === 'OPTIONS') {

@@ -320,3 +320,12 @@ test('los datos se guardan sin HTML ni caracteres de control', async () => {
   assert.equal(f.Empresa, 'A & B ‹script›x‹/script›');
   assert.equal(f.Mensaje, 'Si el monto › 5000 lo aprueba gerencia.\nSegunda línea.');
 });
+
+test('sirve el logo de los correos, igual al de la web', async () => {
+  const res = await worker.fetch(new Request('https://x/marca/ci365-logo-correo.png'), env);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'image/png');
+  const servido = Buffer.from(await res.arrayBuffer());
+  assert.ok(servido.equals(readFileSync(new URL('../../public/marca/ci365-logo-correo.png', import.meta.url))));
+  assert.equal((await worker.fetch(new Request('https://x/otra.png'), env)).status, 404);
+});
