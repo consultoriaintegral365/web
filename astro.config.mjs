@@ -10,7 +10,10 @@ export default defineConfig({
   // Todas las direcciones terminan en barra (F2): una sola forma por página,
   // igual a la que declara cada una como oficial (canonical).
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  // El CSS va dentro de cada página (no en un archivo aparte): si la página
+  // llega, llega con su diseño, aunque un antivirus o una red corporativa
+  // corte la descarga del archivo de estilos.
+  build: { format: 'directory', inlineStylesheets: 'always' },
 
   i18n: {
     defaultLocale: 'es',

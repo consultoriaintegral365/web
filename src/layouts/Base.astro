@@ -4,6 +4,7 @@ import Cabecera from '@/components/web/Cabecera.astro';
 import CabeceraEn from '@/components/web/CabeceraEn.astro';
 import Pie from '@/components/web/Pie.astro';
 import Migas, { type Miga } from '@/components/web/Migas.astro';
+import LogoSimbolo from '@/components/web/LogoSimbolo.astro';
 import PieEn from '@/components/web/PieEn.astro';
 import VentanaVersionCero from '@/components/web/VentanaVersionCero';
 import { MODO_FORMULARIO, propsFormulario } from '@/config/formulario';
@@ -158,6 +159,7 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
   </head>
 
   <body class="flex min-h-screen flex-col">
+    <LogoSimbolo />
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-primary-foreground"

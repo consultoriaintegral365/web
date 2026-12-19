@@ -191,15 +191,15 @@
     }
   }
 
-  /* Logo: versión de color en claro y versión blanca en oscuro. */
-  .logo-oscuro {
-    display: none;
+  /* Logo (símbolo SVG de LogoSimbolo.astro): colores de la versión de color en
+     claro y de la versión blanca en oscuro. */
+  :root {
+    --logo-texto: #1d3b63;
+    --logo-acento: #0d7f78;
   }
-  .dark .logo-claro {
-    display: none;
-  }
-  .dark .logo-oscuro {
-    display: block;
+  .dark {
+    --logo-texto: #ffffff;
+    --logo-acento: #5cd6c8;
   }
 
   /* Texto de los documentos legales: el contenido de siempre, con el tema nuevo. */

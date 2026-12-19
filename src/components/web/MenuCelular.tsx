@@ -13,7 +13,8 @@ interface Props {
   cta: Enlace;
   whatsapp: Enlace;
   inicio: string;
-  logo: { claro: string; oscuro: string; alt: string };
+  /** El logo es el símbolo SVG de la página (LogoSimbolo.astro); aquí solo su nombre. */
+  logo: { alt: string };
   rotulos: { servicios: string; abrir: string; cerrar: string; menu: string };
   pieLegal: string;
 }
@@ -42,8 +43,9 @@ export default function MenuCelular({ servicios, soluciones, enlaces, cta, whats
         <SheetTitle className="sr-only">{rotulos.menu}</SheetTitle>
         <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
           <a href={inicio} className="block">
-            <img src={logo.claro} alt={logo.alt} width={190} height={20} className="logo-claro h-[17px] w-auto" />
-            <img src={logo.oscuro} alt={logo.alt} width={190} height={20} className="logo-oscuro h-[17px] w-auto" />
+            <svg role="img" aria-label={logo.alt} viewBox="0 0 241.36 25.5" width={190} height={20} className="h-[17px] w-auto">
+              <use href="#ci365-logo" />
+            </svg>
           </a>
           <SheetClose aria-label={rotulos.cerrar} className="-mr-2 inline-flex size-11 items-center justify-center rounded-lg text-foreground hover:bg-accent">
             <X className="size-[26px]" aria-hidden="true" />

@@ -1,17 +1,18 @@
 ---
-/** Logotipo en una línea (brand/logo, identidad F1): versión de color en claro
- *  y versión blanca en oscuro. El SVG lleva el texto convertido a trazos.
- *  `alto`: clases de altura de la imagen (pueden ser responsivas). */
+/** Logotipo en una línea (brand/logo, identidad F1). Usa el símbolo SVG que
+ *  LogoSimbolo.astro deja dentro de la página: los colores de claro y oscuro
+ *  vienen de --logo-texto y --logo-acento (global.css).
+ *  `alto`: clases de altura del logo (pueden ser responsivas). */
 interface Props {
   href: string;
   alto?: string;
   class?: string;
 }
 const { href, alto = 'h-[21px]', class: clase = '' } = Astro.props;
-const img = `${alto} w-auto max-w-none`;
 ---
 
 <a href={href} class:list={['flex shrink-0 rounded-sm', clase]}>
-  <img src="/marca/ci365-logo-linea.svg" alt="Consultoría Integral 365" width="199" height="21" class:list={['logo-claro', img]} />
-  <img src="/marca/ci365-logo-linea-blanco.svg" alt="Consultoría Integral 365" width="199" height="21" class:list={['logo-oscuro', img]} />
+  <svg role="img" aria-label="Consultoría Integral 365" viewBox="0 0 241.36 25.5" width="199" height="21" class:list={[alto, 'w-auto max-w-none']}>
+    <use href="#ci365-logo" />
+  </svg>
 </a>

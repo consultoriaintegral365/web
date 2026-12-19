@@ -1,0 +1,24 @@
+---
+/** Logotipo en una línea como símbolo SVG dentro de la página (blindaje F5):
+ *  se dibuja una vez al inicio del <body> y Logo.astro y el menú del celular lo
+ *  usan con <use href="#ci365-logo">. No depende de descargar ningún archivo.
+ *  Sale del mismo SVG de public/marca; los dos colores pasan a variables CSS
+ *  (--logo-texto y --logo-acento) que cambian en modo oscuro (global.css). */
+import svg from '../../../public/marca/ci365-logo-linea.svg?raw';
+
+const TEXTO = 'fill="#1D3B63"';
+const ACENTO = 'fill="#0D7F78"';
+const viewBox = svg.match(/viewBox="([^"]+)"/)?.[1];
+if (!viewBox || !svg.includes(TEXTO) || !svg.includes(ACENTO)) {
+  throw new Error('LogoSimbolo: el SVG del logo cambió; revisa sus colores y su viewBox.');
+}
+const interior = svg
+  .replace(/^[\s\S]*?<\/title>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replaceAll(TEXTO, 'style="fill:var(--logo-texto,#1D3B63)"')
+  .replaceAll(ACENTO, 'style="fill:var(--logo-acento,#0D7F78)"');
+---
+
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden">
+  <symbol id="ci365-logo" viewBox={viewBox} set:html={interior} />
+</svg>
