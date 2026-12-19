@@ -1,0 +1,60 @@
+name: Vigilar la web publicada
+
+# Revisa desde afuera que la web responda y se vea completa (scripts/vigilar.mjs):
+# todas las páginas del mapa del sitio, la 404, /pt/, robots.txt, la imagen para
+# redes, el formulario conectado y el Worker de solicitudes.
+#
+# Si algo falla, este workflow termina en error y GitHub avisa por correo a quien
+# hizo el último cambio en la línea `cron` (aviso de «failed workflows» en
+# GitHub → Settings → Notifications → Actions).
+#
+# GitHub solo corre los workflows programados desde la rama principal, así que
+# esta vigilancia empieza al publicar la web (F5.7).
+on:
+  schedule:
+    # Cada 15 minutos (GitHub puede retrasar unos minutos los horarios).
+    - cron: '7,22,37,52 * * * *'
+  # Justo después de cada despliegue, para atrapar una publicación rota.
+  workflow_run:
+    workflows: ['Desplegar en GitHub Pages']
+    types: [completed]
+  # Y a mano, desde la pestaña Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vigilancia
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    name: Revisar la web
+    # Solo en el repositorio de la web: la copia de respaldo privada no la
+    # publica y ahí cada ejecución gastaría minutos de pago.
+    if: github.repository == 'consultoriaintegral365/web' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar el script
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts/vigilar.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Tras un despliegue, GitHub Pages y Cloudflare tardan un poco en servir lo nuevo.
+      - name: Esperar a que se publique
+        if: github.event_name == 'workflow_run'
+        run: sleep 90
+
+      - name: Revisar la web
+        run: node scripts/vigilar.mjs
+        env:
+          # La misma variable con la que se compila la web (deploy.yml).
+          VIGILAR_FORMULARIO: ${{ vars.PUBLIC_FORMULARIO }}
