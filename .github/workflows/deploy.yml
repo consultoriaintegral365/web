@@ -21,6 +21,11 @@ concurrency:
 jobs:
   build:
     name: Construir el sitio
+    # Solo en el repositorio de la web. La copia de respaldo privada
+    # (ci365-interno) recibe los mismos commits, pero no publica nada: sin este
+    # filtro el despliegue corre ahí, falla siempre y manda correos de error.
+    # «Publicar» depende de este paso, así que también se salta.
+    if: github.repository == 'consultoriaintegral365/web'
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el repositorio
