@@ -91,7 +91,7 @@ export default function FormularioVersionCero({ t, endpoint, lang, privacidad, w
   const valido = (): boolean => {
     setAviso('');
     if (paso === 0 && !necesidad) return falla(t.eligeUna);
-    if (paso === 1 && (!tamano || !cuando)) return falla(t.eligeUna);
+    if (paso === 1 && (!tamano || !cuando)) return falla(t.eligeDos);
     if (paso === 2 && mensaje.trim().length < 20) return falla(t.p3.corto);
     if (paso === 3) {
       if (!datos.name.trim() || !datos.email.trim() || !datos.company.trim()) return falla(t.p4.requerido);

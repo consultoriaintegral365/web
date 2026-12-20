@@ -46,7 +46,7 @@ const espanol = hasRoute(routeKey, 'es') ? localizedPath(routeKey, 'es') : '/';
 /* Imagen para compartir en redes (F5.7, opción B «Marino»): una por idioma para todo el sitio. */
 const ogImagen = new URL(`/og/ci365-${locale}.png`, Astro.site).href;
 const ogAlt =
-  locale === 'en' ? 'Consultoría Integral 365: We integrate your operation.' : 'Consultoría Integral 365: Integramos tu operación.';
+  locale === 'en' ? 'Consultoría Integral 365: We integrate your operations.' : 'Consultoría Integral 365: Integramos tu operación.';
 
 /* Datos estructurados (F2): una sola ficha de la empresa, enlazada desde todas
    las páginas. Sin dirección de calle (decisión del 2026-09-18). */
@@ -69,7 +69,9 @@ const organization = {
     addressRegion: site.address.region,
     addressCountry: site.address.countryCode,
   },
-  ...(site.social.linkedin ? { sameAs: [site.social.linkedin] } : {}),
+  /* Sin sameAs: el LinkedIn publicado es el perfil personal del fundador, no una
+     página de la empresa (auditoría de contenido, 2026-12-20). Se añade cuando
+     exista la página de la empresa en LinkedIn. */
 };
 const graph: Record<string, unknown>[] = [organization];
 if (routeKey === 'home' && locale === 'es') {

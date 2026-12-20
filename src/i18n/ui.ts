@@ -51,6 +51,9 @@ export const ui = {
       email: 'Correo',
       place: 'Lima, Perú',
       legalLine: 'Consultoría Integral 365 E.I.R.L. · RUC 20610886770 · Lima, Perú',
+      /* Aviso de marcas (A14 de la B3, borrador prudente aplicado el 2026-12-20). */
+      marcas:
+        'Microsoft, Microsoft 365, Power BI, Power Platform, Power Apps, Power Automate, SharePoint, Excel, Access y Teams son marcas de Microsoft Corporation. SAP y SAP S/4HANA son marcas de SAP SE. WhatsApp es marca de WhatsApp LLC. Todas pertenecen a sus titulares y se mencionan solo para indicar compatibilidad; Consultoría Integral 365 no está afiliada a ellas ni cuenta con su respaldo.',
     },
     legal: {
       lastUpdated: 'Última actualización',
@@ -86,6 +89,8 @@ export const ui = {
     },
     footer: {
       legalLine: 'Consultoría Integral 365 E.I.R.L. · RUC 20610886770 · Lima, Peru',
+      marcas:
+        'Microsoft, Microsoft 365, Power BI, Power Platform, Power Apps, Power Automate, SharePoint, Excel, Access and Teams are trademarks of Microsoft Corporation. SAP and SAP S/4HANA are trademarks of SAP SE. WhatsApp is a trademark of WhatsApp LLC. All belong to their respective owners and are mentioned only to indicate compatibility; Consultoría Integral 365 is not affiliated with or endorsed by them.',
     },
     legal: {
       lastUpdated: 'Last updated',

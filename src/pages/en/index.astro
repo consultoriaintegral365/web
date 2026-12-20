@@ -9,6 +9,7 @@ import TarjetaEtapa from '@/components/ejemplos/TarjetaEtapa.astro';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { site, whatsappUrl } from '@/config/site';
+import { MODO_FORMULARIO } from '@/config/formulario';
 import { localizedPath as ruta } from '@/i18n/utils';
 import { t } from '@/i18n/ui';
 import type { RouteKey } from '@/i18n/routes';
@@ -18,15 +19,17 @@ import type { RouteKey } from '@/i18n/routes';
    el aviso «in Spanish». El formulario en inglés llega con la F5.5; mientras
    tanto, el botón de contacto abre el correo. */
 const s = t('en');
+/* Sin formulario (E2), el contacto es WhatsApp y correo, y el botón dice lo que hace. */
+const conFormulario = MODO_FORMULARIO !== 'apagado';
 
 const servicios: { key: RouteKey; nombre: string; linea: string }[] = [
   { key: 'software-a-medida', nombre: 'Custom software', linea: 'Systems built around how your company works.' },
   { key: 'modernizacion-de-sistemas', nombre: 'System modernization', linea: 'From spreadsheets, Access or an app that fell short to a platform of your own.' },
-  { key: 'automatizacion-microsoft-365', nombre: 'Automation with Microsoft 365', linea: 'Apps, approvals and automatic tasks with the Microsoft 365 you already pay for.' },
-  { key: 'automatizacion-rpa', nombre: 'Robotic process automation (RPA)', linea: 'A robot handles repetitive work in SAP, SUNAT and banks.' },
+  { key: 'automatizacion-microsoft-365', nombre: 'Automation with Microsoft 365', linea: 'Apps, approvals and automated tasks with the Microsoft 365 you already pay for.' },
+  { key: 'automatizacion-rpa', nombre: 'Robotic process automation (RPA)', linea: 'A robot handles repetitive work in SAP and with files for SUNAT (Peru\'s tax authority) and your banks.' },
   { key: 'inteligencia-de-negocios', nombre: 'Business intelligence', linea: 'Your numbers up to date, in one place, easy to read.' },
   { key: 'inteligencia-artificial', nombre: 'AI and agents', linea: 'Assistants that read documents and answer questions, always with a person in charge.' },
-  { key: 'integracion-de-sistemas', nombre: 'Systems integration', linea: 'SAP connected to your banks, SUNAT and other systems.' },
+  { key: 'integracion-de-sistemas', nombre: 'Systems integration', linea: 'SAP connected to your applications and to the files of your banks and SUNAT.' },
 ];
 
 const h2 = 'text-[26px] leading-[1.1] font-bold tracking-[-0.02em] text-foreground lg:text-[40px]';
@@ -41,7 +44,7 @@ const enEspanol = 'shrink-0 rounded-full border border-border px-2 py-0.5 text-x
     <div class="contenedor grid grid-cols-[minmax(0,1fr)] gap-[18px] lg:grid-cols-[minmax(0,1fr)_600px] lg:items-center lg:gap-12">
       <div class="flex flex-col gap-[18px] lg:gap-6">
         <Antetitulo>Consultoría Integral 365</Antetitulo>
-        <h1 class="[text-wrap:wrap] text-[40px] leading-[1.03] font-bold tracking-[-0.03em] text-foreground lg:text-[60px]">We integrate your operation.</h1>
+        <h1 class="[text-wrap:wrap] text-[40px] leading-[1.03] font-bold tracking-[-0.03em] text-foreground lg:text-[60px]">We integrate your operations.</h1>
         <p class="max-w-[560px] text-base leading-[1.55] text-body lg:text-xl">
           Software, automation and AI that bring your emails, spreadsheets, approvals and SAP together in one system. A Peruvian company based in Lima.
         </p>
@@ -49,7 +52,7 @@ const enEspanol = 'shrink-0 rounded-full border border-border px-2 py-0.5 text-x
           <a href="#contact" class={cn(buttonVariants({ size: 'cta-lg' }), 'w-full sm:w-auto')}><MessageCircle aria-hidden="true" />Contact us</a>
         </div>
       </div>
-      <Ensamble />
+      <Ensamble en />
     </div>
   </section>
 
@@ -85,7 +88,7 @@ const enEspanol = 'shrink-0 rounded-full border border-border px-2 py-0.5 text-x
       <div class="flex flex-col gap-3.5 lg:gap-[18px]">
         <h2 class={h2}>How we work</h2>
         <p class={lead}>
-          Our Método Integral has five stages, with acceptance criteria in writing before we build. With the <strong class="text-foreground">Versión Cero</strong> you see the most important part of your process working before you invest.
+          Our Método Integral has five stages, with acceptance criteria in writing before we build. With <strong class="text-foreground">Versión Cero</strong>, you see the most important part of your process working before you invest: one per company, with what it includes agreed in writing.
         </p>
       </div>
       <div aria-hidden="true">
@@ -121,13 +124,19 @@ const enEspanol = 'shrink-0 rounded-full border border-border px-2 py-0.5 text-x
       </div>
       <div class="flex flex-col gap-3.5 lg:gap-5">
         <h2 class={h2}>Contact</h2>
-        <p class={lead}>The form in English, WhatsApp and email. We work in Spanish and English.</p>
+        <p class={lead}>{conFormulario ? 'Use the form in English, WhatsApp or email.' : 'Write to us on WhatsApp or by email.'} We work in Spanish and English.</p>
         <ul class="flex flex-wrap gap-[22px] lg:gap-7">
           <li><a href={whatsappUrl()} target="_blank" rel="noopener" class={enlace}><IconoWhatsApp />WhatsApp</a></li>
           <li><a href={`mailto:${site.email.general}`} class={enlace}><Mail className="size-[18px]" aria-hidden="true" />Email</a></li>
         </ul>
         <div>
-          <a href={`mailto:${site.email.general}`} data-version-cero class={cn(buttonVariants({ size: 'cta' }), 'w-full sm:w-auto')}><MessageCircle aria-hidden="true" />Contact us</a>
+          {
+            conFormulario ? (
+              <a href={`mailto:${site.email.general}`} data-version-cero class={cn(buttonVariants({ size: 'cta' }), 'w-full sm:w-auto')}><MessageCircle aria-hidden="true" />Contact us</a>
+            ) : (
+              <a href={`mailto:${site.email.general}`} class={cn(buttonVariants({ size: 'cta' }), 'w-full sm:w-auto')}><Mail aria-hidden="true" />Email us</a>
+            )
+          }
         </div>
       </div>
     </div>

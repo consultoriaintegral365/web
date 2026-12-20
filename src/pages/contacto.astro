@@ -31,10 +31,16 @@ const schema = [
     inLanguage: 'es-PE',
   },
 ];
+/* Con el formulario apagado (lanzamiento sin formulario, E2) la página ofrece dos
+ * formas de escribir y no menciona el formulario (auditoría de contenido, 2026-12-20). */
+const conFormulario = MODO_FORMULARIO !== 'apagado';
+const descripcion = conFormulario
+  ? 'Escríbenos por el formulario, WhatsApp o correo. Cuéntanos qué se te complica hoy y te respondemos con una idea concreta de por dónde empezar.'
+  : 'Escríbenos por WhatsApp o por correo. Cuéntanos qué se te complica hoy y te respondemos con una idea concreta de por dónde empezar.';
 const pasos = [
   { t: '1. Te respondemos', d: 'En un día hábil, por el medio que elegiste.' },
   { t: '2. Conversamos', d: 'Con quienes viven el problema, para entender el proceso real.' },
-  { t: '3. Evaluamos tu caso para hacerlo posible', d: 'Y te proponemos por dónde empezar, con tu Versión Cero.' },
+  { t: '3. Evaluamos tu caso para verificar su viabilidad y hacerlo posible', d: 'Y te proponemos por dónde empezar, con tu Versión Cero.' },
 ];
 const caja = 'flex flex-col gap-2 rounded-xl border border-border bg-card p-5 lg:p-7';
 const h3 = 'text-[17px] leading-[1.3] font-bold text-foreground lg:text-[21px]';
@@ -46,20 +52,20 @@ const boton = 'mt-auto w-full';
   locale="es"
   routeKey="contact"
   title="Contacto"
-  description="Escríbenos por el formulario, WhatsApp o correo. Cuéntanos qué se te complica hoy y te respondemos con una idea concreta de por dónde empezar."
+  description={descripcion}
   migas={migas}
   schema={schema}
 >
   <!-- Primera pantalla -->
   <section class="bg-secondary pt-7 pb-8 lg:pt-[72px] lg:pb-20">
-    <div class="contenedor grid grid-cols-[minmax(0,1fr)] gap-7 lg:grid-cols-[minmax(0,1fr)_520px] lg:items-center lg:gap-16">
+    <div class={cn('contenedor grid grid-cols-[minmax(0,1fr)] gap-7 lg:items-center lg:gap-16', conFormulario && 'lg:grid-cols-[minmax(0,1fr)_520px]')}>
       <div class="flex flex-col gap-[18px] lg:gap-6">
         <Antetitulo>Contacto</Antetitulo>
         <h1 class="[text-wrap:wrap] text-[34px] leading-[1.05] font-bold tracking-[-0.03em] text-foreground lg:text-[60px] lg:leading-[1.03]">Cuéntanos qué se te complica hoy</h1>
         <p class="max-w-[520px] text-base leading-[1.55] text-body lg:text-xl">Te respondemos con una idea concreta de por dónde empezar. Elige el medio que te quede más cómodo.</p>
       </div>
       {
-        MODO_FORMULARIO !== 'apagado' && (
+        conFormulario && (
           <div id="formulario" class="hidden scroll-mt-24 lg:block">
             <FormularioVersionCero client:idle {...propsFormulario('es')} class="shadow-ej" />
           </div>
@@ -68,12 +74,12 @@ const boton = 'mt-auto w-full';
     </div>
   </section>
 
-  <!-- Tres formas de escribirnos -->
+  <!-- Tres formas de escribirnos (dos con el formulario apagado) -->
   <section class="bg-background py-8 lg:py-20">
     <div class="contenedor">
-      <h2 class={H2}>Tres formas de escribirnos</h2>
-      <div class="mt-5 grid gap-4 lg:mt-8 lg:grid-cols-3 lg:gap-6">
-        {MODO_FORMULARIO !== 'apagado' && (
+      <h2 class={H2}>{conFormulario ? 'Tres formas de escribirnos' : 'Dos formas de escribirnos'}</h2>
+      <div class={cn('mt-5 grid gap-4 lg:mt-8 lg:gap-6', conFormulario ? 'lg:grid-cols-3' : 'lg:grid-cols-2')}>
+        {conFormulario && (
         <div class={caja}>
           <h3 class={h3}>Formulario</h3>
           <p class={texto}>Cuatro preguntas cortas para entender tu caso.</p>

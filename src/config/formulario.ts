@@ -35,6 +35,8 @@ export type TextosFormulario = {
   enviar: string;
   enviando: string;
   eligeUna: string;
+  /** Paso 2: dos grupos (tamaño y plazo). */
+  eligeDos: string;
   p1: { titulo: string; opciones: Opcion[] };
   p2: { titulo: string; tamano: string; tamanos: string[]; cuando: string; cuandos: string[] };
   p3: { titulo: string; ayuda: string; corto: string };
@@ -84,6 +86,7 @@ export const TEXTOS_FORMULARIO: Record<Locale, TextosFormulario> = {
     enviar: 'Enviar mi solicitud',
     enviando: 'Enviando…',
     eligeUna: 'Elige una opción.',
+    eligeDos: 'Elige el tamaño de tu empresa y cuándo lo necesitas.',
     p1: {
       titulo: '¿Qué te gustaría resolver?',
       opciones: [
@@ -123,14 +126,14 @@ export const TEXTOS_FORMULARIO: Record<Locale, TextosFormulario> = {
       otroSinCodigo: 'Agrega el código de tu país, empezando por +.',
       aceptoAntes: 'Acepto que Consultoría Integral 365 trate estos datos para responder a mi solicitud, según la',
       aceptoEnlace: 'Política de Privacidad',
-      requerido: 'Completa este campo.',
-      correoMal: 'Revisa el correo.',
+      requerido: 'Completa tu nombre, tu correo de trabajo y tu empresa.',
+      correoMal: 'Revisa cómo escribiste tu correo de trabajo.',
       sinAceptar: 'Necesitamos tu aceptación para continuar.',
     },
     hecho: {
       titulo: 'Recibimos tu solicitud.',
       antes: 'Te escribiremos a',
-      despues: 'para conversar y evaluar tu caso para hacerlo posible.',
+      despues: 'para conversar y evaluar tu caso para verificar su viabilidad y hacerlo posible.',
       numero: 'Número de solicitud',
       resolver: 'Qué quieres resolver',
       empresa: 'Empresa',
@@ -151,6 +154,7 @@ export const TEXTOS_FORMULARIO: Record<Locale, TextosFormulario> = {
     enviar: 'Send my request',
     enviando: 'Sending…',
     eligeUna: 'Choose an option.',
+    eligeDos: 'Choose your company size and when you need it.',
     p1: {
       titulo: 'What would you like to solve?',
       opciones: [
@@ -190,14 +194,14 @@ export const TEXTOS_FORMULARIO: Record<Locale, TextosFormulario> = {
       otroSinCodigo: 'Add your country code, starting with +.',
       aceptoAntes: 'I agree that Consultoría Integral 365 processes this data to respond to my request, as set out in the',
       aceptoEnlace: 'Privacy Policy',
-      requerido: 'Please fill in this field.',
-      correoMal: 'Please check the email.',
+      requerido: 'Please fill in your name, work email and company.',
+      correoMal: 'Please check your email address.',
       sinAceptar: 'We need your agreement to continue.',
     },
     hecho: {
       titulo: 'We received your request.',
       antes: 'We will write to',
-      despues: 'to talk and assess your case to make it possible.',
+      despues: 'to discuss your case, check its feasibility and work out how to make it possible.',
       numero: 'Request number',
       resolver: 'What you want to solve',
       empresa: 'Company',
@@ -207,7 +211,7 @@ export const TEXTOS_FORMULARIO: Record<Locale, TextosFormulario> = {
     error: 'We could not send your request. Write to us by email or WhatsApp and we will handle it all the same.',
     whatsapp: 'Write on WhatsApp',
     correo: 'Write an email',
-    mensajeWhatsapp: 'Hello, I would like to request my Versión Cero. What is hard for us today is: ',
+    mensajeWhatsapp: 'Hello, I would like to request my Versión Cero. What we are struggling with today is: ',
   },
 };
 

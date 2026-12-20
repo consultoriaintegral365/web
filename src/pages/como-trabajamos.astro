@@ -34,11 +34,11 @@ const etapas = [
 ];
 const pasosVc = [
   { t: '1. Cuéntanos tu caso', d: 'Qué se te complica hoy y quiénes lo hacen.' },
-  { t: '2. Evaluamos tu caso para hacerlo posible', d: 'Elegimos contigo la parte que más valor muestra.' },
+  { t: '2. Evaluamos tu caso para verificar su viabilidad y hacerlo posible', d: 'Elegimos contigo la parte que más valor muestra.' },
   { t: '3. Acordamos por escrito qué incluye', d: 'Y sus criterios de aceptación.' },
   { t: '4. Te la mostramos funcionando', d: 'Si quieres seguir, te presentamos una propuesta con lo que incluye y su costo.' },
 ];
-const condiciones = ['Una por empresa', 'Evaluamos tu caso para hacerlo posible', 'Qué incluye, acordado por escrito'];
+const condiciones = ['Una por empresa', 'Evaluamos tu caso para verificar su viabilidad y hacerlo posible', 'Qué incluye, acordado por escrito'];
 const preguntas: Pregunta[] = [
   { p: '¿Y si después de la Versión Cero no quiero seguir?', r: 'No sigues. Decides con algo real en la mano.' },
   { p: '¿Puedo pedir más de una Versión Cero?', r: 'Es una por empresa, para la parte de tu proceso que más valor muestre.' },
@@ -144,7 +144,7 @@ const texto = 'text-sm leading-normal text-body lg:text-[15px]';
         <div class="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-12">
           <div class="flex flex-col gap-3.5 lg:gap-4">
             <Antetitulo claro>Versión Cero</Antetitulo>
-            <h2 class="text-[26px] leading-[1.1] font-bold tracking-[-0.02em] text-white lg:text-4xl">Tu primera versión, funcionando, antes de invertir.</h2>
+            <h2 class="text-[26px] leading-[1.1] font-bold tracking-[-0.02em] text-white lg:text-4xl">Tu primera versión, funcionando, antes de invertir</h2>
             <p class="max-w-[560px] text-[15px] leading-[1.55] text-sobre-banda lg:text-[17px]">No es una maqueta ni una presentación: es un prototipo funcional con la parte más importante de tu proceso, para que la pruebes con tu equipo y decidas con algo real en la mano.</p>
           </div>
           <div aria-hidden="true"><div class="w-[417px] [zoom:0.73] lg:w-auto lg:[zoom:1]"><PantallaGastos compacta /></div></div>
@@ -189,7 +189,7 @@ const texto = 'text-sm leading-normal text-body lg:text-[15px]';
       <h2 class={H2}>Tú eliges</h2>
       <div class="mt-5 grid gap-4 lg:mt-9 lg:grid-cols-2 lg:gap-6">
         <div class={cn(caja, 'grid gap-4 sm:grid-cols-[minmax(0,1fr)_230px] sm:items-center')}>
-          <div class="flex flex-col gap-2"><h3 class={h3}>Con el código para ti</h3><p class={texto}>El sistema es tuyo: puedes operarlo y modificarlo sin depender de nosotros.</p></div>
+          <div class="flex flex-col gap-2"><h3 class={h3}>Con el código para ti</h3><p class={texto}>En el proyecto contratado, el sistema es tuyo: puedes operarlo y modificarlo sin depender de nosotros.</p></div>
           <div aria-hidden="true"><VentanaEntrega /></div>
         </div>
         <div class={cn(caja, 'grid gap-4 sm:grid-cols-[minmax(0,1fr)_230px] sm:items-center')}>
@@ -205,7 +205,7 @@ const texto = 'text-sm leading-normal text-body lg:text-[15px]';
     <div class="contenedor">
       <div class="grid gap-3 lg:grid-cols-2 lg:items-end lg:gap-16">
         <h2 class={cn(H2, '[text-wrap:wrap]')}>Soporte 365: tu sistema, atendido mes a mes</h2>
-        <p class="text-[15px] leading-[1.55] text-body lg:text-[17px]">Después de la entrega no te dejamos solo. El mismo equipo que construyó tu sistema lo mantiene funcionando y lo ajusta cuando tu operación cambia.</p>
+        <p class="text-[15px] leading-[1.55] text-body lg:text-[17px]">Después de la entrega no te dejamos solo. El mismo equipo que construyó tu sistema lo mantiene funcionando y lo ajusta cuando tu operación cambia. Es un servicio opcional, que se cotiza por separado; si usas tu sistema como servicio, ya va incluido en la propuesta.</p>
       </div>
 
       <h3 class={cn(rotulo, 'mt-7 lg:mt-10')}>Dos formas de contratarlo</h3>
@@ -247,8 +247,8 @@ const texto = 'text-sm leading-normal text-body lg:text-[15px]';
       </div>
 
       <div class={cn(caja, 'mt-4 grid gap-5 lg:mt-6 lg:grid-cols-[1fr_1fr_280px] lg:items-center lg:gap-10')}>
-        <div class="flex gap-3.5"><Filete /><div class="flex flex-col gap-1.5"><h4 class={h3}>Cuando el cambio es mayor</h4><p class={texto}>Lo estimamos y te enviamos la cotización antes de empezar. Nada se cobra sin tu aprobación.</p></div></div>
-        <div class="flex gap-3.5"><Filete /><div class="flex flex-col gap-1.5"><h4 class={h3}>Garantía</h4><p class={texto}>Si algo de lo entregado no cumple los criterios de aceptación, lo corregimos. El plazo de la garantía se acuerda según el proyecto.</p></div></div>
+        <div class="flex gap-3.5"><Filete /><div class="flex flex-col gap-1.5"><h3 class={h3}>Cuando el cambio es mayor</h3><p class={texto}>Lo estimamos y te enviamos la cotización antes de empezar. Nada se cobra sin tu aprobación.</p></div></div>
+        <div class="flex gap-3.5"><Filete /><div class="flex flex-col gap-1.5"><h3 class={h3}>Garantía</h3><p class={texto}>Si algo de lo entregado no cumple los criterios de aceptación, lo corregimos. El plazo de la garantía se acuerda según el proyecto.</p></div></div>
         <div aria-hidden="true"><VentanaInforme /></div>
       </div>
 

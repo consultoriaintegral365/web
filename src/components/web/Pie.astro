@@ -33,8 +33,8 @@ const grupos: GrupoPie[] = [
   {
     titulo: s.footer.legal,
     enlaces: [
-      { href: ruta('terms', 'es'), label: 'Términos de servicio' },
-      { href: ruta('privacy', 'es'), label: 'Política de privacidad' },
+      { href: ruta('terms', 'es'), label: 'Términos de Servicio' },
+      { href: ruta('privacy', 'es'), label: 'Política de Privacidad' },
     ],
   },
   {
@@ -108,5 +108,6 @@ const columnas = 'grid-cols-[3.2fr_2.2fr_1.8fr_2fr_2.4fr]';
         rotulos={{ boton: s.prefs.label, idioma: s.prefs.language, modo: s.prefs.mode, claro: s.prefs.light, oscuro: s.prefs.dark }}
       />
     </div>
+    <p class="mt-4 max-w-[900px] text-[11px] leading-relaxed text-muted-foreground lg:text-xs">{s.footer.marcas}</p>
   </div>
 </footer>

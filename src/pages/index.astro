@@ -30,22 +30,22 @@ const soluciones = [
   { t: 'Gestión de incidencias', d: 'Cada incidencia registrada, asignada y seguida hasta resolverse.' },
 ];
 
-const condiciones = ['Una por empresa', 'Evaluamos tu caso para hacerlo posible', 'Qué incluye, acordado por escrito'];
+const condiciones = ['Una por empresa', 'Evaluamos tu caso para verificar su viabilidad y hacerlo posible', 'Qué incluye, acordado por escrito'];
 
 const exigir = [
   { t: 'Lo ves funcionar antes de invertir', d: 'Con la Versión Cero decides con algo real en la mano.' },
   { t: 'Todo por escrito', d: 'Acordamos qué se hace antes de empezar.' },
-  { t: 'Tú eliges', d: 'El código es tuyo, o lo usas como servicio y nosotros lo operamos.' },
-  { t: 'No te dejamos solo', d: 'Garantía de lo entregado y Soporte 365 mes a mes.' },
+  { t: 'Tú eliges', d: 'En el proyecto contratado, el código es tuyo, o lo usas como servicio y nosotros lo operamos.' },
+  { t: 'No te dejamos solo', d: 'Garantía de lo entregado y, si lo contratas, Soporte 365 mes a mes.' },
   { t: 'Sin reventa de licencias', d: 'Somos especialistas en Microsoft y recomendamos lo que tu negocio necesita.' },
   { t: 'Empresa formal', d: 'Consultoría Integral 365 E.I.R.L. · RUC 20610886770 · contrato y factura electrónica.' },
 ];
 
 const preguntas: Pregunta[] = [
   { p: '¿Necesito saber de tecnología?', r: 'No. Tú cuentas el problema; nosotros hacemos las preguntas.' },
-  { p: '¿Qué es la Versión Cero?', r: 'La parte más importante de tu proceso, funcionando y sin costo, para que la pruebes antes de invertir.' },
+  { p: '¿Qué es la Versión Cero?', r: 'La parte más importante de tu proceso, funcionando y sin costo, para que la pruebes antes de invertir. Sujeto a evaluación de viabilidad. Una Versión Cero sin costo por empresa.' },
   { p: '¿Cuánto tarda un proyecto?', r: 'Depende de lo que incluya; el plazo queda por escrito antes de empezar.' },
-  { p: '¿El sistema es mío?', r: 'Tú eliges: te entregamos el código o lo usas como servicio.' },
+  { p: '¿El sistema es mío?', r: 'En el proyecto contratado, tú eliges: te entregamos el código o lo usas como servicio.' },
   { p: '¿Solo trabajan con Microsoft?', r: 'Somos especialistas en Microsoft, pero recomendamos lo que tu negocio necesita.' },
   { p: '¿Emiten factura?', r: 'Sí, factura electrónica, como Consultoría Integral 365 E.I.R.L.' },
   {
@@ -77,7 +77,7 @@ const preguntas: Pregunta[] = [
           <div class="flex max-w-[560px] gap-3 lg:gap-3.5">
             <Filete />
             <p class="text-sm leading-normal text-body lg:text-[15px]">
-              <strong class="text-foreground">Nuestro compromiso:</strong> evaluamos tu caso para hacerlo posible, acordamos por escrito qué incluye y te lo mostramos funcionando.
+              <strong class="text-foreground">Nuestro compromiso:</strong> evaluamos tu caso para verificar su viabilidad y hacerlo posible, acordamos por escrito qué incluye y te lo mostramos funcionando.
             </p>
           </div>
         </div>
@@ -187,7 +187,7 @@ const preguntas: Pregunta[] = [
       <div id="version-cero" class="mt-8 grid gap-3.5 rounded-[14px] bg-band px-[22px] py-7 text-white lg:mt-16 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:rounded-2xl lg:px-14 lg:py-12">
         <div class="flex flex-col gap-3.5 lg:gap-4">
           <Antetitulo claro>Versión Cero</Antetitulo>
-          <h2 class="text-[26px] leading-[1.1] font-bold tracking-[-0.02em] text-white lg:text-4xl">Tu primera versión, funcionando, antes de invertir.</h2>
+          <h2 class="text-[26px] leading-[1.1] font-bold tracking-[-0.02em] text-white lg:text-4xl">Tu primera versión, funcionando, antes de invertir</h2>
           <p class="max-w-[760px] text-[15px] leading-[1.55] text-sobre-banda lg:text-[17px]">
             No es una maqueta ni una presentación: es la parte más importante de tu proceso, funcionando, para que la pruebes con tu equipo. Si quieres seguir, te presentamos una propuesta con lo que incluye y su costo.
           </p>
